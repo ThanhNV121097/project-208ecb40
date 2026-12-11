@@ -83,6 +83,18 @@ export function nextStatus(status: OrderStatus): OrderStatus | null {
   return at >= 0 && at < FLOW.length - 1 ? FLOW[at + 1] : null;
 }
 
+/**
+ * What moving an order one step on changes. A bank transfer is confirmed
+ * when the money shows, so confirming it marks it paid; cash is taken at the
+ * door, so delivering it does. Null when there is no step left.
+ */
+export function advance(o: { status: OrderStatus; payment: "bank_transfer" | "cash_on_delivery"; paid?: boolean }): { status: OrderStatus; paid: boolean } | null {
+  const status = nextStatus(o.status);
+  if (!status) return null;
+  const paid = Boolean(o.paid) || (status === "confirmed" && o.payment === "bank_transfer") || status === "delivered";
+  return { status, paid };
+}
+
 /** How far along the five steps an order is, as an index; -1 for a cancelled one. */
 export function stepOf(status: OrderStatus): number {
   return FLOW.indexOf(status);
