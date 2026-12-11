@@ -300,8 +300,8 @@
         "out_note": "with a rider now",
         "queue_none": "Nothing is waiting. New orders appear here.",
         "queue_title": "Orders waiting for you",
-        "revenue": "Delivered this month",
-        "revenue_note": "from delivered orders",
+        "revenue": "Delivered revenue",
+        "revenue_note": "from orders marked delivered",
         "title": "Overview",
         "view_all": "All orders"
       },
@@ -447,6 +447,10 @@
     "home": {
       "description": "Birthday cakes, mousse cakes, cheesecakes, bread, croissants and cookies, baked to order every morning in Ho Chi Minh City.",
       "title": "Mẻ Bánh — bakery in District 3"
+    },
+    "notfound": {
+      "line": "The link may be old. The shop has everything we bake, with sizes and prices.",
+      "title": "That page is not on the shelf"
     },
     "order": {
       "all_orders": "All your orders",
