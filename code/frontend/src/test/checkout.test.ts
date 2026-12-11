@@ -2,11 +2,11 @@ import { describe, expect, it } from "vitest";
 import {
   advance, belowMinimum, deliveryFee, earliestDay, nextOrderNumber, nextStatus, noticeDays, orderTotals, servesZone, stepOf, toFreeDelivery, validateOrder,
 } from "../lib/checkout";
-import { fromPrice, ratingOf, sizesOf, type Product } from "../lib/shop";
+import { commaList, fromPrice, ratingOf, sizesOf, type Product } from "../lib/shop";
 
 const rules = {
   delivery_fee: 30000, free_delivery_from: 500000, min_order: 150000, cutoff_hour: 21,
-  delivery_zones: ["District 1", "District 3"],
+  delivery_zones: "District 1, District 3",
 };
 
 describe("delivery charge", () => {
@@ -142,6 +142,16 @@ describe("moving an order on", () => {
   it("has nowhere to go from delivered or cancelled", () => {
     expect(advance({ status: "delivered", payment: "bank_transfer", paid: true })).toBeNull();
     expect(advance({ status: "cancelled", payment: "bank_transfer" })).toBeNull();
+  });
+});
+
+describe("lists typed with commas", () => {
+  it("trims each item and drops the empty ones", () => {
+    expect(commaList(" District 1,District 3 , ,Phu Nhuan,")).toEqual(["District 1", "District 3", "Phu Nhuan"]);
+  });
+  it("is empty for nothing", () => {
+    expect(commaList(undefined)).toEqual([]);
+    expect(commaList("")).toEqual([]);
   });
 });
 
