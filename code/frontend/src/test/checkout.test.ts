@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  advance, belowMinimum, deliveryFee, earliestDay, nextOrderNumber, nextStatus, noticeDays, orderTotals, servesZone, stepOf, toFreeDelivery,
+  advance, belowMinimum, deliveryFee, earliestDay, nextOrderNumber, nextStatus, noticeDays, orderTotals, servesZone, stepOf, toFreeDelivery, validateOrder,
 } from "../lib/checkout";
 import { fromPrice, ratingOf, sizesOf, type Product } from "../lib/shop";
 
@@ -112,6 +112,22 @@ describe("order numbers and status", () => {
   it("places a cancelled order outside the steps", () => {
     expect(stepOf("cancelled")).toBe(-1);
     expect(stepOf("baking")).toBe(2);
+  });
+});
+
+describe("checking an order before it is sent", () => {
+  const ok = { name: "Lan", phone: "0900000000", fulfilment: "delivery" as const, address: "1 Nguyen Dinh Chieu", district: "District 3", slot: "8:00 – 10:00", when: "2026-12-13", earliest: "2026-12-13" };
+  it("accepts a complete delivery order", () => {
+    expect(validateOrder(ok, rules, "required")).toEqual({});
+  });
+  it("asks for an address and a listed district only for a delivery", () => {
+    const bad = validateOrder({ ...ok, address: "", district: "District 12" }, rules, "required");
+    expect(Object.keys(bad).sort()).toEqual(["address", "district"]);
+    expect(validateOrder({ ...ok, fulfilment: "pickup", address: "", district: "" }, rules, "required")).toEqual({});
+  });
+  it("refuses a day before the earliest and a missing name, phone or window", () => {
+    const bad = validateOrder({ ...ok, name: " ", phone: "", slot: "", when: "2026-12-12" }, rules, "required");
+    expect(Object.keys(bad).sort()).toEqual(["date", "name", "phone", "slot"]);
   });
 });
 
