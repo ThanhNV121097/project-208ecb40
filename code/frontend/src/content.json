@@ -1,4 +1,15 @@
 {
+  "_invented": [
+    "policies",
+    "legal.name",
+    "legal.registration",
+    "about",
+    "faq",
+    "pages.product.delivery_body",
+    "pages.order.help_line",
+    "pages.contact.bake_note",
+    "home.goods.line"
+  ],
   "contact": {
     "address": "District 3, Ho Chi Minh City",
     "dock": {
@@ -247,6 +258,85 @@
       "signout": "Sign out",
       "title": "Your account",
       "view": "View order"
+    },
+    "admin": {
+      "kinds": {
+        "title": "Categories"
+      },
+      "nav": {
+        "catalogue": "Catalogue",
+        "content": "Content",
+        "kinds": "Categories",
+        "orders": "Orders",
+        "orders_group": "Orders",
+        "overview": "Overview",
+        "products": "Products",
+        "reviews": "Reviews",
+        "settings": "Ordering rules",
+        "team": "Team"
+      },
+      "orders": {
+        "col_next": "Next step",
+        "mark_paid": "Money received",
+        "paid": "Paid",
+        "payment": "Payment",
+        "search": "Search by order number or name",
+        "status": "Status",
+        "title": "Orders",
+        "unpaid": "Not paid"
+      },
+      "overview": {
+        "bake": "To bake",
+        "bake_note": "confirmed or in the oven",
+        "col_customer": "Customer",
+        "col_for": "Baked for",
+        "col_next": "Next step",
+        "col_order": "Order",
+        "col_status": "Status",
+        "col_total": "Total",
+        "new": "New orders",
+        "new_note": "waiting to be confirmed",
+        "out": "Out for delivery",
+        "out_note": "with a rider now",
+        "queue_none": "Nothing is waiting. New orders appear here.",
+        "queue_title": "Orders waiting for you",
+        "revenue": "Delivered this month",
+        "revenue_note": "from delivered orders",
+        "title": "Overview",
+        "view_all": "All orders"
+      },
+      "products": {
+        "draft": "Draft",
+        "live": "Live",
+        "search": "Search by name",
+        "status": "Status",
+        "title": "Products"
+      },
+      "reviews": {
+        "title": "Customer reviews"
+      },
+      "settings": {
+        "group_delivery": "Delivery",
+        "group_payment": "Payment and changes",
+        "group_timing": "Timing",
+        "saved": "Saved. The shop uses these at checkout.",
+        "title": "Ordering rules"
+      },
+      "signin": {
+        "description": "Sign in to manage orders, products and the shop's rules.",
+        "note": "This area is for the owner and the bakery's admins. Customers sign in on the shop.",
+        "title": "Staff sign-in"
+      },
+      "step": {
+        "baking": "Send out",
+        "confirmed": "Start baking",
+        "done": "Done",
+        "new": "Confirm",
+        "out_for_delivery": "Mark delivered"
+      },
+      "team": {
+        "title": "Team"
+      }
     },
     "bag": {
       "browse": "See the shop",
@@ -504,6 +594,124 @@
       "staff": "Staff? Sign in to the staff area",
       "submit": "Sign in",
       "title": "Sign in"
+    }
+  },
+  "policies": {
+    "delivery": {
+      "description": "Where we deliver, when, what it costs, and how to collect from the bakery.",
+      "image": "/images/s-croissants-tray.webp",
+      "sections": [
+        {
+          "body": "We deliver inside Ho Chi Minh City, to the areas listed below. If your district is not on the list, message us and we will tell you if we can make an exception.",
+          "heading": "Where we deliver"
+        },
+        {
+          "body": "Choose a window at checkout. The rider arrives inside it and calls you if there is a delay. Orders are baked the same morning they are delivered.",
+          "heading": "Delivery windows"
+        },
+        {
+          "body": "The delivery charge, the free-delivery amount and the smallest order for delivery are shown below, in your cart and at checkout. Pick-up is always free.",
+          "heading": "Charges"
+        },
+        {
+          "body": "Choose pick-up at checkout and a pick-up window. We message you the bakery's address when we confirm your order.",
+          "heading": "Pick-up in District 3"
+        },
+        {
+          "body": "Cakes travel flat in a rigid box, with ice packs in warm weather. Please put them in the fridge as soon as they arrive.",
+          "heading": "How we pack"
+        }
+      ],
+      "title": "Delivery and pick-up",
+      "updated": "Last updated 1 December 2026"
+    },
+    "privacy": {
+      "description": "What personal information the order form collects, and what we do with it.",
+      "image": "/images/m-tiramisu.webp",
+      "sections": [
+        {
+          "body": "Your name, phone number, email address and delivery address, what you ordered, and any message you want written on a cake. If you create an account, we also keep your sign-in details.",
+          "heading": "What we collect"
+        },
+        {
+          "body": "To bake your order, deliver it, confirm it with you and contact you if something changes. We do not use it for anything else.",
+          "heading": "Why we collect it"
+        },
+        {
+          "body": "Only the people in our kitchen and our delivery riders see your order. We never sell your details or share them for advertising.",
+          "heading": "Who sees it"
+        },
+        {
+          "body": "We keep order records for as long as the law asks us to, then delete them. Your account stays until you ask us to remove it.",
+          "heading": "How long we keep it"
+        },
+        {
+          "body": "You can ask us to correct or delete your details at any time through the contact page, and we will do it within a few working days.",
+          "heading": "Your choices"
+        }
+      ],
+      "title": "Privacy",
+      "updated": "Last updated 1 December 2026"
+    },
+    "returns": {
+      "description": "What happens if something is wrong with your order, and how changes and refunds work.",
+      "image": "/images/s-flour.webp",
+      "sections": [
+        {
+          "body": "Everything is made for you, so we cannot take back a cake, loaf, pastry or cookie once it has been delivered or collected.",
+          "heading": "Baked to order"
+        },
+        {
+          "body": "If an item arrives damaged, melted or not what you ordered, message us the same day with a photo. We will bake it again at no charge or refund it in full, whichever you prefer.",
+          "heading": "If something is wrong"
+        },
+        {
+          "body": "You can change or cancel an order, free, until the evening cut-off the day before it is baked. After that the cake is in the oven and we cannot refund it, writing on the cake included.",
+          "heading": "Changes before baking"
+        },
+        {
+          "body": "If you paid by bank transfer, we refund to the same account within three working days. If you chose cash on delivery there is nothing to refund unless you already paid the rider.",
+          "heading": "How refunds are paid"
+        },
+        {
+          "body": "Our kitchen handles gluten, eggs, milk and nuts. Allergens are listed on each product page. Please ask us before ordering if you have a severe allergy.",
+          "heading": "Allergies"
+        }
+      ],
+      "title": "Returns and refunds",
+      "updated": "Last updated 1 December 2026"
+    },
+    "terms": {
+      "description": "The terms for ordering cakes, bread, pastries and cookies from Mẻ Bánh.",
+      "image": "/images/m-lemon-cake.webp",
+      "sections": [
+        {
+          "body": "Mẻ Bánh is a small bakery in District 3, Ho Chi Minh City. These terms cover orders placed on this website.",
+          "heading": "Who we are"
+        },
+        {
+          "body": "Prices are in Vietnamese dong and shown for each size. The price you see in your cart when you place the order is the price you pay.",
+          "heading": "Prices"
+        },
+        {
+          "body": "Each product says how much notice it needs. An order is confirmed when we message you, and for a bank transfer, when the money shows in our account.",
+          "heading": "Ordering and notice"
+        },
+        {
+          "body": "You can pay by bank transfer or in cash on delivery or collection. We do not take card payments online for now.",
+          "heading": "Payment"
+        },
+        {
+          "body": "Changes and cancellations are free until the evening cut-off the day before baking. After that, see our returns and refunds page.",
+          "heading": "Changes and cancellations"
+        },
+        {
+          "body": "Allergens and storage advice are on each product page. Our food is made without preservatives, so please keep it as advised and eat it within the days stated.",
+          "heading": "Allergens and keeping"
+        }
+      ],
+      "title": "Terms of sale",
+      "updated": "Last updated 1 December 2026"
     }
   },
   "site": {
