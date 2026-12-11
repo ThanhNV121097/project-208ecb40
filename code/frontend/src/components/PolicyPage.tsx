@@ -1,37 +1,45 @@
+import { type ReactNode } from "react";
 import { T, useContent, useList } from "../editable";
 import { usePageMeta } from "../seo";
+import PageBand from "./PageBand";
 
 /**
  * A policy page — returns and refunds, delivery, privacy, terms — read from
- * content.json's `policies.<name>`:
+ * content.json's `policies.<name>`: a title, a date, a picture for the band
+ * it opens on, and the sections in order.
  *
  *   "policies": { "returns": { "title": "Returns and refunds",
  *     "description": "One sentence for search results.",
- *     "updated": "Last updated 1 December 2026",
+ *     "updated": "Last updated 1 December 2026", "image": "/images/….webp",
  *     "sections": [{ "heading": "Changed your mind?", "body": "…" }] } }
  *
- * A shop that takes orders has all four, one route each, linked from the
- * footer, because a buyer who cannot find how to send a thing back does not
- * send money first. Words the owner never gave are invented and their path is
- * in content.json's "_invented", so Approve asks the owner about each.
- * Every heading and paragraph is editable in the Studio. Style it to the
- * design; keep its shape — one heading, the date, the sections in order.
+ * It opens on a photograph with the title over it, then the sections two to
+ * a row, each under its serif heading, with `children` (a panel of the shop's
+ * live numbers, say) under them. Every heading and paragraph is editable in
+ * the Studio.
  */
-export default function PolicyPage({ name, className = "" }: { name: string; className?: string }) {
+export default function PolicyPage({ name, className = "", children }: { name: string; className?: string; children?: ReactNode }) {
   const base = `policies.${name}`;
   usePageMeta(`${base}.title`, `${base}.description`);
   const sections = useList<{ heading?: string; body?: string }>(`${base}.sections`);
   const updated = useContent<string | undefined>(`${base}.updated`);
+  const image = useContent<string | undefined>(`${base}.image`);
   return (
-    <article className={`mx-auto w-full max-w-prose px-6 py-16 md:py-24 ${className}`} data-policy={name}>
-      <T k={`${base}.title`} as="h1" className="font-display text-4xl text-ink md:text-5xl" />
-      {updated && <T k={`${base}.updated`} as="p" className="mt-4 text-sm text-ink-soft" />}
-      {sections.map((s, i) => (
-        <section key={i} className="mt-10">
-          {s.heading && <T k={`${base}.sections.${i}.heading`} as="h2" className="font-display text-2xl text-ink" />}
-          {s.body && <T k={`${base}.sections.${i}.body`} as="p" className="mt-3 whitespace-pre-line leading-relaxed text-ink" />}
-        </section>
-      ))}
+    <article className={`pb-6 ${className}`} data-policy={name}>
+      <PageBand
+        image={image}
+        title={<T k={`${base}.title`} as="h1" className="text-[length:var(--size-h1)] leading-[1.1]" />}
+        line={updated ? <T k={`${base}.updated`} /> : undefined}
+      />
+      <div className="mx-auto mt-14 grid max-w-[60rem] gap-x-16 gap-y-10 md:grid-cols-2">
+        {sections.map((s, i) => (
+          <section key={i}>
+            {s.heading && <T k={`${base}.sections.${i}.heading`} as="h2" className="text-2xl text-ink" />}
+            {s.body && <T k={`${base}.sections.${i}.body`} as="p" className="mt-3 max-w-[62ch] whitespace-pre-line leading-relaxed text-ink" />}
+          </section>
+        ))}
+      </div>
+      {children}
     </article>
   );
 }
