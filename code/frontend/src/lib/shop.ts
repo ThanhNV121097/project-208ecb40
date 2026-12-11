@@ -87,13 +87,14 @@ export interface Member {
 /** The shop's ordering rules, read from the one record in src/data/shop.json. */
 export interface Rules {
   id: string;
-  delivery_zones?: string[];
+  /** Comma-separated, as the owner types them in the management form. */
+  delivery_zones?: string;
   delivery_fee: number;
   free_delivery_from: number;
   min_order: number;
   cutoff_hour: number;
-  delivery_slots?: string[];
-  pickup_slots?: string[];
+  delivery_slots?: string;
+  pickup_slots?: string;
   bank_name?: string;
   bank_account?: string;
   bank_holder?: string;
@@ -151,6 +152,11 @@ export function ratingOf(reviews: readonly Pick<Review, "rating">[]): { average:
   if (reviews.length === 0) return { average: 0, count: 0 };
   const sum = reviews.reduce((n, r) => n + r.rating, 0);
   return { average: Math.round((sum / reviews.length) * 10) / 10, count: reviews.length };
+}
+
+/** A list the owner types as "a, b, c": the items, trimmed, none empty. */
+export function commaList(text: string | undefined): string[] {
+  return (text ?? "").split(",").map((s) => s.trim()).filter(Boolean);
 }
 
 /** One link of the header, as content.json holds it. */
