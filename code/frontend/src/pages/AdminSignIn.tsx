@@ -10,7 +10,7 @@ export default function AdminSignIn() {
       note={useContent("pages.admin.signin.note")}
       brand={useContent("site.name")}
       to="/admin"
-      roles={[["owner", "Owner"], ["admin", "Admin"]]}
+      roles={[["admin", "Admin"]]}
     />
   );
 }
