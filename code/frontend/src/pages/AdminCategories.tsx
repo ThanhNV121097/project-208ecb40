@@ -5,5 +5,5 @@ import { useAdminNav } from "./admin-nav";
 /** The shelves the shop sorts its products into — a short list, edited in a dialog. */
 export default function AdminCategories() {
   const nav = useAdminNav();
-  return <ListPage collection="categories" title={useContent("pages.admin.kinds.title")} nav={nav} search={false} />;
+  return <ListPage collection="categories" title={useContent("pages.admin.kinds.title")} nav={nav} />;
 }
