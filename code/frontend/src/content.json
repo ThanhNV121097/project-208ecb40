@@ -1,238 +1,272 @@
 {
-  "site": {
-    "name": "Sample & Co.",
-    "logo": "",
-    "description": "A short range of things for the kitchen, the house and the desk, sent the next working day.",
-    "locale": "vi-VN"
-  },
-  "nav": {
-    "links": [
-      {
-        "label": "Shop",
-        "href": "/shop"
-      },
-      {
-        "label": "Kitchen",
-        "href": "/shop?category=kitchen"
-      },
-      {
-        "label": "Home",
-        "href": "/shop?category=home"
-      },
-      {
-        "label": "Bags",
-        "href": "/shop?category=bags"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact"
-      }
-    ],
-    "cta": {
-      "label": "Shop",
-      "href": "/shop"
+  "contact": {
+    "address": "District 3, Ho Chi Minh City",
+    "dock": {
+      "call": "Call the bakery",
+      "zalo": "Message the bakery on Zalo"
     },
-    "menu": {
-      "open": "Open menu",
-      "close": "Close menu"
-    }
-  },
-  "header": {
-    "search": "Search the shop",
-    "account": "Shop sign-in",
-    "bag": "Bag"
-  },
-  "hero": {
-    "slides": [
-      {
-        "headline": "Things that earn their place every day",
-        "cta": "Shop now",
-        "href": "/shop",
-        "image": ""
+    "email": "",
+    "form": {
+      "fields": {
+        "address": "Where to deliver"
       },
-      {
-        "headline": "A kitchen that works as hard as you do",
-        "cta": "Shop the kitchen",
-        "href": "/shop?category=kitchen",
-        "image": ""
-      }
-    ]
-  },
-  "home": {
-    "promises": [
-      {
-        "title": "Made to be used, comfortable to live with, and always in stock.",
-        "cta": "Find yours",
-        "href": "/shop",
-        "image": ""
-      },
-      {
-        "title": "New this month. A short list, each one chosen by hand.",
-        "cta": "See what is new",
-        "href": "/shop",
-        "image": ""
-      },
-      {
-        "title": "For the desk",
-        "cta": "Shop audio",
-        "href": "/shop?category=audio",
-        "image": ""
-      }
-    ],
-    "goods": {
-      "title": "Newly arrived in the shop",
-      "line": "From the kitchen to the desk — a short range, each thing chosen to be used every day.",
-      "more": "See everything"
+      "message": "Your message",
+      "name": "Your name",
+      "offline": "This form is not connected yet. Please order online or call us.",
+      "reply_to": "Phone or email",
+      "send": "Send message",
+      "sending": "Sending…",
+      "sent": "Thank you. We have your message and will reply the same day."
     },
-    "collections": {
-      "title": "Find it by collection",
-      "line": "Four parts of the house, and what we keep for each of them.",
-      "cta": "View all"
-    },
-    "add": "Add to cart",
-    "buy": "Buy now"
-  },
-  "footer": {
-    "line": "Sample & Co. — things for the kitchen, the house and the desk.",
-    "departments": "Collections",
-    "help": "Help",
-    "contact": "Contact us",
-    "bag": "Your bag",
-    "admin": "Shop sign-in"
+    "heading": "Talk to the bakery",
+    "hours": "",
+    "phone": "",
+    "zalo": ""
   },
   "credits": {
     "label": "Photos"
   },
-  "contact": {
-    "heading": "Ask us anything",
-    "phone": "",
-    "zalo": "",
-    "email": "",
-    "address": "",
-    "hours": "",
-    "dock": {
-      "call": "Call us",
-      "zalo": "Message us on Zalo"
-    },
-    "form": {
-      "name": "Your name",
-      "reply_to": "Phone or email",
-      "message": "Your message",
-      "send": "Send",
-      "sending": "Sending…",
-      "sent": "Thank you — we have your message and will answer soon.",
-      "offline": "This form is not connected yet — call or message us instead.",
-      "fields": {
-        "address": "Where to deliver"
+  "footer": {
+    "about": "About us",
+    "account": "Your account",
+    "admin": "Staff sign-in",
+    "bag": "Your bag",
+    "call": "Call",
+    "contact": "Contact us",
+    "delivery": "Delivery and pick-up",
+    "departments": "Shop",
+    "help": "Help",
+    "line": "Mẻ Bánh is a small bakery in District 3, Ho Chi Minh City. We bake cakes, bread, croissants and cookies to order every morning.",
+    "policies": "Policies",
+    "privacy": "Privacy",
+    "returns": "Returns and refunds",
+    "terms": "Terms of sale",
+    "visit": "Find us",
+    "zalo": "Message on Zalo"
+  },
+  "header": {
+    "account": "Sign in or open your account",
+    "bag": "Open your bag",
+    "mobile_account": "Your account",
+    "search": "Search the shop",
+    "search_close": "Close search",
+    "search_go": "Search",
+    "search_placeholder": "Search cakes, bread, cookies"
+  },
+  "hero": {
+    "back": "Previous photograph",
+    "next": "Next photograph",
+    "slides": [
+      {
+        "cta": "Order for tomorrow",
+        "headline": "Baked to order, every morning",
+        "href": "/shop",
+        "image": "/images/s-croissants-tray.webp"
+      },
+      {
+        "cta": "See birthday cakes",
+        "headline": "A birthday cake, written by hand",
+        "href": "/shop?category=birthday-cakes",
+        "image": "/images/products-chocolate-mousse-cake.webp"
+      },
+      {
+        "cta": "Shop bread and croissants",
+        "headline": "Bread shaped before sunrise",
+        "href": "/shop?category=bread-croissants",
+        "image": "/images/s-baker-dough.webp"
       }
+    ]
+  },
+  "home": {
+    "add": "Add to cart",
+    "buy": "Buy now",
+    "collections": {
+      "cta": "View all",
+      "line": "Five shelves, every one baked to order.",
+      "title": "Find it by category"
+    },
+    "from": "From",
+    "goods": {
+      "line": "Our best sellers and the newest bakes. Order by evening for the next morning's bake.",
+      "more": "See everything",
+      "title": "Fresh from the oven this week"
+    },
+    "promises": [
+      {
+        "cta": "How we bake",
+        "href": "/about",
+        "image": "/images/s-flour.webp",
+        "title": "Every order is baked the morning it leaves."
+      },
+      {
+        "cta": "Choose a cake",
+        "href": "/shop?category=birthday-cakes",
+        "image": "/images/m-tiramisu.webp",
+        "title": "Cakes in three sizes, with your message on top."
+      },
+      {
+        "cta": "Delivery and pick-up",
+        "href": "/policies/delivery",
+        "image": "/images/m-lemon-cake.webp",
+        "title": "Delivered across the city, or ready to collect."
+      }
+    ],
+    "reviews": {
+      "all": "Read more about us",
+      "line": "Notes from people who ordered this season.",
+      "rated": "average from",
+      "title": "What customers say"
+    }
+  },
+  "legal": {
+    "name": "Mẻ Bánh Bakery",
+    "registration": "",
+    "registration_label": "Business registration no."
+  },
+  "nav": {
+    "cta": {
+      "href": "/shop",
+      "label": "Shop"
+    },
+    "links": [
+      {
+        "href": "/shop",
+        "label": "Shop"
+      },
+      {
+        "href": "/shop?category=birthday-cakes",
+        "label": "Birthday cakes"
+      },
+      {
+        "href": "/shop?category=bread-croissants",
+        "label": "Bread \u0026 croissants"
+      },
+      {
+        "href": "/about",
+        "label": "About"
+      },
+      {
+        "href": "/contact",
+        "label": "Contact"
+      }
+    ],
+    "menu": {
+      "close": "Close menu",
+      "open": "Open menu"
     }
   },
   "pages": {
-    "home": {
-      "title": "Sample & Co.",
-      "description": "A short range of things for the kitchen, the house and the desk, sent the next working day."
-    },
-    "shop": {
-      "title": "Shop",
-      "description": "Everything in the shop, by department.",
-      "heading": "All departments",
-      "crumb": "Shop",
-      "count": "products",
-      "filter_department": "Department",
-      "clear": "Show everything",
-      "empty": "Nothing in the shop matches that.",
-      "searching": "Results for",
-      "previous": "Previous",
-      "next": "Next"
-    },
-    "product": {
-      "missing": "That is not in the shop any more.",
-      "back": "Back to the shop",
-      "option": "Choose",
-      "quantity": "Quantity",
-      "add": "Add to bag",
-      "added": "In your bag",
-      "in_stock": "In stock",
-      "low": "Only a few left",
-      "out": "Out of stock",
-      "saved": "You save",
-      "delivery": "Sent the next working day",
-      "returns": "Fourteen days to send it back",
-      "tab_about": "About it",
-      "tab_details": "Details",
-      "tab_care": "Care",
-      "spec_department": "Department",
-      "spec_material": "Made of",
-      "spec_options": "Comes in",
-      "related": "More from this department",
-      "buy": "Buy now"
-    },
-    "bag": {
-      "title": "Your bag",
-      "description": "What you have chosen.",
-      "heading": "Your bag",
-      "empty": "Nothing in your bag yet.",
-      "browse": "See the shop",
-      "total": "Total",
-      "checkout": "Check out",
-      "remove": "Remove",
-      "drawer_pay": "Check out"
-    },
-    "checkout": {
-      "title": "Check out",
-      "description": "Tell us where to send it.",
-      "heading": "Check out",
-      "lead": "Send your order and we confirm it by message, with the delivery charge. Nothing is charged on this page.",
-      "summary": "Your order",
-      "total": "Total",
-      "empty": "Your bag is empty."
-    },
-    "contact": {
-      "title": "Contact",
-      "description": "How to reach the shop.",
-      "lead": "Message us about an order, a product or a return. We answer the same day.",
-      "phone": "Phone",
-      "email": "Email",
-      "address": "Find us",
-      "hours": "Open"
-    },
     "admin": {
-      "nav": {
-        "overview": "Overview",
-        "catalogue": "Catalogue",
-        "products": "Products",
-        "kinds": "Departments"
-      },
-      "overview": {
-        "title": "Overview",
-        "products": "Products",
-        "drafts": "still in draft",
-        "kinds": "Departments",
-        "low": "Running low",
-        "low_note": "under ten left",
-        "worth": "Stock on the shelf",
-        "worth_note": "at the prices shown",
-        "low_title": "Running low",
-        "low_none": "Nothing is running low.",
-        "col_product": "Product",
-        "col_kind": "Department",
-        "col_stock": "In stock"
-      },
-      "products": {
-        "title": "Products",
-        "search": "Search by name",
-        "status": "Status",
-        "live": "Live",
-        "draft": "Draft"
-      },
       "kinds": {
         "title": "Departments"
       },
+      "nav": {
+        "catalogue": "Catalogue",
+        "kinds": "Departments",
+        "overview": "Overview",
+        "products": "Products"
+      },
+      "overview": {
+        "col_kind": "Department",
+        "col_product": "Product",
+        "col_stock": "In stock",
+        "drafts": "still in draft",
+        "kinds": "Departments",
+        "low": "Running low",
+        "low_none": "Nothing is running low.",
+        "low_note": "under ten left",
+        "low_title": "Running low",
+        "products": "Products",
+        "title": "Overview",
+        "worth": "Stock on the shelf",
+        "worth_note": "at the prices shown"
+      },
+      "products": {
+        "draft": "Draft",
+        "live": "Live",
+        "search": "Search by name",
+        "status": "Status",
+        "title": "Products"
+      },
       "signin": {
-        "title": "Welcome back",
         "description": "Sign in to run the shop.",
-        "note": "Ask the shop's owner for an account."
+        "note": "Ask the shop's owner for an account.",
+        "title": "Welcome back"
       }
+    },
+    "bag": {
+      "browse": "See the shop",
+      "checkout": "Check out",
+      "description": "What you have chosen.",
+      "drawer_pay": "Check out",
+      "empty": "Nothing in your bag yet.",
+      "heading": "Your bag",
+      "remove": "Remove",
+      "title": "Your bag",
+      "total": "Total"
+    },
+    "checkout": {
+      "description": "Tell us where to send it.",
+      "empty": "Your bag is empty.",
+      "heading": "Check out",
+      "lead": "Send your order and we confirm it by message, with the delivery charge. Nothing is charged on this page.",
+      "summary": "Your order",
+      "title": "Check out",
+      "total": "Total"
+    },
+    "contact": {
+      "address": "Find us",
+      "description": "How to reach the shop.",
+      "email": "Email",
+      "hours": "Open",
+      "lead": "Message us about an order, a product or a return. We answer the same day.",
+      "phone": "Phone",
+      "title": "Contact"
+    },
+    "home": {
+      "description": "A short range of things for the kitchen, the house and the desk, sent the next working day.",
+      "title": "Sample \u0026 Co."
+    },
+    "product": {
+      "add": "Add to bag",
+      "added": "In your bag",
+      "back": "Back to the shop",
+      "buy": "Buy now",
+      "delivery": "Sent the next working day",
+      "in_stock": "In stock",
+      "low": "Only a few left",
+      "missing": "That is not in the shop any more.",
+      "option": "Choose",
+      "out": "Out of stock",
+      "quantity": "Quantity",
+      "related": "More from this department",
+      "returns": "Fourteen days to send it back",
+      "saved": "You save",
+      "spec_department": "Department",
+      "spec_material": "Made of",
+      "spec_options": "Comes in",
+      "tab_about": "About it",
+      "tab_care": "Care",
+      "tab_details": "Details"
+    },
+    "shop": {
+      "clear": "Show everything",
+      "count": "products",
+      "crumb": "Shop",
+      "description": "Everything in the shop, by department.",
+      "empty": "Nothing in the shop matches that.",
+      "filter_department": "Department",
+      "heading": "All departments",
+      "next": "Next",
+      "previous": "Previous",
+      "searching": "Results for",
+      "title": "Shop"
     }
+  },
+  "site": {
+    "description": "A small bakery in District 3, Ho Chi Minh City. Birthday cakes, mousse cakes, cheesecakes, bread, croissants and cookies, baked to order every morning.",
+    "locale": "vi-VN",
+    "logo": "",
+    "name": "Mẻ Bánh"
   }
 }
