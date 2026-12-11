@@ -6,7 +6,7 @@ import { sizesOf, type Product, type Rules } from "./shop";
 /** The rules until the record arrives, so a total is never computed from nothing. */
 const FALLBACK: Rules = {
   id: "main", delivery_fee: 30000, free_delivery_from: 500000, min_order: 150000, cutoff_hour: 21,
-  delivery_zones: [], delivery_slots: [], pickup_slots: [],
+  delivery_zones: "", delivery_slots: "", pickup_slots: "",
 };
 
 /** The shop's ordering rules: delivery charge, free threshold, cut-off, windows. */
