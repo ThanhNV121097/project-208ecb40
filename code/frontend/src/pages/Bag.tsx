@@ -7,12 +7,11 @@ import { earliestDay, noticeDays, toFreeDelivery } from "../lib/checkout";
 import { formatDate, formatPrice } from "../lib/format";
 import type { Product } from "../lib/shop";
 import { useBag, useRules } from "../lib/useBag";
-import Grid from "../components/Grid";
+import BestSellers from "../components/BestSellers";
 import Icon from "../components/Icon";
-import ProductCard, { brown, white } from "../components/ProductCard";
+import { brown, white } from "../components/ProductCard";
 import ProductImage from "../components/ProductImage";
 import QuantityStepper from "../components/QuantityStepper";
-import SectionHead from "../components/SectionHead";
 
 /**
  * THE CART, as a page: each line a row to read across — the product on its
@@ -101,7 +100,6 @@ export default function Bag() {
 
 /** An empty cart is a page too: it says so, and puts the best sellers in front of you. */
 function Empty() {
-  const best = useCollection<Product>("products", { where: { status: "live", tag: "bestseller" }, pageSize: 3 }).items;
   return (
     <>
       <div className="mx-auto mt-10 max-w-[34rem] rounded bg-surface px-6 py-14 text-center">
@@ -109,12 +107,7 @@ function Empty() {
         <T k="pages.bag.empty_line" as="p" className="mx-auto mt-3 max-w-[26rem] text-sm text-ink-soft" />
         <Link to="/shop" className={`mt-6 inline-block ${brown}`}><T k="pages.bag.browse" /></Link>
       </div>
-      {best.length > 0 && (
-        <section className="mt-20">
-          <SectionHead k="home.goods" />
-          <Grid max={3} phone={1}>{best.map((p) => <ProductCard key={p.id} product={p} />)}</Grid>
-        </section>
-      )}
+      <BestSellers />
     </>
   );
 }
