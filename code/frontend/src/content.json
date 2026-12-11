@@ -26,6 +26,47 @@
   "credits": {
     "label": "Photos"
   },
+  "faq": {
+    "items": [
+      {
+        "a": "Most cakes, bread and cookies need one day's notice: order before the evening cut-off and it is baked the next morning. Birthday cakes need two days.",
+        "q": "How far ahead should I order?"
+      },
+      {
+        "a": "Yes. Type your message at checkout, up to 40 characters, and we write it by hand before the cake leaves.",
+        "q": "Can you write on the cake?"
+      },
+      {
+        "a": "Across central Ho Chi Minh City. The areas are listed on the delivery page, and you pick yours at checkout.",
+        "q": "Where do you deliver?"
+      },
+      {
+        "a": "A flat charge, free once the order passes the free-delivery amount. Both are shown in your cart before you pay.",
+        "q": "How much is delivery?"
+      },
+      {
+        "a": "Yes. Choose pick-up at checkout and a pick-up window. There is no delivery charge.",
+        "q": "Can I collect it instead?"
+      },
+      {
+        "a": "By bank transfer or in cash on delivery. We do not take cards online for now.",
+        "q": "How do I pay?"
+      },
+      {
+        "a": "For a bank transfer, when we see the money in our account. For cash on delivery, when we message you.",
+        "q": "When is my order confirmed?"
+      },
+      {
+        "a": "Yes, free, until the evening cut-off the day before it is baked. After that the cake is in the oven.",
+        "q": "Can I change or cancel my order?"
+      },
+      {
+        "a": "Every product page lists its allergens. Our kitchen handles gluten, eggs, milk and nuts, so please ask if your allergy is severe.",
+        "q": "What about allergies?"
+      }
+    ],
+    "title": "Questions we get asked"
+  },
   "footer": {
     "about": "About us",
     "account": "Your account",
@@ -156,6 +197,35 @@
     }
   },
   "pages": {
+    "about": {
+      "cta": "See what is baking",
+      "cta_line": "Order by evening for tomorrow morning.",
+      "description": "How Mẻ Bánh bakes: small ovens, early mornings, and only what has been ordered.",
+      "hero_line": "A bakery in District 3 that bakes only what has been ordered.",
+      "hero_title": "Small ovens, early mornings",
+      "reviews_line": "Notes left by people who ordered from us.",
+      "reviews_title": "What customers say",
+      "step_1": "You order",
+      "step_1_line": "Choose a size and a day. We read every order and message you to confirm it.",
+      "step_2": "We bake",
+      "step_2_line": "The ovens start before dawn. Cakes are finished and boxed the same morning.",
+      "step_3": "It reaches you",
+      "step_3_line": "A rider brings it in your window, or you collect it in District 3.",
+      "steps_title": "From your order to your door",
+      "story_1": "Every evening we close the order book. Before sunrise the ovens are on, the dough that rested overnight is shaped, and the cakes built the day before are finished with cream, fruit and your message.",
+      "story_2": "Because we bake only what is ordered, nothing sits in a case and nothing is made twice. It means we ask for a day's notice, and in return every cake, loaf and cookie is the one we baked for you that morning.",
+      "story_title": "How an order is baked",
+      "team_line": "Four people, one kitchen.",
+      "team_title": "The people in the kitchen",
+      "title": "About",
+      "value_1": "Cut the butter",
+      "value_1_line": "Croissants and cakes are made with butter and fresh cream, never shortcuts.",
+      "value_2": "Print your message",
+      "value_2_line": "Every word on a birthday cake is written by hand, not piped by a machine.",
+      "value_3": "Bake ahead",
+      "value_3_line": "Nothing waits in a case for a buyer. If it left the kitchen, it was baked for someone.",
+      "values_title": "What we will not do"
+    },
     "account": {
       "again": "Order again",
       "browse": "Start shopping",
@@ -264,6 +334,25 @@
       "transfer_note": "Write in the transfer",
       "zone_no_a": "We do not deliver to",
       "zone_no_b": "yet. Choose another district or collect it."
+    },
+    "contact": {
+      "address": "Where we are",
+      "bake_note": "We bake every morning. You can order online at any time, and we confirm by message.",
+      "call_btn": "Call the bakery",
+      "description": "Call, message or visit Mẻ Bánh in District 3, Ho Chi Minh City.",
+      "email": "Email",
+      "faq_line": "The short answers, before you write.",
+      "faq_title": "Questions we get asked",
+      "form_title": "Send us a message",
+      "hours": "Opening hours",
+      "lead": "Ask about an order, a custom cake or a delivery. We read every message and reply the same day.",
+      "phone": "Phone",
+      "title": "Contact",
+      "visit_note": "We are in District 3. We send the exact pick-up address when we confirm your order.",
+      "visit_title": "Find the bakery",
+      "ways_title": "Ways to reach us",
+      "zalo": "Zalo",
+      "zalo_btn": "Message on Zalo"
     },
     "home": {
       "description": "Birthday cakes, mousse cakes, cheesecakes, bread, croissants and cookies, baked to order every morning in Ho Chi Minh City.",
@@ -422,5 +511,14 @@
     "locale": "vi-VN",
     "logo": "",
     "name": "Mẻ Bánh"
+  },
+  "status": {
+    "baking": "Baking",
+    "cancelled": "Cancelled",
+    "confirmed": "Confirmed",
+    "delivered": "Delivered",
+    "new": "Order received",
+    "out_for_delivery": "Out for delivery",
+    "ready": "Ready to collect"
   }
 }
