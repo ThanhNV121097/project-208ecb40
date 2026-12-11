@@ -12,6 +12,11 @@ import Icon from "../components/Icon";
 import ProductCard, { brown, cream } from "../components/ProductCard";
 import Select from "../components/Select";
 
+/** One word of the site's, read as a plain string. */
+function useLabel(k: string): string {
+  return useContent<string>(k);
+}
+
 /**
  * THE CATALOGUE: a centred head over what there is and how many, the
  * categories as pills, a search and a sort, then the label and the notice to
@@ -35,17 +40,16 @@ export default function Shop() {
     q: t.q, search: ["name", "fact", "description", "ingredients"], sort: t.sort, page: t.page, pageSize: t.size,
   });
   const one = chosen.length === 1 ? departments.find((d) => d.id === chosen[0]) : undefined;
-  const label = (k: string) => useContent<string>(k);
-  const placeholder = label("pages.shop.search_placeholder");
-  const searchLabel = label("pages.shop.search_label");
+  const placeholder = useLabel("pages.shop.search_placeholder");
+  const searchLabel = useLabel("pages.shop.search_label");
   const sortOptions = [
-    { value: "", label: label("pages.shop.sort_featured") },
-    { value: "price", label: label("pages.shop.sort_price_low") },
-    { value: "-price", label: label("pages.shop.sort_price_high") },
-    { value: "name", label: label("pages.shop.sort_name") },
+    { value: "", label: useLabel("pages.shop.sort_featured") },
+    { value: "price", label: useLabel("pages.shop.sort_price_low") },
+    { value: "-price", label: useLabel("pages.shop.sort_price_high") },
+    { value: "name", label: useLabel("pages.shop.sort_name") },
   ];
-  const tagName = { bestseller: label("pages.shop.tag_bestseller"), new: label("pages.shop.tag_new"), seasonal: label("pages.shop.tag_seasonal") };
-  const noticeName = { 1: label("pages.shop.notice_1"), 2: label("pages.shop.notice_2") };
+  const tagName = { bestseller: useLabel("pages.shop.tag_bestseller"), new: useLabel("pages.shop.tag_new"), seasonal: useLabel("pages.shop.tag_seasonal") };
+  const noticeName = { 1: useLabel("pages.shop.notice_1"), 2: useLabel("pages.shop.notice_2") };
 
   // The box keeps what is being typed; the address takes it a moment later,
   // so a space typed at the end of a word is not trimmed away under the cursor.
@@ -91,7 +95,7 @@ export default function Shop() {
             className="min-w-0 flex-1 appearance-none bg-transparent py-3 text-base text-ink outline-none placeholder:text-ink-soft" />
         </label>
         <div className="sm:w-60">
-          <Select value={t.sort} onChange={(v) => t.set("sort", v)} options={sortOptions} aria-label={label("pages.shop.sort")} />
+          <Select value={t.sort} onChange={(v) => t.set("sort", v)} options={sortOptions} aria-label={useLabel("pages.shop.sort")} />
         </div>
       </div>
       {t.q && (
