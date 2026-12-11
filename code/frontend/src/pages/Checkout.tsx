@@ -11,6 +11,7 @@ import { hasBank, placeOrder } from "../lib/mock/orders";
 import { useSession } from "../lib/session";
 import type { Order, Product, Rules } from "../lib/shop";
 import { useBag, useRules } from "../lib/useBag";
+import BestSellers from "../components/BestSellers";
 import Icon, { type IconName } from "../components/Icon";
 import { brown } from "../components/ProductCard";
 import ProductImage from "../components/ProductImage";
@@ -121,12 +122,13 @@ export default function Checkout() {
 
 function EmptyCheckout() {
   return (
-    <div className="mx-auto max-w-[34rem] py-20 text-center">
-      <T k="pages.checkout.heading" as="h1" className="text-[length:var(--size-h1)] leading-[1.1] text-ink" />
-      <div className="mt-8 rounded bg-surface px-6 py-12">
+    <div className="py-16">
+      <T k="pages.checkout.heading" as="h1" className="block text-center text-[length:var(--size-h1)] leading-[1.1] text-ink" />
+      <div className="mx-auto mt-8 max-w-[34rem] rounded bg-surface px-6 py-12 text-center">
         <T k="pages.checkout.empty" as="p" className="font-display text-2xl text-ink" />
         <Link to="/shop" className={`mt-6 inline-block ${brown}`}><T k="pages.bag.browse" /></Link>
       </div>
+      <div className="text-left"><BestSellers /></div>
     </div>
   );
 }
