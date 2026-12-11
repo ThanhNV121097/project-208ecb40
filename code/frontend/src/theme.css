@@ -14,6 +14,8 @@
   --ink-soft: #7A6A58;
   --accent: #815F3A;
   --accent-ink: #FFF4E0;
+  /* The one band of colour: a soft tint of the accent, for the reviews band. */
+  --accent-soft: #EDE2D2;
   /* WHAT IS ABOUT TO BE LOST, and nothing else. A site's palette is the four
      colours its owner chose and this is not one of them: it is the colour of
      a delete button and of a field that failed, which have to read as that
