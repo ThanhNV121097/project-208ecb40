@@ -5,7 +5,7 @@ import AdminNextStep from "../components/AdminNextStep";
 import type { Order } from "../lib/shop";
 import { useAdminNav } from "./admin-nav";
 
-const SHOWN = ["number", "status", "name", "fulfilment", "date", "total", "payment"];
+const SHOWN = ["number", "status", "name", "date", "total", "payment"];
 
 /**
  * Every order that has come in, newest first, with the one button each needs
