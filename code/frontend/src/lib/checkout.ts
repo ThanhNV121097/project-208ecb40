@@ -1,4 +1,4 @@
-import type { OrderStatus, Product, Rules } from "./shop";
+import { commaList, type OrderStatus, type Product, type Rules } from "./shop";
 
 /**
  * What the checkout works out, kept out of the page so it can be tested:
@@ -90,7 +90,7 @@ export function validateOrder(d: OrderDraft, rules: Pick<Rules, "delivery_zones"
 /** Whether a district is on the delivery list, ignoring case. */
 export function servesZone(district: string, rules: Pick<Rules, "delivery_zones">): boolean {
   const want = district.trim().toLowerCase();
-  return want !== "" && (rules.delivery_zones ?? []).some((z) => z.toLowerCase() === want);
+  return want !== "" && commaList(rules.delivery_zones).some((z) => z.toLowerCase() === want);
 }
 
 /** The next order number: MB-1049 after MB-1048, whatever order the list is in. */
