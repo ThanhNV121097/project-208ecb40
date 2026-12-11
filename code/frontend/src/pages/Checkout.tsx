@@ -11,11 +11,10 @@ import { hasBank, placeOrder } from "../lib/mock/orders";
 import { useSession } from "../lib/session";
 import type { Order, Product } from "../lib/shop";
 import { useBag, useRules } from "../lib/useBag";
-import Icon from "../components/Icon";
+import Icon, { type IconName } from "../components/Icon";
 import { brown } from "../components/ProductCard";
 import ProductImage from "../components/ProductImage";
 import Select from "../components/Select";
-import type { IconName } from "../components/Icon";
 
 const CAKE_SHELVES = ["birthday-cakes", "mousse-cakes", "cheesecakes"];
 const input = "w-full appearance-none rounded-[var(--radius-sm)] border border-field bg-ground px-4 py-3 text-base text-ink aria-[invalid=true]:border-danger";
