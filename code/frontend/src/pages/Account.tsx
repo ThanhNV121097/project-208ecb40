@@ -7,7 +7,7 @@ import { formatDate, formatPrice } from "../lib/format";
 import { signOut, useSession } from "../lib/session";
 import { linesOf, type Order } from "../lib/shop";
 import Icon from "../components/Icon";
-import { brown, cream } from "../components/ProductCard";
+import { brown, white } from "../components/ProductCard";
 import StatusSteps from "../components/StatusSteps";
 
 const DONE = ["delivered", "cancelled"];
@@ -66,7 +66,7 @@ export default function Account() {
                     <StatusSteps status={o.status} fulfilment={o.fulfilment} />
                     <div className="mt-auto flex gap-3">
                       <Link to={`/order/${o.id}`} className={`flex-1 text-center ${brown}`}><T k="pages.account.view" /></Link>
-                      <button type="button" onClick={() => again(o)} className={`flex-1 border border-[var(--accent)] bg-ground ${cream}`}><T k="pages.account.again" /></button>
+                      <button type="button" onClick={() => again(o)} className={`flex-1 ${white}`}><T k="pages.account.again" /></button>
                     </div>
                   </li>
                 ))}
