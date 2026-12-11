@@ -1,0 +1,56 @@
+[
+  {
+    "id": "mb-1048", "number": "MB-1048", "name": "Alex Morgan", "phone": "090 000 0001", "email": "guest@example.com", "address": "Sample address, District 3", "fulfilment": "delivery", "date": "2026-12-13", "slot": "10:00 – 12:00",
+    "lines": "[{\"id\":\"red-velvet-cake\",\"name\":\"Red Velvet Cake\",\"variant\":\"Ø 18 cm · serves 10–12\",\"price\":610000,\"qty\":1},{\"id\":\"butter-croissant\",\"name\":\"Butter Croissant\",\"variant\":\"Box of 6\",\"price\":250000,\"qty\":1}]",
+    "items": ["1 × Red Velvet Cake · Ø 18 cm", "1 × Butter Croissant · Box of 6"], "item_count": 2, "subtotal": 860000, "delivery_fee": 0, "total": 860000,
+    "payment": "bank_transfer", "paid": false, "status": "new", "cake_message": "Happy birthday, Dad", "note": "", "_source": "assumed", "created_at": "2026-12-10T19:42:00.000Z", "updated_at": "2026-12-10T19:42:00.000Z"
+  },
+  {
+    "id": "mb-1044", "number": "MB-1044", "name": "Alex Morgan", "phone": "090 000 0001", "email": "guest@example.com", "address": "Sample address, District 3", "fulfilment": "delivery", "date": "2026-12-07", "slot": "8:00 – 10:00",
+    "lines": "[{\"id\":\"burnt-basque-cheesecake\",\"name\":\"Burnt Basque Cheesecake\",\"variant\":\"Ø 15 cm · serves 6–8\",\"price\":520000,\"qty\":1}]",
+    "items": ["1 × Burnt Basque Cheesecake · Ø 15 cm"], "item_count": 1, "subtotal": 520000, "delivery_fee": 0, "total": 520000,
+    "payment": "cash_on_delivery", "paid": true, "status": "delivered", "cake_message": "", "note": "", "_source": "assumed", "created_at": "2026-12-04T20:10:00.000Z", "updated_at": "2026-12-07T09:30:00.000Z"
+  },
+  {
+    "id": "mb-1031", "number": "MB-1031", "name": "Alex Morgan", "phone": "090 000 0001", "email": "guest@example.com", "address": "", "fulfilment": "pickup", "date": "2026-11-22", "slot": "8:00 – 12:00",
+    "lines": "[{\"id\":\"chocolate-chunk-cookies\",\"name\":\"Chocolate Chunk Cookies\",\"variant\":\"Box of 12\",\"price\":280000,\"qty\":1}]",
+    "items": ["1 × Chocolate Chunk Cookies · Box of 12"], "item_count": 1, "subtotal": 280000, "delivery_fee": 0, "total": 280000,
+    "payment": "bank_transfer", "paid": true, "status": "delivered", "cake_message": "", "note": "", "_source": "assumed", "created_at": "2026-11-20T18:05:00.000Z", "updated_at": "2026-11-22T10:15:00.000Z"
+  },
+  {
+    "id": "mb-1047", "number": "MB-1047", "name": "Thu Nguyen", "phone": "090 000 0002", "email": "thu@example.com", "address": "Sample address, Binh Thanh", "fulfilment": "delivery", "date": "2026-12-12", "slot": "14:00 – 16:00",
+    "lines": "[{\"id\":\"fresh-fruit-cream-cake\",\"name\":\"Fresh Fruit Cream Cake\",\"variant\":\"Ø 20 cm · serves 14–16\",\"price\":720000,\"qty\":1}]",
+    "items": ["1 × Fresh Fruit Cream Cake · Ø 20 cm"], "item_count": 1, "subtotal": 720000, "delivery_fee": 0, "total": 720000,
+    "payment": "bank_transfer", "paid": true, "status": "confirmed", "cake_message": "Chuc mung sinh nhat Bo", "note": "Please ring the bell twice.", "_source": "assumed", "created_at": "2026-12-09T21:12:00.000Z", "updated_at": "2026-12-10T08:02:00.000Z"
+  },
+  {
+    "id": "mb-1046", "number": "MB-1046", "name": "Hung Le", "phone": "090 000 0003", "email": "hung@example.com", "address": "Sample address, District 1", "fulfilment": "delivery", "date": "2026-12-11", "slot": "10:00 – 12:00",
+    "lines": "[{\"id\":\"chocolate-mousse-cake\",\"name\":\"Chocolate Mousse Cake\",\"variant\":\"Ø 15 cm · serves 6–8\",\"price\":520000,\"qty\":1},{\"id\":\"almond-croissant\",\"name\":\"Almond Croissant\",\"variant\":\"Box of 4\",\"price\":205000,\"qty\":1}]",
+    "items": ["1 × Chocolate Mousse Cake · Ø 15 cm", "1 × Almond Croissant · Box of 4"], "item_count": 2, "subtotal": 725000, "delivery_fee": 0, "total": 725000,
+    "payment": "cash_on_delivery", "paid": false, "status": "baking", "cake_message": "", "note": "", "_source": "assumed", "created_at": "2026-12-09T17:30:00.000Z", "updated_at": "2026-12-11T05:40:00.000Z"
+  },
+  {
+    "id": "mb-1045", "number": "MB-1045", "name": "Mai Pham", "phone": "090 000 0004", "email": "mai@example.com", "address": "Sample address, District 3", "fulfilment": "delivery", "date": "2026-12-11", "slot": "8:00 – 10:00",
+    "lines": "[{\"id\":\"country-sourdough\",\"name\":\"Country Sourdough\",\"variant\":\"Whole loaf · 700 g\",\"price\":98000,\"qty\":2},{\"id\":\"morning-baguette\",\"name\":\"Morning Baguette\",\"variant\":\"Pack of 3\",\"price\":78000,\"qty\":1}]",
+    "items": ["2 × Country Sourdough · Whole loaf", "1 × Morning Baguette · Pack of 3"], "item_count": 3, "subtotal": 274000, "delivery_fee": 30000, "total": 304000,
+    "payment": "cash_on_delivery", "paid": false, "status": "out_for_delivery", "cake_message": "", "note": "", "_source": "assumed", "created_at": "2026-12-10T08:44:00.000Z", "updated_at": "2026-12-11T07:50:00.000Z"
+  },
+  {
+    "id": "mb-1043", "number": "MB-1043", "name": "Vinh Tran", "phone": "090 000 0005", "email": "vinh@example.com", "address": "", "fulfilment": "pickup", "date": "2026-12-06", "slot": "14:00 – 18:00",
+    "lines": "[{\"id\":\"new-york-cheesecake\",\"name\":\"New York Cheesecake\",\"variant\":\"Slice · serves 1\",\"price\":95000,\"qty\":4}]",
+    "items": ["4 × New York Cheesecake · Slice"], "item_count": 4, "subtotal": 380000, "delivery_fee": 0, "total": 380000,
+    "payment": "bank_transfer", "paid": true, "status": "delivered", "cake_message": "", "note": "", "_source": "assumed", "created_at": "2026-12-04T15:20:00.000Z", "updated_at": "2026-12-06T15:00:00.000Z"
+  },
+  {
+    "id": "mb-1042", "number": "MB-1042", "name": "Oanh Do", "phone": "090 000 0006", "email": "oanh@example.com", "address": "Sample address, Phu Nhuan", "fulfilment": "delivery", "date": "2026-12-05", "slot": "16:00 – 18:00",
+    "lines": "[{\"id\":\"dark-chocolate-cake\",\"name\":\"Dark Chocolate Cake\",\"variant\":\"Ø 15 cm · serves 6–8\",\"price\":450000,\"qty\":1}]",
+    "items": ["1 × Dark Chocolate Cake · Ø 15 cm"], "item_count": 1, "subtotal": 450000, "delivery_fee": 30000, "total": 480000,
+    "payment": "bank_transfer", "paid": true, "status": "delivered", "cake_message": "Happy 30th, Van", "note": "", "_source": "assumed", "created_at": "2026-12-02T20:55:00.000Z", "updated_at": "2026-12-05T17:10:00.000Z"
+  },
+  {
+    "id": "mb-1041", "number": "MB-1041", "name": "Khoa Bui", "phone": "090 000 0007", "email": "khoa@example.com", "address": "Sample address, District 10", "fulfilment": "delivery", "date": "2026-12-04", "slot": "10:00 – 12:00",
+    "lines": "[{\"id\":\"matcha-shortbread\",\"name\":\"Matcha Shortbread\",\"variant\":\"Box of 6\",\"price\":160000,\"qty\":1}]",
+    "items": ["1 × Matcha Shortbread · Box of 6"], "item_count": 1, "subtotal": 160000, "delivery_fee": 30000, "total": 190000,
+    "payment": "cash_on_delivery", "paid": false, "status": "cancelled", "cake_message": "", "note": "Cancelled by the customer before baking.", "_source": "assumed", "created_at": "2026-12-02T09:00:00.000Z", "updated_at": "2026-12-03T10:00:00.000Z"
+  }
+]
