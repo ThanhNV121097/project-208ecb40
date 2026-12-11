@@ -170,7 +170,7 @@ function Reviews() {
         ))}
       </ul>
       <p className="mt-10 text-center">
-        <Link to="/about" className={`inline-block ${cream} bg-ground border border-[var(--accent)]`}><T k="home.reviews.all" /></Link>
+        <Link to="/about" className={`inline-block border border-[var(--accent)] ${cream}`}><T k="home.reviews.all" /></Link>
       </p>
     </section>
   );
