@@ -1,14 +1,17 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { T, useList } from "../editable";
+import { T, useContent, useList } from "../editable";
 import { usePageMeta } from "../seo";
 import { useCollection } from "../data";
 import { Picture } from "../picture";
-import type { Department, Product, Promise as Promised, Slide } from "../lib/shop";
+import { SplitHeading } from "../motion";
+import { formatDate } from "../lib/format";
+import { ratingOf, type Department, type Product, type Promise as Promised, type Review, type Slide } from "../lib/shop";
 import Grid from "../components/Grid";
 import Icon from "../components/Icon";
 import PhotoCard from "../components/PhotoCard";
 import ProductCard, { cream } from "../components/ProductCard";
+import Rating from "../components/Rating";
 import SectionHead from "../components/SectionHead";
 import SiteHeader from "../components/SiteHeader";
 
@@ -19,15 +22,16 @@ const onPhotoLight = "rounded-[var(--radius-sm)] bg-[var(--pill-light)] px-5 py-
  * THE HOME PAGE. One photograph fills the first screen, brown throughout,
  * with the header across its top in cream and the serif line over its left;
  * under it three promises, each a photograph with its words laid on it; then
- * the goods, three to a row, under a centred head; then the collections as a
- * mosaic of photographs.
+ * the goods, three to a row, under a centred head; then the categories as a
+ * mosaic of photographs; and last, what customers say, on the one band of
+ * soft colour.
  *
  * Every heading is centred and every heading is the serif. A band with
  * nothing in it is not drawn.
  */
 export default function Home() {
   usePageMeta("pages.home.title", "pages.home.description");
-  const products = useCollection<Product>("products", { where: { status: "live" }, pageSize: 6 }).items;
+  const products = useCollection<Product>("products", { where: { status: "live", tag: ["bestseller", "new"] }, pageSize: 6 }).items;
   const departments = useCollection<Department>("categories", { pageSize: 12 }).items;
   const promises = useList<Promised>("home.promises");
   return (
@@ -56,6 +60,8 @@ export default function Home() {
       )}
 
       {departments.length > 0 && <Collections items={departments} />}
+
+      <Reviews />
     </>
   );
 }
@@ -68,10 +74,12 @@ export default function Home() {
  */
 function Hero() {
   const slides = useList<Slide>("hero.slides").slice(0, 3);
+  const backLabel = useContent("hero.back");
+  const nextLabel = useContent("hero.next");
   const [at, setAt] = useState(0);
   const i = Math.min(at, Math.max(slides.length - 1, 0));
   const slide = slides[i];
-  const round = "grid h-9 w-9 place-items-center rounded-full bg-[var(--pill-dark)] text-[var(--on-photo)]";
+  const round = "grid h-10 w-10 place-items-center rounded-full bg-[var(--pill-dark)] text-[var(--on-photo)]";
   return (
     <section className="relative mx-[calc(var(--gutter)*-1)] flex min-h-[34rem] flex-col justify-center overflow-hidden bg-[var(--photo-deep)] text-[var(--on-photo)] lg:h-[42rem]">
       {slide?.image && <Picture key={slide.image} src={slide.image} alt="" loading="eager" motion="parallax" width={1600} height={900} className="absolute inset-0 h-full w-full object-cover" />}
@@ -81,14 +89,14 @@ function Hero() {
       <SiteHeader over />
       {slide && (
         <div className="relative mx-auto w-full max-w-page px-[var(--gutter)] pt-[var(--header-h)]">
-          <T key={i} k={`hero.slides.${i}.headline`} as="h1" className="max-w-[13ch] text-[length:var(--size-h1)] leading-[1.08]" />
+          <SplitHeading key={i} k={`hero.slides.${i}.headline`} as="h1" className="max-w-[13ch] text-[length:var(--size-h1)] leading-[1.08]" />
           <Link to={slide.href} data-testid="hero-cta" data-magnetic="" className={`mt-8 inline-block ${cream}`}><T k={`hero.slides.${i}.cta`} /></Link>
         </div>
       )}
       {slides.length > 1 && (
         <div className="absolute bottom-6 right-[var(--gutter)] flex items-center gap-2">
-          <button type="button" aria-label="Previous photograph" data-testid="hero-back" onClick={() => setAt((i + slides.length - 1) % slides.length)} className={round}><Icon name="back" size={18} /></button>
-          <button type="button" aria-label="Next photograph" data-testid="hero-next" onClick={() => setAt((i + 1) % slides.length)} className={round}><Icon name="next" size={18} /></button>
+          <button type="button" aria-label={backLabel} data-testid="hero-back" onClick={() => setAt((i + slides.length - 1) % slides.length)} className={round}><Icon name="back" size={18} /></button>
+          <button type="button" aria-label={nextLabel} data-testid="hero-next" onClick={() => setAt((i + 1) % slides.length)} className={round}><Icon name="next" size={18} /></button>
         </div>
       )}
     </section>
@@ -96,9 +104,9 @@ function Hero() {
 }
 
 /**
- * The collections as a mosaic: the first tall at the left, the next two
+ * The categories as a mosaic: the first tall at the left, the next two
  * stacked at its right, and any more as a row beneath — each a photograph
- * with the collection's name in the serif and a white button on it.
+ * with the category's name in the serif and a white button on it.
  */
 function Collections({ items }: { items: Department[] }) {
   const card = (d: Department, className: string) => (
@@ -124,6 +132,46 @@ function Collections({ items }: { items: Department[] }) {
       {more.length > 0 && (
         <div className="mt-4"><Grid max={3} phone={1}>{more.map((d) => card(d, "aspect-[3/2]"))}</Grid></div>
       )}
+    </section>
+  );
+}
+
+/**
+ * What customers say, on the one band of soft colour: the average and the
+ * number of reviews are worked out from the reviews themselves, then the
+ * three newest, each with the cake it is about.
+ */
+function Reviews() {
+  const newest = useCollection<Review>("reviews", { sort: "-date", pageSize: 3 });
+  const all = useCollection<Review>("reviews", { pageSize: 200 }).items;
+  const products = useCollection<Product>("products", { pageSize: 100 }).items;
+  const { average, count } = ratingOf(all);
+  if (newest.items.length === 0) return null;
+  return (
+    <section className="mt-24 rounded bg-[var(--accent-soft)] px-6 py-16 lg:px-12">
+      <SectionHead k="home.reviews" />
+      <p className="-mt-4 mb-10 flex items-center justify-center gap-2 text-sm text-ink">
+        <Rating value={average} />
+        <span className="font-semibold tabular-nums">{average.toFixed(1)}</span>
+        <T k="home.reviews.rated" className="text-ink-soft" />
+        <span data-count="" className="font-semibold tabular-nums">{count}</span>
+      </p>
+      <ul className="grid gap-4 md:grid-cols-3 lg:gap-5">
+        {newest.items.map((r) => (
+          <li key={r.id} data-record={`reviews:${r.id}`} className="flex flex-col gap-4 rounded bg-ground p-6">
+            <Rating value={r.rating} size={16} />
+            <p className="text-[0.9375rem] leading-relaxed text-ink">{r.text}</p>
+            <p className="mt-auto flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-xs text-ink-soft">
+              <span className="font-medium text-ink">{r.name}</span>
+              <Link to={`/shop/${r.product}`} className="underline-offset-4 hover:underline">{products.find((p) => p.id === r.product)?.name}</Link>
+              <span className="tabular-nums">{formatDate(r.date, "medium")}</span>
+            </p>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-10 text-center">
+        <Link to="/about" className={`inline-block ${cream} bg-ground border border-[var(--accent)]`}><T k="home.reviews.all" /></Link>
+      </p>
     </section>
   );
 }
