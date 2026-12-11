@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { T, useContent, useList } from "../editable";
 import { usePageMeta } from "../seo";
 import ContactForm from "../components/ContactForm";
@@ -61,6 +62,10 @@ export default function Contact() {
             )}
             <li className="flex items-start gap-3 rounded border border-line p-5 text-sm text-ink-soft">
               <Icon name="info" size={20} className="mt-0.5 text-accent" /><T k="pages.contact.bake_note" />
+            </li>
+            <li className="flex flex-wrap gap-3 pt-1">
+              <Link to="/shop" className={`inline-flex items-center gap-2 ${brown}`}><Icon name="cart" size={16} /><T k="pages.contact.order_btn" /></Link>
+              <Link to="/policies/delivery" className={`inline-flex items-center gap-2 ${white}`}><Icon name="shipping" size={16} /><T k="footer.delivery" /></Link>
             </li>
           </ul>
         </div>
