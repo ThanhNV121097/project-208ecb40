@@ -8,7 +8,7 @@ import { linesOf, type Order as Item, type Product } from "../lib/shop";
 import { useRules } from "../lib/useBag";
 import Icon from "../components/Icon";
 import PageBand from "../components/PageBand";
-import { brown, cream } from "../components/ProductCard";
+import { brown, white } from "../components/ProductCard";
 import ProductImage from "../components/ProductImage";
 import StatusSteps from "../components/StatusSteps";
 
@@ -114,7 +114,7 @@ export default function Order() {
             <T k="pages.order.help_title" as="h3" className="mb-2 text-lg" />
             <T k="pages.order.help_line" as="p" className="text-ink-soft" />
             <p className="mt-4 flex flex-wrap gap-3">
-              <Link to="/contact" className={`inline-flex items-center gap-2 border border-[var(--accent)] ${cream}`}><Icon name="chat" size={16} /><T k="pages.order.contact" /></Link>
+              <Link to="/contact" className={`inline-flex items-center gap-2 ${white}`}><Icon name="chat" size={16} /><T k="pages.order.contact" /></Link>
               <Link to="/account" className="inline-flex items-center gap-2 px-2 py-2.5 text-sm text-ink-soft underline-offset-4 hover:underline"><T k="pages.order.all_orders" /></Link>
             </p>
             {item.created_at && <p className="mt-4 text-xs text-ink-soft"><T k="pages.order.placed" /> <span className="tabular-nums">{formatDateTime(item.created_at)}</span></p>}
