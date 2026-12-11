@@ -63,6 +63,8 @@ export default function Checkout() {
   const when = date || earliest;
   const totals = orderTotals(lines, fulfilment, rules);
   const slots = (fulfilment === "delivery" ? rules.delivery_slots : rules.pickup_slots) ?? [];
+  // The first window is chosen until the customer picks another, so a pick-up is one click less.
+  const slotValue = slot && slots.includes(slot) ? slot : slots[0] ?? "";
   const cakes = lines.some((l) => CAKE_SHELVES.includes(products.find((p) => p.id === l.id)?.category ?? ""));
   const tooSmall = belowMinimum(totals.subtotal, fulfilment, rules);
 
@@ -88,7 +90,7 @@ export default function Checkout() {
       if (!address.trim()) bad.address = required;
       if (!servesZone(district, rules)) bad.district = required;
     }
-    if (!slot) bad.slot = required;
+    if (!slotValue) bad.slot = required;
     if (when < earliest) bad.date = required;
     setErrors(bad);
     if (Object.keys(bad).length > 0 || tooSmall) {
@@ -101,7 +103,7 @@ export default function Checkout() {
       const order = await placeOrder({
         name: name.trim(), phone: phone.trim(), email: email.trim(),
         address: fulfilment === "delivery" ? `${address.trim()}, ${district}` : "",
-        fulfilment, date: when, slot,
+        fulfilment, date: when, slot: slotValue,
         lines: lines.map((l) => ({ id: l.id, name: l.name, variant: l.variant, price: l.price, qty: l.qty })),
         subtotal: totals.subtotal, delivery_fee: totals.fee, total: totals.total,
         payment, cake_message: cakes ? message.trim() : "", note: note.trim(),
@@ -126,10 +128,10 @@ export default function Checkout() {
           <Step n={1} k="pages.checkout.s1">
             <div className="grid gap-4 sm:grid-cols-2">
               <Field k="name" error={errors.name}>
-                <input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" maxLength={MAX_LENGTH.name} aria-invalid={Boolean(errors.name)} className={input} />
+                <input id="checkout-name" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" maxLength={MAX_LENGTH.name} aria-invalid={Boolean(errors.name)} className={input} />
               </Field>
               <Field k="phone" error={errors.phone}>
-                <input value={phone} onChange={(e) => setPhone(e.target.value)} type="tel" autoComplete="tel" maxLength={20} aria-invalid={Boolean(errors.phone)} className={input} />
+                <input id="checkout-phone" value={phone} onChange={(e) => setPhone(e.target.value)} type="tel" autoComplete="tel" maxLength={20} aria-invalid={Boolean(errors.phone)} className={input} />
               </Field>
             </div>
             <Field k="email">
@@ -169,7 +171,7 @@ export default function Checkout() {
                 <input type="date" value={when} min={earliest} onChange={(e) => setDate(e.target.value)} aria-invalid={Boolean(errors.date)} data-testid="checkout-date" className={input} />
               </Field>
               <Field k="slot" error={errors.slot} invalid={Boolean(errors.slot)}>
-                <Select value={slot} onChange={setSlot} placeholder={slotPlaceholder} aria-label={slotPlaceholder} options={slots.map((s) => ({ value: s, label: s }))} />
+                <Select value={slotValue} onChange={setSlot} placeholder={slotPlaceholder} aria-label={slotPlaceholder} options={slots.map((s) => ({ value: s, label: s }))} />
               </Field>
             </div>
             <p className="flex items-start gap-2 text-sm text-ink-soft">
