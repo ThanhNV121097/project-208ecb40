@@ -60,6 +60,33 @@ export function noticeDays(lines: readonly { id: string }[], products: readonly 
   return days.length > 0 ? Math.max(...days) : 1;
 }
 
+export interface OrderDraft {
+  name: string;
+  phone: string;
+  fulfilment: Fulfilment;
+  address: string;
+  district: string;
+  slot: string;
+  when: string;
+  earliest: string;
+}
+
+/**
+ * What is missing or wrong in an order before it is sent, by field: a name
+ * and a phone always; an address and a district on the delivery list for a
+ * delivery; a window; a day no earlier than the earliest. Empty means send it.
+ */
+export function validateOrder(d: OrderDraft, rules: Pick<Rules, "delivery_zones">, message: string): Record<string, string> {
+  const bad: Record<string, string> = {};
+  if (!d.name.trim()) bad.name = message;
+  if (!d.phone.trim()) bad.phone = message;
+  if (d.fulfilment === "delivery" && !d.address.trim()) bad.address = message;
+  if (d.fulfilment === "delivery" && !servesZone(d.district, rules)) bad.district = message;
+  if (!d.slot) bad.slot = message;
+  if (d.when < d.earliest) bad.date = message;
+  return bad;
+}
+
 /** Whether a district is on the delivery list, ignoring case. */
 export function servesZone(district: string, rules: Pick<Rules, "delivery_zones">): boolean {
   const want = district.trim().toLowerCase();
