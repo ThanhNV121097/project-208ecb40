@@ -7,6 +7,7 @@ import { formatPrice } from "../lib/format";
 import { sizesOf, type Department, type Product } from "../lib/shop";
 
 export const cream = "rounded-[var(--radius-sm)] bg-surface px-5 py-2.5 text-sm font-medium text-ink hover:opacity-90";
+export const white = "rounded-[var(--radius-sm)] border border-field bg-ground px-5 py-2.5 text-sm font-medium text-ink hover:opacity-90";
 export const brown = "rounded-[var(--radius-sm)] bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink hover:opacity-90";
 
 /**
