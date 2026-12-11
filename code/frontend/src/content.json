@@ -515,6 +515,10 @@
       "quantity": "How many",
       "rated": "from",
       "related": "More from this shelf",
+      "related_head": {
+        "line": "Baked the same way and ordered the same way.",
+        "title": "More from the oven"
+      },
       "reviews_none": "No reviews yet for this one.",
       "reviews_title": "What customers say",
       "reviews_word": "reviews",
