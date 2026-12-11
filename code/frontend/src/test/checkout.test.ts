@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  belowMinimum, deliveryFee, earliestDay, nextOrderNumber, nextStatus, noticeDays, orderTotals, servesZone, stepOf, toFreeDelivery,
+  advance, belowMinimum, deliveryFee, earliestDay, nextOrderNumber, nextStatus, noticeDays, orderTotals, servesZone, stepOf, toFreeDelivery,
 } from "../lib/checkout";
 import { fromPrice, ratingOf, sizesOf, type Product } from "../lib/shop";
 
@@ -112,6 +112,20 @@ describe("order numbers and status", () => {
   it("places a cancelled order outside the steps", () => {
     expect(stepOf("cancelled")).toBe(-1);
     expect(stepOf("baking")).toBe(2);
+  });
+});
+
+describe("moving an order on", () => {
+  it("marks a confirmed bank transfer as paid", () => {
+    expect(advance({ status: "new", payment: "bank_transfer" })).toEqual({ status: "confirmed", paid: true });
+  });
+  it("leaves cash unpaid until it is delivered", () => {
+    expect(advance({ status: "new", payment: "cash_on_delivery" })).toEqual({ status: "confirmed", paid: false });
+    expect(advance({ status: "out_for_delivery", payment: "cash_on_delivery", paid: false })).toEqual({ status: "delivered", paid: true });
+  });
+  it("has nowhere to go from delivered or cancelled", () => {
+    expect(advance({ status: "delivered", payment: "bank_transfer", paid: true })).toBeNull();
+    expect(advance({ status: "cancelled", payment: "bank_transfer" })).toBeNull();
   });
 });
 
