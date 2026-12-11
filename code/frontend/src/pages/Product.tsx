@@ -35,6 +35,7 @@ export default function Product() {
   useRecordMeta(item ? { name: item.name, description: item.description, image: item.image, price: fromPrice(item), currency: "VND" } : null);
   const departments = useCollection<Department>("categories", { pageSize: 24 }).items;
   const reviews = useCollection<Review>("reviews", { where: { product: id }, sort: "-date", pageSize: 50 }).items;
+  const siblings = useCollection<Item>("products", { where: { category: item?.category, status: "live" }, pageSize: 1 }).total;
   const [size, setSize] = useState("");
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
@@ -147,7 +148,7 @@ export default function Product() {
         { label: <T k="pages.product.tab_about" />, content: (
           <div className="max-w-[62ch] space-y-3 leading-relaxed text-ink">
             <p>{item.description}</p>
-            {item.message_note !== undefined ? null : <p className="text-sm text-ink-soft"><T k="pages.product.message_note" /></p>}
+            {item.category === "birthday-cakes" && <p className="text-sm text-ink-soft"><T k="pages.product.message_note" /></p>}
           </div>
         ) },
         { label: <T k="pages.product.tab_made" />, content: (
@@ -184,7 +185,7 @@ export default function Product() {
         ) },
       ]} />
 
-      <RelatedRow<Item> collection="products" exclude={item.id} where={{ category: item.category, status: "live" }} max={3} className="mt-20"
+      <RelatedRow<Item> collection="products" exclude={item.id} where={siblings >= 4 ? { category: item.category, status: "live" } : { status: "live" }} max={3} className="mt-20"
         title={<SectionHead k="pages.product.related_head" />}>
         {(p) => <ProductCard product={p} />}
       </RelatedRow>
