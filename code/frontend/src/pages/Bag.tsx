@@ -9,7 +9,7 @@ import type { Product } from "../lib/shop";
 import { useBag, useRules } from "../lib/useBag";
 import Grid from "../components/Grid";
 import Icon from "../components/Icon";
-import ProductCard, { brown, cream } from "../components/ProductCard";
+import ProductCard, { brown, white } from "../components/ProductCard";
 import ProductImage from "../components/ProductImage";
 import QuantityStepper from "../components/QuantityStepper";
 import SectionHead from "../components/SectionHead";
@@ -88,7 +88,7 @@ export default function Bag() {
               <span><T k="pages.bag.notice_title" />: <span className="font-medium">{formatDate(ready, "long")}</span></span>
             </p>
             <div className="mt-6 flex gap-3">
-              <Link to="/shop" className={`flex-1 text-center ${cream} bg-ground`}><T k="pages.bag.continue" /></Link>
+              <Link to="/shop" className={`flex-1 text-center ${white}`}><T k="pages.bag.continue" /></Link>
               <Link to="/checkout" data-testid="bag-checkout" className={`flex-1 text-center ${brown}`}><T k="pages.bag.checkout" /></Link>
             </div>
             <T k="pages.bag.pay_note" as="p" className="mt-4 text-xs leading-relaxed text-ink-soft" />
