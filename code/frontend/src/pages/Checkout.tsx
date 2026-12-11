@@ -9,7 +9,7 @@ import { formatDate, formatPrice } from "../lib/format";
 import { focusFirstInvalid, MAX_LENGTH } from "../lib/forms";
 import { hasBank, placeOrder } from "../lib/mock/orders";
 import { useSession } from "../lib/session";
-import type { Order, Product, Rules } from "../lib/shop";
+import { commaList, type Order, type Product, type Rules } from "../lib/shop";
 import { useBag, useRules } from "../lib/useBag";
 import BestSellers from "../components/BestSellers";
 import Icon, { type IconName } from "../components/Icon";
@@ -65,7 +65,7 @@ export default function Checkout() {
   const earliest = earliestDay(new Date(), noticeDays(lines, products), rules.cutoff_hour);
   const when = v.date || earliest;
   const totals = orderTotals(lines, v.fulfilment, rules);
-  const slots = (v.fulfilment === "delivery" ? rules.delivery_slots : rules.pickup_slots) ?? [];
+  const slots = commaList(v.fulfilment === "delivery" ? rules.delivery_slots : rules.pickup_slots);
   // The first window is chosen until the customer picks another, so a pick-up is one click less.
   const slot = slots.includes(v.slot) ? v.slot : slots[0] ?? "";
   const cakes = lines.some((l) => CAKE_SHELVES.includes(products.find((p) => p.id === l.id)?.category ?? ""));
@@ -105,7 +105,7 @@ export default function Checkout() {
     <div className="py-10">
       <div className="mx-auto max-w-[40rem] text-center">
         <T k="pages.checkout.heading" as="h1" className="text-[length:var(--size-h1)] leading-[1.1] text-ink" />
-        <T k="pages.checkout.lead" as="p" className="mx-auto mt-3 max-w-[32rem] text-sm leading-relaxed text-ink-soft" />
+        <T k="pages.checkout.lead" as="p" className="mx-auto mt-5 max-w-[32rem] text-sm leading-relaxed text-ink-soft" />
       </div>
       <form onSubmit={(e) => void submit(e)} noValidate className="mt-10 flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-14">
         <div className="flex min-w-0 flex-1 flex-col gap-12">
@@ -168,7 +168,7 @@ function DeliveryStep({ v, set, errors, rules, tooSmall }: StepProps & { rules: 
           </Field>
           <Field k="district" error={errors.district} invalid={Boolean(errors.district)}>
             <Select value={v.district} onChange={(d) => set("district", d)} placeholder={districtPlaceholder} aria-label={districtPlaceholder}
-              options={(rules.delivery_zones ?? []).map((z) => ({ value: z, label: z }))} />
+              options={commaList(rules.delivery_zones).map((z) => ({ value: z, label: z }))} />
           </Field>
           {tooSmall && <TooSmall min={rules.min_order} />}
         </>
