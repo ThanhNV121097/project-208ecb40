@@ -11,7 +11,7 @@
   --ground: #FFFFFF;
   --surface: #EBE2D9;
   --ink: #33271B;
-  --ink-soft: #7A6A58;
+  --ink-soft: #6E5E4C;
   --accent: #815F3A;
   --accent-ink: #FFF4E0;
   /* The one band of colour: a soft tint of the accent, for the reviews band. */
@@ -53,7 +53,7 @@
   /* The scale a landing page wants, which is not the scale a shop wants.
      Choose both for what this site has to fit; 76px / 52px is the ceiling,
      not the target. */
-  --size-h1: clamp(2.25rem, 3.9vw, 3.5rem);
+  --size-h1: clamp(2.5rem, 3.9vw, 3.5rem);
   --size-h2: clamp(1.75rem, 2.8vw, 2.5rem);
 
   --radius: 12px;
@@ -89,7 +89,7 @@
   /* Words drawn ON that tile — a <Picture> block's caption where a product
      has no photograph yet. The tile is light in both modes, so --ink-soft
      (light on a dark site) was invisible there. */
-  --product-ground-ink: #7A6A58;
+  --product-ground-ink: #6E5E4C;
 
   /* The ground and the ink of a <Picture> block standing where a photograph
      is not there yet. The site's own surface by default; <ProductImage>
@@ -176,6 +176,15 @@
   [data-dashboard] {
     background-color: var(--ground);
     color: var(--ink);
+  }
+}
+
+/* A number field is drawn by the site, never by the operating system: the
+   management forms' number inputs (days of notice, prices) carry no spinner. */
+@layer base {
+  input[type="number"] {
+    appearance: none;
+    -moz-appearance: textfield;
   }
 }
 
