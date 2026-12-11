@@ -5,7 +5,7 @@ import { digits } from "../components/ContactDock";
 import Icon from "../components/Icon";
 import MapEmbed from "../components/MapEmbed";
 import PageBand from "../components/PageBand";
-import { brown, cream } from "../components/ProductCard";
+import { brown, white } from "../components/ProductCard";
 import SocialIcon from "../components/SocialIcon";
 
 /**
@@ -47,7 +47,7 @@ export default function Contact() {
             {chat && (
               <li className="flex items-center justify-between gap-4 rounded bg-surface p-5">
                 <span className="flex items-center gap-3"><SocialIcon network="zalo" size={20} className="text-accent" /><T k="pages.contact.zalo" className="font-medium text-ink" /></span>
-                <a href={`https://zalo.me/${chat}`} target="_blank" rel="noreferrer" className={`inline-flex items-center gap-2 ${cream} bg-ground border border-[var(--accent)]`}><SocialIcon network="zalo" size={16} /><T k="pages.contact.zalo_btn" /></a>
+                <a href={`https://zalo.me/${chat}`} target="_blank" rel="noreferrer" className={`inline-flex items-center gap-2 ${white}`}><SocialIcon network="zalo" size={16} /><T k="pages.contact.zalo_btn" /></a>
               </li>
             )}
             {email && (
