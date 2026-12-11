@@ -1,4 +1,5 @@
 import { T } from "../editable";
+import { commaList } from "../lib/shop";
 import { useRules } from "../lib/useBag";
 import { formatPrice, formatTime } from "../lib/format";
 import PolicyPage from "../components/PolicyPage";
@@ -22,7 +23,7 @@ function DeliveryNumbers() {
     ["cutoff", formatTime(new Date(2000, 0, 1, rules.cutoff_hour))],
   ];
   return (
-    <section data-testid="delivery-numbers" className="mx-auto mt-14 max-w-[60rem] rounded bg-surface p-6 sm:p-8">
+    <section data-testid="delivery-numbers" className="mx-auto mt-16 max-w-[60rem] rounded bg-surface px-6 py-10 sm:px-10">
       <T k="policies.delivery.rules.title" as="h2" className="mb-6 text-2xl text-ink" />
       <dl className="grid gap-x-10 gap-y-4 text-sm sm:grid-cols-2">
         {rows.map(([k, v]) => (
@@ -33,15 +34,15 @@ function DeliveryNumbers() {
         ))}
         <div className="sm:col-span-2">
           <dt className="mb-2 text-ink-soft"><T k="policies.delivery.rules.zones" /></dt>
-          <dd className="flex flex-wrap gap-2">{(rules.delivery_zones ?? []).map((z) => <span key={z} className="rounded-full bg-ground px-3 py-1 text-ink">{z}</span>)}</dd>
+          <dd className="flex flex-wrap gap-2">{commaList(rules.delivery_zones).map((z) => <span key={z} className="rounded-full bg-ground px-3 py-1 text-ink">{z}</span>)}</dd>
         </div>
         <div>
           <dt className="mb-2 text-ink-soft"><T k="policies.delivery.rules.delivery_slots" /></dt>
-          <dd className="flex flex-wrap gap-2">{(rules.delivery_slots ?? []).map((z) => <span key={z} className="rounded-full bg-ground px-3 py-1 tabular-nums text-ink">{z}</span>)}</dd>
+          <dd className="flex flex-wrap gap-2">{commaList(rules.delivery_slots).map((z) => <span key={z} className="rounded-full bg-ground px-3 py-1 tabular-nums text-ink">{z}</span>)}</dd>
         </div>
         <div>
           <dt className="mb-2 text-ink-soft"><T k="policies.delivery.rules.pickup_slots" /></dt>
-          <dd className="flex flex-wrap gap-2">{(rules.pickup_slots ?? []).map((z) => <span key={z} className="rounded-full bg-ground px-3 py-1 tabular-nums text-ink">{z}</span>)}</dd>
+          <dd className="flex flex-wrap gap-2">{commaList(rules.pickup_slots).map((z) => <span key={z} className="rounded-full bg-ground px-3 py-1 tabular-nums text-ink">{z}</span>)}</dd>
         </div>
       </dl>
     </section>
