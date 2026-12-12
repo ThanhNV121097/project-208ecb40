@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { createPortal } from "react-dom";
 import { Link, useNavigate } from "react-router-dom";
 import { T, useContent, useList } from "../editable";
 import { useCart } from "../lib/cart";
@@ -61,7 +62,7 @@ export default function SiteHeader({ over = false }: { over?: boolean }) {
           ))}
         </nav>
         <div className="ml-auto flex shrink-0 items-center gap-1 lg:ml-0">
-          <button type="button" onClick={() => setSearching((o) => !o)} aria-label={searchLabel} aria-expanded={searching} data-testid="open-search" className={`${iconButton} hidden lg:grid`}>
+          <button type="button" onClick={() => setSearching((o) => !o)} aria-label={searchLabel} aria-expanded={searching} data-testid="open-search" className={iconButton}>
             <Icon name="search" size={20} />
           </button>
           <Link to={session ? "/account" : "/sign-in"} aria-label={accountLabel} data-testid="open-account" className={`${iconButton} hidden lg:grid`}>
@@ -77,8 +78,8 @@ export default function SiteHeader({ over = false }: { over?: boolean }) {
         </div>
       </div>
 
-      {searching && (
-        <div className="absolute inset-x-0 top-full z-30 border-b border-line bg-ground text-ink shadow-[var(--shadow-md)]">
+      {searching && typeof document !== "undefined" && createPortal(
+        <div role="dialog" aria-modal="true" aria-label={searchLabel} className="fixed inset-x-0 bottom-0 top-[var(--header-h)] z-[60] overflow-y-auto border-b border-line bg-ground text-ink lg:bottom-auto lg:shadow-[var(--shadow-md)]">
           <form onSubmit={search} role="search" className="mx-auto flex max-w-page items-center gap-3 px-[var(--gutter)] py-4">
             <Icon name="search" size={20} className="text-ink-soft" />
             <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder={placeholder} aria-label={searchLabel} maxLength={80} data-testid="search-input"
@@ -86,14 +87,15 @@ export default function SiteHeader({ over = false }: { over?: boolean }) {
             <button type="submit" className="rounded-[var(--radius-sm)] bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink">{goLabel}</button>
             <button type="button" onClick={() => setSearching(false)} aria-label={closeLabel} className={iconButton}><Icon name="close" size={20} /></button>
           </form>
-        </div>
+        </div>,
+        document.body,
       )}
 
       <MobileMenu open={menu} onClose={() => setMenu(false)}>
-        <form onSubmit={search} role="search" className="mb-8 flex items-center gap-3 rounded-[var(--radius-sm)] border border-field px-4">
-          <Icon name="search" size={18} className="text-ink-soft" />
+        <form onSubmit={search} role="search" className="relative mb-8 flex items-center">
+          <Icon name="search" size={18} className="pointer-events-none absolute left-4 text-ink-soft" />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={placeholder} aria-label={searchLabel} maxLength={80}
-            className="min-w-0 flex-1 appearance-none bg-transparent py-3 text-base text-ink outline-none placeholder:text-ink-soft" />
+            className="min-w-0 flex-1 appearance-none rounded-[var(--radius-sm)] border border-field bg-transparent py-3 pl-11 pr-4 text-base text-ink outline-none placeholder:text-ink-soft focus:border-ink" />
         </form>
         <nav className="flex flex-col gap-5 font-display text-3xl text-ink" aria-label="Main">
           {links.map((l, i) => (
