@@ -86,11 +86,13 @@ function Hero() {
       {/* The header's words, the phone's heading (full width, so carried from
           below) and, from 1024px, the reading side — each has a scrim. */}
       <span className="absolute inset-0 bg-[linear-gradient(180deg,var(--scrim),transparent_11rem),linear-gradient(0deg,var(--scrim),transparent_90%)] lg:bg-[linear-gradient(180deg,var(--scrim),transparent_11rem),linear-gradient(90deg,var(--scrim),transparent_60%)]" />
+      <span className="absolute inset-0 bg-[var(--photo-deep)] opacity-30 lg:hidden" />
       <SiteHeader over />
       {slide && (
         <div className="relative mx-auto w-full max-w-page px-[var(--gutter)] pt-[var(--header-h)]">
-          <SplitHeading key={i} k={`hero.slides.${i}.headline`} as="h1" className="max-w-[13ch] text-[length:var(--size-h1)] leading-[1.08]" />
-          <Link to={slide.href} data-testid="hero-cta" data-magnetic="" className={`mt-8 inline-block ${cream}`}><T k={`hero.slides.${i}.cta`} /></Link>
+          <SplitHeading key={i} k={`hero.slides.${i}.headline`} as="h1" className="max-w-[13ch] text-[length:var(--size-h1)] leading-[1.08] [text-shadow:0_2px_24px_var(--scrim)]" />
+          {slide.line && <T k={`hero.slides.${i}.line`} as="p" className="mt-5 max-w-[24rem] text-[0.9375rem] leading-relaxed [text-shadow:0_1px_14px_var(--scrim)]" />}
+          <Link to={slide.href} data-testid="hero-cta" data-magnetic="" className={`mt-7 inline-block ${cream}`}><T k={`hero.slides.${i}.cta`} /></Link>
         </div>
       )}
       {slides.length > 1 && (
@@ -130,7 +132,7 @@ function Collections({ items }: { items: Department[] }) {
         )}
       </div>
       {more.length > 0 && (
-        <div className="mt-4"><Grid max={3} phone={1}>{more.map((d) => card(d, "aspect-[3/2]"))}</Grid></div>
+        <div className={`mt-4 grid gap-4 ${more.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>{more.map((d) => card(d, "aspect-[3/2] md:aspect-[2/1]"))}</div>
       )}
     </section>
   );
@@ -160,7 +162,7 @@ function Reviews() {
         {newest.items.map((r) => (
           <li key={r.id} data-record={`reviews:${r.id}`} className="flex flex-col gap-4 rounded bg-ground p-6">
             <Rating value={r.rating} size={16} />
-            <p className="text-[0.9375rem] leading-relaxed text-ink">{r.text}</p>
+            <p className="line-clamp-5 break-words text-[0.9375rem] leading-relaxed text-ink">{r.text}</p>
             <p className="mt-auto flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-xs text-ink-soft">
               <span className="font-medium text-ink">{r.name}</span>
               <Link to={`/shop/${r.product}`} className="underline-offset-4 hover:underline">{products.find((p) => p.id === r.product)?.name}</Link>
