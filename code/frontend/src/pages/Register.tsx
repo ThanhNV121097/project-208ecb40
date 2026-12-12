@@ -5,6 +5,7 @@ import { usePageMeta } from "../seo";
 import { signIn } from "../lib/session";
 import { MAX_LENGTH } from "../lib/forms";
 import AuthShell from "../components/AuthShell";
+import Icon from "../components/Icon";
 import { brown } from "../components/ProductCard";
 
 const input = "w-full appearance-none rounded-[var(--radius-sm)] border border-field bg-ground px-4 py-3 text-base text-ink aria-[invalid=true]:border-danger";
@@ -54,11 +55,11 @@ export default function Register() {
           <T k="pages.register.password_hint" className="text-xs text-ink-soft" />
           {errors.password && <span role="alert" className="text-xs text-danger">{errors.password}</span>}
         </label>
-        <button type="submit" data-testid="register-submit" className={`mt-2 w-full py-3.5 text-base ${brown}`}><T k="pages.register.submit" /></button>
+        <button type="submit" data-testid="register-submit" className={`mt-2 inline-flex w-full items-center justify-center gap-2 py-3.5 text-base ${brown}`}><Icon name="account" size={18} /><T k="pages.register.submit" /></button>
       </form>
       <p className="mt-6 text-center text-sm text-ink-soft">
         <T k="pages.register.have" />{" "}
-        <Link to="/sign-in" className="font-medium text-accent underline underline-offset-4"><T k="pages.register.signin" /></Link>
+        <Link to="/sign-in" className="inline-flex items-center gap-1.5 font-medium text-accent underline underline-offset-4"><Icon name="login" size={16} /><T k="pages.register.signin" /></Link>
       </p>
     </AuthShell>
   );
