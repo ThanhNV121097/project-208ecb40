@@ -152,7 +152,7 @@
     "allergens": "Gluten, egg, milk",
     "storage": "Eat the same day. Warm for 4 minutes in a 160°C oven to bring back the crunch.",
     "lead_days": 1, "tag": "bestseller", "status": "live",
-    "image": "/images/products-butter-croissant.webp",
+    "image": "/images/products-butter-croissant.webp", "image_back": "/images/back-butter-croissant.webp",
     "_source": "assumed", "_picture": "stand-in", "updated_at": "2026-12-01T08:00:00.000Z"
   },
   {
@@ -212,7 +212,7 @@
     "allergens": "Gluten, egg, milk, soy",
     "storage": "Keep in the box for 5 days. Warm for 2 minutes in the oven.",
     "lead_days": 1, "tag": "bestseller", "status": "live",
-    "image": "/images/m-choc-cookies.webp",
+    "image": "/images/m-choc-cookies.webp", "image_back": "/images/back-chocolate-chunk-cookies.webp",
     "_source": "assumed", "_picture": "stand-in", "updated_at": "2026-12-01T08:00:00.000Z"
   },
   {
