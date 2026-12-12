@@ -1,238 +1,758 @@
 {
-  "site": {
-    "name": "Sample & Co.",
-    "logo": "",
-    "description": "A short range of things for the kitchen, the house and the desk, sent the next working day.",
-    "locale": "vi-VN"
-  },
-  "nav": {
-    "links": [
-      {
-        "label": "Shop",
-        "href": "/shop"
-      },
-      {
-        "label": "Kitchen",
-        "href": "/shop?category=kitchen"
-      },
-      {
-        "label": "Home",
-        "href": "/shop?category=home"
-      },
-      {
-        "label": "Bags",
-        "href": "/shop?category=bags"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact"
-      }
-    ],
-    "cta": {
-      "label": "Shop",
-      "href": "/shop"
+  "_invented": [
+    "policies",
+    "legal.name",
+    "legal.registration",
+    "about",
+    "faq",
+    "pages.product.delivery_body",
+    "pages.order.help_line",
+    "pages.contact.bake_note",
+    "home.goods.line"
+  ],
+  "contact": {
+    "address": "District 3, Ho Chi Minh City",
+    "dock": {
+      "call": "Call the bakery",
+      "zalo": "Message the bakery on Zalo"
     },
-    "menu": {
-      "open": "Open menu",
-      "close": "Close menu"
-    }
-  },
-  "header": {
-    "search": "Search the shop",
-    "account": "Shop sign-in",
-    "bag": "Bag"
-  },
-  "hero": {
-    "slides": [
-      {
-        "headline": "Things that earn their place every day",
-        "cta": "Shop now",
-        "href": "/shop",
-        "image": ""
+    "email": "",
+    "form": {
+      "fields": {
+        "address": "Where to deliver"
       },
-      {
-        "headline": "A kitchen that works as hard as you do",
-        "cta": "Shop the kitchen",
-        "href": "/shop?category=kitchen",
-        "image": ""
-      }
-    ]
-  },
-  "home": {
-    "promises": [
-      {
-        "title": "Made to be used, comfortable to live with, and always in stock.",
-        "cta": "Find yours",
-        "href": "/shop",
-        "image": ""
-      },
-      {
-        "title": "New this month. A short list, each one chosen by hand.",
-        "cta": "See what is new",
-        "href": "/shop",
-        "image": ""
-      },
-      {
-        "title": "For the desk",
-        "cta": "Shop audio",
-        "href": "/shop?category=audio",
-        "image": ""
-      }
-    ],
-    "goods": {
-      "title": "Newly arrived in the shop",
-      "line": "From the kitchen to the desk — a short range, each thing chosen to be used every day.",
-      "more": "See everything"
+      "message": "Your message",
+      "name": "Your name",
+      "offline": "This form is not connected yet. Please order online or call us.",
+      "reply_to": "Phone or email",
+      "send": "Send message",
+      "sending": "Sending…",
+      "sent": "Thank you. We have your message and will reply the same day."
     },
-    "collections": {
-      "title": "Find it by collection",
-      "line": "Four parts of the house, and what we keep for each of them.",
-      "cta": "View all"
-    },
-    "add": "Add to cart",
-    "buy": "Buy now"
-  },
-  "footer": {
-    "line": "Sample & Co. — things for the kitchen, the house and the desk.",
-    "departments": "Collections",
-    "help": "Help",
-    "contact": "Contact us",
-    "bag": "Your bag",
-    "admin": "Shop sign-in"
+    "heading": "Talk to the bakery",
+    "hours": "",
+    "phone": "",
+    "zalo": ""
   },
   "credits": {
     "label": "Photos"
   },
-  "contact": {
-    "heading": "Ask us anything",
-    "phone": "",
-    "zalo": "",
-    "email": "",
-    "address": "",
-    "hours": "",
-    "dock": {
-      "call": "Call us",
-      "zalo": "Message us on Zalo"
-    },
-    "form": {
-      "name": "Your name",
-      "reply_to": "Phone or email",
-      "message": "Your message",
-      "send": "Send",
-      "sending": "Sending…",
-      "sent": "Thank you — we have your message and will answer soon.",
-      "offline": "This form is not connected yet — call or message us instead.",
-      "fields": {
-        "address": "Where to deliver"
+  "faq": {
+    "items": [
+      {
+        "a": "Most cakes, bread and cookies need one day's notice: order before the evening cut-off and it is baked the next morning. Birthday cakes need two days.",
+        "q": "How far ahead should I order?"
+      },
+      {
+        "a": "Yes. Type your message at checkout, up to 40 characters, and we write it by hand before the cake leaves.",
+        "q": "Can you write on the cake?"
+      },
+      {
+        "a": "Across central Ho Chi Minh City. The areas are listed on the delivery page, and you pick yours at checkout.",
+        "q": "Where do you deliver?"
+      },
+      {
+        "a": "A flat charge, free once the order passes the free-delivery amount. Both are shown in your cart before you pay.",
+        "q": "How much is delivery?"
+      },
+      {
+        "a": "Yes. Choose pick-up at checkout and a pick-up window. There is no delivery charge.",
+        "q": "Can I collect it instead?"
+      },
+      {
+        "a": "By bank transfer or in cash on delivery. We do not take cards online for now.",
+        "q": "How do I pay?"
+      },
+      {
+        "a": "For a bank transfer, when we see the money in our account. For cash on delivery, when we message you.",
+        "q": "When is my order confirmed?"
+      },
+      {
+        "a": "Yes, free, until the evening cut-off the day before it is baked. After that the cake is in the oven.",
+        "q": "Can I change or cancel my order?"
+      },
+      {
+        "a": "Every product page lists its allergens. Our kitchen handles gluten, eggs, milk and nuts, so please ask if your allergy is severe.",
+        "q": "What about allergies?"
       }
+    ],
+    "title": "Questions we get asked"
+  },
+  "footer": {
+    "about": "About us",
+    "account": "Your account",
+    "admin": "Staff sign-in",
+    "bag": "Your bag",
+    "call": "Call",
+    "contact": "Contact us",
+    "delivery": "Delivery and pick-up",
+    "departments": "Shop",
+    "help": "Help",
+    "line": "Mẻ Bánh is a small bakery in District 3, Ho Chi Minh City. We bake cakes, bread, croissants and cookies to order every morning.",
+    "policies": "Policies",
+    "privacy": "Privacy",
+    "returns": "Returns and refunds",
+    "terms": "Terms of sale",
+    "visit": "Find us",
+    "zalo": "Message on Zalo"
+  },
+  "header": {
+    "account": "Sign in or open your account",
+    "bag": "Open your bag",
+    "mobile_account": "Your account",
+    "search": "Search the shop",
+    "search_close": "Close search",
+    "search_go": "Search",
+    "search_placeholder": "Search cakes, bread, cookies"
+  },
+  "hero": {
+    "back": "Previous photograph",
+    "next": "Next photograph",
+    "slides": [
+      {
+        "cta": "Order for tomorrow",
+        "headline": "Baked to order, every morning",
+        "href": "/shop",
+        "image": "/images/s-croissants-tray.webp",
+        "line": "Cakes, bread and cookies, baked the morning they reach you."
+      },
+      {
+        "cta": "See birthday cakes",
+        "headline": "A birthday cake, written by hand",
+        "href": "/shop?category=birthday-cakes",
+        "image": "/images/products-chocolate-mousse-cake.webp",
+        "line": "Three sizes, with your message on top."
+      },
+      {
+        "cta": "Shop bread and croissants",
+        "headline": "Bread shaped before sunrise",
+        "href": "/shop?category=bread-croissants",
+        "image": "/images/s-baker-dough.webp",
+        "line": "Loaves, baguettes and croissants from the first oven."
+      }
+    ]
+  },
+  "home": {
+    "add": "Add to cart",
+    "buy": "Buy now",
+    "collections": {
+      "cta": "View all",
+      "line": "Five shelves, every one baked to order.",
+      "title": "Find it by category"
+    },
+    "from": "From",
+    "goods": {
+      "line": "Our best sellers and the newest bakes. Order by evening for the next morning's bake.",
+      "more": "See everything",
+      "title": "Fresh from the oven this week"
+    },
+    "promises": [
+      {
+        "cta": "How we bake",
+        "href": "/about",
+        "image": "/images/promise-dough.webp",
+        "title": "Every order is baked the morning it leaves."
+      },
+      {
+        "cta": "Choose a cake",
+        "href": "/shop?category=birthday-cakes",
+        "image": "/images/promise-cake.webp",
+        "title": "Cakes in three sizes, with your message on top."
+      },
+      {
+        "cta": "Delivery and pick-up",
+        "href": "/policies/delivery",
+        "image": "/images/m-lemon-cake.webp",
+        "title": "Delivered across the city, or ready to collect."
+      }
+    ],
+    "reviews": {
+      "all": "Read more about us",
+      "line": "Notes from people who ordered this season.",
+      "rated": "average from",
+      "title": "What customers say"
+    }
+  },
+  "legal": {
+    "name": "Mẻ Bánh Bakery",
+    "registration": "0316 482 705",
+    "registration_label": "Business registration no."
+  },
+  "nav": {
+    "cta": {
+      "href": "/shop",
+      "label": "Shop"
+    },
+    "links": [
+      {
+        "href": "/shop",
+        "label": "Shop"
+      },
+      {
+        "href": "/shop?category=birthday-cakes",
+        "label": "Birthday cakes"
+      },
+      {
+        "href": "/shop?category=bread-croissants",
+        "label": "Bread \u0026 croissants"
+      },
+      {
+        "href": "/about",
+        "label": "About"
+      },
+      {
+        "href": "/contact",
+        "label": "Contact"
+      }
+    ],
+    "menu": {
+      "close": "Close menu",
+      "open": "Open menu"
     }
   },
   "pages": {
-    "home": {
-      "title": "Sample & Co.",
-      "description": "A short range of things for the kitchen, the house and the desk, sent the next working day."
+    "about": {
+      "cta": "See what is baking",
+      "cta_line": "Order by evening for tomorrow morning.",
+      "description": "How Mẻ Bánh bakes: small ovens, early mornings, and only what has been ordered.",
+      "hero_line": "A bakery in District 3 that bakes only what has been ordered.",
+      "hero_title": "Small ovens, early mornings",
+      "reviews_line": "Notes left by people who ordered from us.",
+      "reviews_title": "What customers say",
+      "step_1": "You order",
+      "step_1_line": "Choose a size and a day. We read every order and message you to confirm it.",
+      "step_2": "We bake",
+      "step_2_line": "The ovens start before dawn. Cakes are finished and boxed the same morning.",
+      "step_3": "It reaches you",
+      "step_3_line": "A rider brings it in your window, or you collect it in District 3.",
+      "steps_title": "From your order to your door",
+      "story_1": "Every evening we close the order book. Before sunrise the ovens are on, the dough that rested overnight is shaped, and the cakes built the day before are finished with cream, fruit and your message.",
+      "story_2": "Because we bake only what is ordered, nothing sits in a case and nothing is made twice. It means we ask for a day's notice, and in return every cake, loaf and cookie is the one we baked for you that morning.",
+      "story_title": "How an order is baked",
+      "team_line": "Four people, one kitchen.",
+      "team_title": "The people in the kitchen",
+      "title": "About",
+      "value_1": "Cut the butter",
+      "value_1_line": "Croissants and cakes are made with butter and fresh cream, never shortcuts.",
+      "value_2": "Print your message",
+      "value_2_line": "Every word on a birthday cake is written by hand, not piped by a machine.",
+      "value_3": "Bake ahead",
+      "value_3_line": "Nothing waits in a case for a buyer. If it left the kitchen, it was baked for someone.",
+      "values_title": "What we will not do"
     },
-    "shop": {
-      "title": "Shop",
-      "description": "Everything in the shop, by department.",
-      "heading": "All departments",
-      "crumb": "Shop",
-      "count": "products",
-      "filter_department": "Department",
-      "clear": "Show everything",
-      "empty": "Nothing in the shop matches that.",
-      "searching": "Results for",
-      "previous": "Previous",
-      "next": "Next"
-    },
-    "product": {
-      "missing": "That is not in the shop any more.",
-      "back": "Back to the shop",
-      "option": "Choose",
-      "quantity": "Quantity",
-      "add": "Add to bag",
-      "added": "In your bag",
-      "in_stock": "In stock",
-      "low": "Only a few left",
-      "out": "Out of stock",
-      "saved": "You save",
-      "delivery": "Sent the next working day",
-      "returns": "Fourteen days to send it back",
-      "tab_about": "About it",
-      "tab_details": "Details",
-      "tab_care": "Care",
-      "spec_department": "Department",
-      "spec_material": "Made of",
-      "spec_options": "Comes in",
-      "related": "More from this department",
-      "buy": "Buy now"
-    },
-    "bag": {
-      "title": "Your bag",
-      "description": "What you have chosen.",
-      "heading": "Your bag",
-      "empty": "Nothing in your bag yet.",
-      "browse": "See the shop",
-      "total": "Total",
-      "checkout": "Check out",
-      "remove": "Remove",
-      "drawer_pay": "Check out"
-    },
-    "checkout": {
-      "title": "Check out",
-      "description": "Tell us where to send it.",
-      "heading": "Check out",
-      "lead": "Send your order and we confirm it by message, with the delivery charge. Nothing is charged on this page.",
-      "summary": "Your order",
-      "total": "Total",
-      "empty": "Your bag is empty."
-    },
-    "contact": {
-      "title": "Contact",
-      "description": "How to reach the shop.",
-      "lead": "Message us about an order, a product or a return. We answer the same day.",
-      "phone": "Phone",
-      "email": "Email",
-      "address": "Find us",
-      "hours": "Open"
+    "account": {
+      "again": "Order again",
+      "browse": "Start shopping",
+      "col_for": "Baked for",
+      "col_order": "Order",
+      "col_status": "Status",
+      "col_total": "Total",
+      "description": "Your past orders and where each one is.",
+      "details": "Signed in as",
+      "empty": "No orders yet.",
+      "empty_line": "When you order, it appears here with where it is.",
+      "heading": "Your account",
+      "hello": "Hello",
+      "in_progress": "In progress",
+      "line": "Follow an order, or order the same thing again.",
+      "none_current": "Nothing in the oven right now.",
+      "orders": "Your orders",
+      "past": "Past orders",
+      "signout": "Sign out",
+      "title": "Your account",
+      "view": "View order"
     },
     "admin": {
+      "kinds": {
+        "title": "Categories"
+      },
       "nav": {
-        "overview": "Overview",
         "catalogue": "Catalogue",
+        "content": "Content",
+        "kinds": "Categories",
+        "orders": "Orders",
+        "orders_group": "Orders",
+        "overview": "Overview",
         "products": "Products",
-        "kinds": "Departments"
+        "reviews": "Reviews",
+        "settings": "Ordering rules",
+        "team": "Team"
+      },
+      "orders": {
+        "col_next": "Next step",
+        "mark_paid": "Money received",
+        "paid": "Paid",
+        "payment": "Payment",
+        "search": "Search by order number or name",
+        "status": "Status",
+        "title": "Orders",
+        "unpaid": "Not paid"
       },
       "overview": {
+        "bake": "To bake",
+        "bake_note": "confirmed or in the oven",
+        "col_customer": "Customer",
+        "col_for": "Baked for",
+        "col_next": "Next step",
+        "col_order": "Order",
+        "col_status": "Status",
+        "col_total": "Total",
+        "new": "New orders",
+        "new_note": "waiting to be confirmed",
+        "out": "Out for delivery",
+        "out_note": "with a rider now",
+        "queue_none": "Nothing is waiting. New orders appear here.",
+        "queue_title": "Orders waiting for you",
+        "revenue": "Delivered revenue",
+        "revenue_note": "from orders marked delivered",
         "title": "Overview",
-        "products": "Products",
-        "drafts": "still in draft",
-        "kinds": "Departments",
-        "low": "Running low",
-        "low_note": "under ten left",
-        "worth": "Stock on the shelf",
-        "worth_note": "at the prices shown",
-        "low_title": "Running low",
-        "low_none": "Nothing is running low.",
-        "col_product": "Product",
-        "col_kind": "Department",
-        "col_stock": "In stock"
+        "view_all": "All orders"
       },
       "products": {
-        "title": "Products",
+        "draft": "Draft",
+        "live": "Live",
         "search": "Search by name",
         "status": "Status",
-        "live": "Live",
-        "draft": "Draft"
+        "title": "Products"
       },
-      "kinds": {
-        "title": "Departments"
+      "reviews": {
+        "title": "Customer reviews"
+      },
+      "settings": {
+        "group_delivery": "Delivery",
+        "group_payment": "Payment and changes",
+        "group_timing": "Timing",
+        "saved": "Saved. The shop uses these at checkout.",
+        "title": "Ordering rules"
       },
       "signin": {
-        "title": "Welcome back",
-        "description": "Sign in to run the shop.",
-        "note": "Ask the shop's owner for an account."
+        "description": "Sign in to manage orders, products and the shop's rules.",
+        "note": "This area is for the owner and the bakery's admins. Customers sign in on the shop.",
+        "panel_title": "Today's bake starts here",
+        "perk_1": "Confirm new orders and move them through baking and delivery.",
+        "perk_2": "Change products, sizes and prices.",
+        "perk_3": "Set delivery areas, time windows and payment rules.",
+        "title": "Staff sign-in"
+      },
+      "step": {
+        "baking": "Send out",
+        "confirmed": "Start baking",
+        "done": "Done",
+        "new": "Confirm",
+        "out_for_delivery": "Mark delivered"
+      },
+      "team": {
+        "title": "Team"
       }
+    },
+    "bag": {
+      "browse": "See the shop",
+      "checkout": "Check out",
+      "continue": "Keep shopping",
+      "delivery": "Delivery",
+      "delivery_note": "Worked out at checkout",
+      "description": "What you have chosen, and what it comes to.",
+      "drawer_pay": "Check out",
+      "each": "each",
+      "empty": "Your cart is empty.",
+      "empty_line": "Start with a cake for the weekend, or a box of croissants for tomorrow.",
+      "free_a": "Add",
+      "free_b": "more for free delivery.",
+      "free_done": "Delivery is free on this order.",
+      "heading": "Your cart",
+      "heading_drawer": "Your cart",
+      "line": "Check the sizes, then choose when you want it at the next step.",
+      "notice_end": "of notice.",
+      "notice_line": "Something in your cart needs",
+      "notice_title": "Earliest date",
+      "pay_note": "Pay by bank transfer or cash on delivery. Nothing is charged online.",
+      "remove": "Remove",
+      "size": "Size",
+      "subtotal": "Cakes and bread",
+      "title": "Your cart",
+      "total": "Total"
+    },
+    "checkout": {
+      "account": "Account number",
+      "address": "Street address",
+      "bank": "Bank",
+      "bank_pending": "We message you our bank details and your transfer note when we confirm the order.",
+      "below_min_a": "Delivery needs an order of at least",
+      "below_min_b": "Add something, or choose pick-up.",
+      "cake_message": "Message for the cake",
+      "cake_message_hint": "Up to 40 characters, written by hand. Leave empty for none.",
+      "cod": "Cash on delivery",
+      "cod_line": "Pay the rider in cash when it arrives.",
+      "cod_pickup": "Pay in cash when you collect.",
+      "date": "Date",
+      "date_hint": "The earliest date for what is in your cart is shown. Later dates are fine.",
+      "deliver": "Deliver to me",
+      "deliver_line": "Within the city, in a window you choose.",
+      "delivery": "Delivery",
+      "description": "Tell us who it is for, when you want it and how you will pay.",
+      "district": "District",
+      "district_placeholder": "Choose your district",
+      "earliest": "Earliest date",
+      "edit_cart": "Edit cart",
+      "email": "Email",
+      "empty": "Your cart is empty.",
+      "failed": "The order could not be saved. Please try again.",
+      "free": "Free",
+      "heading": "Check out",
+      "holder": "Account holder",
+      "lead": "Tell us who it is for, when you want it and how you will pay. Nothing is charged online.",
+      "name": "Your name",
+      "next_1": "We message you to confirm",
+      "next_2": "We bake the next morning",
+      "next_3": "It reaches you, or you collect it",
+      "next_title": "What happens next",
+      "note": "Anything we should know",
+      "phone": "Phone",
+      "pickup": "I will collect",
+      "pickup_line": "From the bakery in District 3. No delivery charge.",
+      "pickup_note": "We message you the pick-up address when we confirm your order.",
+      "place": "Place order",
+      "placing": "Placing order…",
+      "required": "Please fill in this field.",
+      "s1": "Your details",
+      "s2": "Delivery or pick-up",
+      "s3": "Date and time",
+      "s4": "Payment",
+      "slot": "Time window",
+      "slot_placeholder": "Choose a window",
+      "subtotal": "Cakes and bread",
+      "summary": "Your order",
+      "terms_a": "By placing the order you agree to our",
+      "terms_b": "terms of sale",
+      "title": "Check out",
+      "total": "Total",
+      "transfer": "Bank transfer",
+      "transfer_line": "Pay into our account. We confirm once the money shows.",
+      "transfer_note": "Write in the transfer",
+      "zone_no_a": "We do not deliver to",
+      "zone_no_b": "yet. Choose another district or collect it."
+    },
+    "contact": {
+      "address": "Where we are",
+      "bake_note": "We bake every morning. You can order online at any time, and we confirm by message.",
+      "call_btn": "Call the bakery",
+      "description": "Call, message or visit Mẻ Bánh in District 3, Ho Chi Minh City.",
+      "email": "Email",
+      "faq_line": "The short answers, before you write.",
+      "faq_title": "Questions we get asked",
+      "form_title": "Send us a message",
+      "hours": "Opening hours",
+      "lead": "Ask about an order, a custom cake or a delivery. We read every message and reply the same day.",
+      "order_btn": "Order online",
+      "phone": "Phone",
+      "title": "Contact",
+      "visit_note": "We are in District 3. We send the exact pick-up address when we confirm your order.",
+      "visit_title": "Find the bakery",
+      "ways_title": "Ways to reach us",
+      "zalo": "Zalo",
+      "zalo_btn": "Message on Zalo"
+    },
+    "home": {
+      "description": "Birthday cakes, mousse cakes, cheesecakes, bread, croissants and cookies, baked to order every morning in Ho Chi Minh City.",
+      "title": "Bakery in District 3, Ho Chi Minh City"
+    },
+    "notfound": {
+      "line": "The link may be old. The shop has everything we bake, with sizes and prices.",
+      "title": "That page is not on the shelf"
+    },
+    "order": {
+      "all_orders": "All your orders",
+      "back": "Back to the shop",
+      "baked_for": "Baked for",
+      "collect": "Collect from the bakery in District 3",
+      "collect_note": "We message you the address when we confirm your order.",
+      "contact": "Contact the bakery",
+      "deliver_to": "Delivering to",
+      "delivery": "Delivery",
+      "description": "Where your order is and what happens next.",
+      "free": "Free",
+      "help_line": "Message us before the evening cut-off the day before baking and we will change it, free.",
+      "help_title": "Need to change something?",
+      "message": "Message on the cake",
+      "missing": "We cannot find that order.",
+      "ordered": "What you ordered",
+      "pay_bank": "Bank transfer",
+      "pay_bank_done": "Your transfer has arrived. Thank you.",
+      "pay_bank_pending": "We message you our bank details and your transfer note when we confirm the order. Baking starts once the money shows.",
+      "pay_cod": "Cash on delivery",
+      "pay_cod_line": "Pay the rider in cash when it arrives.",
+      "pay_cod_pickup": "Pay in cash when you collect it.",
+      "pay_title": "How to pay",
+      "placed": "Placed",
+      "ref": "Order",
+      "status_baking": "Your order is in the oven",
+      "status_baking_line": "Baked this morning, for you.",
+      "status_cancelled": "This order was cancelled",
+      "status_cancelled_line": "Nothing was baked. Message us if this was a mistake.",
+      "status_confirmed": "Your order is confirmed",
+      "status_confirmed_line": "It is on the baking list for the morning.",
+      "status_delivered": "Delivered. Enjoy it.",
+      "status_delivered_line": "Thank you for ordering from Mẻ Bánh.",
+      "status_new": "We have your order",
+      "status_new_line": "We read every order and message you to confirm it.",
+      "status_out_for_delivery": "Your order is on its way",
+      "status_out_for_delivery_line": "The rider has it and will arrive in your window.",
+      "status_ready": "Your order is ready to collect",
+      "status_ready_line": "It is waiting at the bakery in your window.",
+      "subtotal": "Cakes and bread",
+      "title": "Your order",
+      "total": "Total",
+      "window": "Window"
+    },
+    "product": {
+      "add": "Add to cart",
+      "added": "In your cart",
+      "back": "Back to the shop",
+      "bakes": "Baked to order",
+      "buy": "Buy now",
+      "changes_title": "Changes",
+      "col_price": "Price",
+      "col_serves": "Serves",
+      "col_size": "Size",
+      "delivery": "Delivered across the city, or ready to collect",
+      "delivery_body": "We deliver across the city in the window you choose, or you collect it in District 3. Delivery charges and the free-delivery threshold are shown in your cart.",
+      "delivery_title": "Getting it to you",
+      "message_note": "Tell us the words for the cake at checkout. We write them by hand.",
+      "missing": "That is not on the shelf any more.",
+      "notice_1": "Order by evening for tomorrow morning",
+      "notice_2": "Needs two days' notice",
+      "notice_days_1": "1 day",
+      "notice_days_2": "2 days",
+      "price_for": "Price for",
+      "quantity": "How many",
+      "rated": "from",
+      "related": "More from this shelf",
+      "related_head": {
+        "line": "Baked the same way and ordered the same way.",
+        "title": "More from the oven"
+      },
+      "reviews_none": "No reviews yet for this one.",
+      "reviews_title": "What customers say",
+      "reviews_word": "reviews",
+      "size": "Choose a size",
+      "sizes_title": "Sizes and prices",
+      "spec_allergens": "Allergens",
+      "spec_category": "Shelf",
+      "spec_ingredients": "Made with",
+      "spec_keeps": "Keeping",
+      "spec_notice": "Notice",
+      "tab_about": "About it",
+      "tab_delivery": "Delivery and pick-up",
+      "tab_made": "Ingredients and allergens",
+      "tab_reviews": "Reviews"
+    },
+    "register": {
+      "description": "Create an account to follow your orders.",
+      "email": "Email",
+      "error_email": "Enter a valid email.",
+      "error_name": "Tell us your name.",
+      "error_password": "Use at least 8 characters.",
+      "have": "Already have an account?",
+      "heading": "Create your account",
+      "line": "One account keeps your orders, their status and your details.",
+      "name": "Your name",
+      "password": "Password",
+      "password_hint": "At least 8 characters.",
+      "signin": "Sign in",
+      "submit": "Create account",
+      "title": "Create an account"
+    },
+    "shop": {
+      "all": "All",
+      "clear": "Show everything",
+      "count": "things to order",
+      "crumb": "Shop",
+      "description": "Every cake, loaf, pastry and cookie we bake, with sizes and prices.",
+      "empty": "Nothing matches that.",
+      "empty_line": "Try a shorter word, or clear the filters to see the whole shelf.",
+      "filter_category": "Category",
+      "filter_label": "Label",
+      "filter_notice": "Notice needed",
+      "filters": "Filters",
+      "from": "From",
+      "heading": "Everything we bake",
+      "line": "Cakes, bread, croissants and cookies, each one baked to order.",
+      "next": "Next",
+      "notice_1": "Next morning",
+      "notice_2": "Two days ahead",
+      "page_of": "of",
+      "previous": "Previous",
+      "search_label": "Search the shop",
+      "search_placeholder": "Search by name or flavour",
+      "searching": "Results for",
+      "sort": "Sort",
+      "sort_featured": "Featured",
+      "sort_name": "Name, A to Z",
+      "sort_price_high": "Price, high to low",
+      "sort_price_low": "Price, low to high",
+      "tag_bestseller": "Bestseller",
+      "tag_new": "New",
+      "tag_seasonal": "Seasonal",
+      "title": "Shop"
+    },
+    "signin": {
+      "create": "Create an account",
+      "description": "Sign in to follow your orders.",
+      "email": "Email",
+      "error_email": "Enter the email you ordered with.",
+      "heading": "Welcome back",
+      "line": "Sign in to follow your orders and order the same cake again.",
+      "no_account": "New here?",
+      "password": "Password",
+      "perk_1": "See where each order is",
+      "perk_2": "Order the same thing again",
+      "perk_3": "Keep your details for next time",
+      "staff": "Staff? Sign in to the staff area",
+      "submit": "Sign in",
+      "title": "Sign in"
     }
+  },
+  "policies": {
+    "delivery": {
+      "description": "Where we deliver, when, what it costs, and how to collect from the bakery.",
+      "image": "/images/s-croissants-tray.webp",
+      "rules": {
+        "cutoff": "Order before",
+        "delivery_slots": "Delivery windows",
+        "fee": "Delivery charge",
+        "free": "Free delivery from",
+        "min": "Smallest order for delivery",
+        "pickup_slots": "Pick-up windows",
+        "title": "The numbers",
+        "zones": "Areas we deliver to"
+      },
+      "sections": [
+        {
+          "body": "We deliver inside Ho Chi Minh City, to the areas listed below. If your district is not on the list, message us and we will tell you if we can make an exception.",
+          "heading": "Where we deliver"
+        },
+        {
+          "body": "Choose a window at checkout. The rider arrives inside it and calls you if there is a delay. Orders are baked the same morning they are delivered.",
+          "heading": "Delivery windows"
+        },
+        {
+          "body": "The delivery charge, the free-delivery amount and the smallest order for delivery are shown below, in your cart and at checkout. Pick-up is always free.",
+          "heading": "Charges"
+        },
+        {
+          "body": "Choose pick-up at checkout and a pick-up window. We message you the bakery's address when we confirm your order.",
+          "heading": "Pick-up in District 3"
+        },
+        {
+          "body": "Cakes travel flat in a rigid box, with ice packs in warm weather. Please put them in the fridge as soon as they arrive.",
+          "heading": "How we pack"
+        }
+      ],
+      "title": "Delivery and pick-up",
+      "updated": "Last updated 1 December 2026"
+    },
+    "privacy": {
+      "description": "What personal information the order form collects, and what we do with it.",
+      "image": "/images/m-tiramisu.webp",
+      "sections": [
+        {
+          "body": "Your name, phone number, email address and delivery address, what you ordered, and any message you want written on a cake. If you create an account, we also keep your sign-in details.",
+          "heading": "What we collect"
+        },
+        {
+          "body": "To bake your order, deliver it, confirm it with you and contact you if something changes. We do not use it for anything else.",
+          "heading": "Why we collect it"
+        },
+        {
+          "body": "Only the people in our kitchen and our delivery riders see your order. We never sell your details or share them for advertising.",
+          "heading": "Who sees it"
+        },
+        {
+          "body": "We keep order records for as long as the law asks us to, then delete them. Your account stays until you ask us to remove it.",
+          "heading": "How long we keep it"
+        },
+        {
+          "body": "You can ask us to correct or delete your details at any time through the contact page, and we will do it within a few working days.",
+          "heading": "Your choices"
+        }
+      ],
+      "title": "Privacy",
+      "updated": "Last updated 1 December 2026"
+    },
+    "returns": {
+      "description": "What happens if something is wrong with your order, and how changes and refunds work.",
+      "image": "/images/s-flour.webp",
+      "sections": [
+        {
+          "body": "Everything is made for you, so we cannot take back a cake, loaf, pastry or cookie once it has been delivered or collected.",
+          "heading": "Baked to order"
+        },
+        {
+          "body": "If an item arrives damaged, melted or not what you ordered, message us the same day with a photo. We will bake it again at no charge or refund it in full, whichever you prefer.",
+          "heading": "If something is wrong"
+        },
+        {
+          "body": "You can change or cancel an order, free, until the evening cut-off the day before it is baked. After that the cake is in the oven and we cannot refund it, writing on the cake included.",
+          "heading": "Changes before baking"
+        },
+        {
+          "body": "If you paid by bank transfer, we refund to the same account within three working days. If you chose cash on delivery there is nothing to refund unless you already paid the rider.",
+          "heading": "How refunds are paid"
+        },
+        {
+          "body": "Our kitchen handles gluten, eggs, milk and nuts. Allergens are listed on each product page. Please ask us before ordering if you have a severe allergy.",
+          "heading": "Allergies"
+        }
+      ],
+      "title": "Returns and refunds",
+      "updated": "Last updated 1 December 2026"
+    },
+    "terms": {
+      "description": "The terms for ordering cakes, bread, pastries and cookies from Mẻ Bánh.",
+      "image": "/images/m-lemon-cake.webp",
+      "sections": [
+        {
+          "body": "Mẻ Bánh is a small bakery in District 3, Ho Chi Minh City. These terms cover orders placed on this website.",
+          "heading": "Who we are"
+        },
+        {
+          "body": "Prices are in Vietnamese dong and shown for each size. The price you see in your cart when you place the order is the price you pay.",
+          "heading": "Prices"
+        },
+        {
+          "body": "Each product says how much notice it needs. An order is confirmed when we message you, and for a bank transfer, when the money shows in our account.",
+          "heading": "Ordering and notice"
+        },
+        {
+          "body": "You can pay by bank transfer or in cash on delivery or collection. We do not take card payments online for now.",
+          "heading": "Payment"
+        },
+        {
+          "body": "Changes and cancellations are free until the evening cut-off the day before baking. After that, see our returns and refunds page.",
+          "heading": "Changes and cancellations"
+        },
+        {
+          "body": "Allergens and storage advice are on each product page. Our food is made without preservatives, so please keep it as advised and eat it within the days stated.",
+          "heading": "Allergens and keeping"
+        }
+      ],
+      "title": "Terms of sale",
+      "updated": "Last updated 1 December 2026"
+    }
+  },
+  "site": {
+    "description": "A small bakery in District 3, Ho Chi Minh City. Birthday cakes, mousse cakes, cheesecakes, bread, croissants and cookies, baked to order every morning.",
+    "locale": "vi-VN",
+    "logo": "",
+    "name": "Mẻ Bánh"
+  },
+  "status": {
+    "baking": "Baking",
+    "cancelled": "Cancelled",
+    "confirmed": "Confirmed",
+    "delivered": "Delivered",
+    "new": "Order received",
+    "out_for_delivery": "Out for delivery",
+    "ready": "Ready to collect"
   }
 }

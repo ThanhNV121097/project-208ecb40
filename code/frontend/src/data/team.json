@@ -1,0 +1,6 @@
+[
+  { "id": "tran-minh-anh", "name": "Trần Minh Anh", "role": "Owner and head baker", "line": "Starts the ovens before dawn and writes every birthday message by hand.", "_source": "assumed", "updated_at": "2026-12-01T08:00:00.000Z" },
+  { "id": "le-quoc-bao", "name": "Lê Quốc Bảo", "role": "Cakes and mousse", "line": "Builds the mousse cakes and glazes them the evening before.", "_source": "assumed", "updated_at": "2026-12-01T08:00:00.000Z" },
+  { "id": "pham-thu-ha", "name": "Phạm Thu Hà", "role": "Bread and pastry", "line": "Folds the croissant dough and shapes each loaf for the morning bake.", "_source": "assumed", "updated_at": "2026-12-01T08:00:00.000Z" },
+  { "id": "vo-ngoc-linh", "name": "Võ Ngọc Linh", "role": "Orders and delivery", "line": "Confirms every order and plans the delivery rounds.", "_source": "assumed", "updated_at": "2026-12-01T08:00:00.000Z" }
+]

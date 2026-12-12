@@ -24,8 +24,8 @@ export default function PhotoCard({ to, image, alt, className = "", record, test
     <Link to={to} data-record={record} data-testid={testid} data-tilt=""
       className={`relative flex flex-col justify-end overflow-hidden rounded bg-[var(--photo-deep)] p-5 text-[var(--on-photo)] lg:p-6 ${className}`}>
       {image && <Picture src={image} alt={alt} width={900} height={1200} className="absolute inset-0 h-full w-full object-cover" />}
-      <span className="absolute inset-0 bg-[linear-gradient(0deg,var(--scrim),transparent_65%)]" />
-      <span className="relative flex flex-col items-start gap-4">{children}</span>
+      <span className="absolute inset-0 bg-[linear-gradient(0deg,var(--scrim),transparent_80%)]" />
+      <span className="relative flex flex-col items-start gap-4 [text-shadow:0_1px_14px_var(--scrim)]">{children}</span>
     </Link>
   );
 }

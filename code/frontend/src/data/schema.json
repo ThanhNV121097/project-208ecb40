@@ -3,131 +3,100 @@
     "products": {
       "label": "Products",
       "fields": [
-        {
-          "key": "image",
-          "label": "Photograph",
-          "type": "image",
-          "section": "Basics",
-          "hint": "A photograph of the thing, alone on a plain backdrop or in its place. It fills its tile."
-        },
-        {
-          "key": "name",
-          "label": "Name",
-          "type": "text",
-          "required": true,
-          "section": "Basics"
-        },
-        {
-          "key": "category",
-          "label": "Department",
-          "type": "ref:categories",
-          "section": "Basics"
-        },
-        {
-          "key": "price",
-          "label": "Price",
-          "type": "price",
-          "currency": "VND",
-          "section": "Basics"
-        },
-        {
-          "key": "was",
-          "label": "Price before",
-          "type": "price",
-          "currency": "VND",
-          "section": "Basics",
-          "hint": "Shown struck through beside the price. Leave empty when nothing was reduced."
-        },
-        {
-          "key": "fact",
-          "label": "One fact under the name",
-          "type": "text",
-          "section": "Basics",
-          "hint": "A size, a capacity, how long it lasts — what a buyer compares by."
-        },
-        {
-          "key": "stock",
-          "label": "In stock",
-          "type": "number",
-          "section": "Basics"
-        },
-        {
-          "key": "status",
-          "label": "Status",
-          "type": "text",
-          "options": [
-            [
-              "draft",
-              "Draft"
-            ],
-            [
-              "live",
-              "Live"
-            ]
-          ],
-          "section": "Basics"
-        },
-        {
-          "key": "deal",
-          "label": "Reduced",
-          "type": "bool",
-          "section": "Basics",
-          "hint": "Its old price is shown struck through beside the price."
-        },
-        {
-          "key": "description",
-          "label": "Description",
-          "type": "longtext",
-          "section": "Basics"
-        },
-        {
-          "key": "options",
-          "label": "Options",
-          "type": "list",
-          "section": "Details",
-          "hint": "Colours or sizes a buyer chooses between."
-        },
-        {
-          "key": "material",
-          "label": "Made of",
-          "type": "text",
-          "section": "Details"
-        },
-        {
-          "key": "care",
-          "label": "Care",
-          "type": "longtext",
-          "section": "Details"
-        },
-        {
-          "key": "image_back",
-          "label": "A second picture",
-          "type": "image",
-          "section": "More pictures"
-        },
-        {
-          "key": "image_detail",
-          "label": "A detail",
-          "type": "image",
-          "section": "More pictures"
-        }
+        { "key": "image", "label": "Photograph", "type": "image", "section": "Basics", "hint": "The whole thing, in good light. It fills the card." },
+        { "key": "name", "label": "Name", "type": "text", "required": true, "max": 80, "section": "Basics" },
+        { "key": "category", "label": "Category", "type": "ref:categories", "required": true, "section": "Basics" },
+        { "key": "fact", "label": "One line under the name", "type": "text", "max": 120, "section": "Basics" },
+        { "key": "tag", "label": "Label", "type": "text", "options": [["", "None"], ["bestseller", "Bestseller"], ["new", "New"], ["seasonal", "Seasonal"]], "section": "Basics" },
+        { "key": "status", "label": "Status", "type": "text", "options": [["draft", "Draft"], ["live", "Live"]], "section": "Basics" },
+        { "key": "lead_days", "label": "Days of notice", "type": "number", "section": "Basics", "hint": "How many days ahead it must be ordered. 1 means tomorrow morning." },
+        { "key": "size_1", "label": "Smallest size", "type": "text", "max": 60, "required": true, "section": "Sizes", "hint": "For example: Ø 15 cm · serves 6–8" },
+        { "key": "price", "label": "Price of the smallest size", "type": "price", "currency": "VND", "required": true, "section": "Sizes" },
+        { "key": "size_2", "label": "Second size", "type": "text", "max": 60, "section": "Sizes" },
+        { "key": "price_2", "label": "Price of the second size", "type": "price", "currency": "VND", "section": "Sizes" },
+        { "key": "size_3", "label": "Third size", "type": "text", "max": 60, "section": "Sizes" },
+        { "key": "price_3", "label": "Price of the third size", "type": "price", "currency": "VND", "section": "Sizes" },
+        { "key": "description", "label": "Description", "type": "longtext", "max": 600, "section": "About" },
+        { "key": "ingredients", "label": "Ingredients", "type": "text", "max": 240, "section": "About" },
+        { "key": "allergens", "label": "Allergens", "type": "text", "max": 120, "section": "About" },
+        { "key": "storage", "label": "Keeping it", "type": "text", "max": 200, "section": "About" },
+        { "key": "image_back", "label": "A second picture", "type": "image", "section": "Pictures" },
+        { "key": "image_detail", "label": "A detail", "type": "image", "section": "Pictures" },
+        { "key": "updated_at", "label": "Last changed", "type": "text", "max": 40, "hidden": true }
       ]
     },
     "categories": {
-      "label": "Departments",
+      "label": "Categories",
       "fields": [
-        {
-          "key": "image",
-          "label": "Picture for the circle",
-          "type": "image",
-          "hint": "A photograph of the collection — a scene. Its name is laid over its foot."
-        },
-        {
-          "key": "name",
-          "label": "Name",
-          "type": "text",
-          "required": true
-        }
+        { "key": "image", "label": "Photograph", "type": "image", "hint": "A scene for the category's tile. Its name is laid over it." },
+        { "key": "name", "label": "Name", "type": "text", "required": true, "max": 40 },
+        { "key": "line", "label": "One line", "type": "text", "max": 120 },
+        { "key": "updated_at", "label": "Last changed", "type": "text", "max": 40, "hidden": true }
+      ]
+    },
+    "reviews": {
+      "label": "Customer reviews",
+      "fields": [
+        { "key": "name", "label": "First name", "type": "text", "required": true, "max": 30 },
+        { "key": "product", "label": "Product", "type": "ref:products", "required": true },
+        { "key": "rating", "label": "Stars (1 to 5)", "type": "number", "required": true },
+        { "key": "date", "label": "Date", "type": "text", "max": 10, "hint": "Year-month-day, for example 2026-11-22" },
+        { "key": "text", "label": "What they said", "type": "longtext", "required": true, "max": 240 },
+        { "key": "updated_at", "label": "Last changed", "type": "text", "max": 40, "hidden": true }
+      ]
+    },
+    "team": {
+      "label": "Team",
+      "fields": [
+        { "key": "name", "label": "Name", "type": "text", "required": true, "max": 60 },
+        { "key": "role", "label": "Role", "type": "text", "max": 60 },
+        { "key": "line", "label": "A line about them", "type": "text", "max": 120 },
+        { "key": "updated_at", "label": "Last changed", "type": "text", "max": 40, "hidden": true }
+      ]
+    },
+    "orders": {
+      "label": "Orders",
+      "fields": [
+        { "key": "number", "label": "Order", "type": "text", "required": true, "max": 12 },
+        { "key": "status", "label": "Status", "type": "text", "required": true, "options": [["new", "New"], ["confirmed", "Confirmed"], ["baking", "Baking"], ["out_for_delivery", "Out for delivery"], ["delivered", "Delivered"], ["cancelled", "Cancelled"]], "section": "Order" },
+        { "key": "name", "label": "Customer", "type": "text", "required": true, "max": 80, "private": true, "section": "Order" },
+        { "key": "fulfilment", "label": "Delivery or pick-up", "type": "text", "options": [["delivery", "Delivery"], ["pickup", "Pick-up"]], "section": "Order" },
+        { "key": "date", "label": "Date wanted", "type": "text", "max": 10, "section": "Order", "hint": "Year-month-day" },
+        { "key": "slot", "label": "Time window", "type": "text", "max": 20, "section": "Order" },
+        { "key": "total", "label": "Total", "type": "price", "currency": "VND", "section": "Order" },
+        { "key": "payment", "label": "Payment", "type": "text", "options": [["bank_transfer", "Bank transfer"], ["cash_on_delivery", "Cash on delivery"]], "section": "Payment" },
+        { "key": "paid", "label": "Money received", "type": "bool", "section": "Payment" },
+        { "key": "items", "label": "What was ordered", "type": "list", "hidden": true },
+        { "key": "subtotal", "label": "Cakes and bread", "type": "price", "currency": "VND", "section": "Payment" },
+        { "key": "delivery_fee", "label": "Delivery charge", "type": "price", "currency": "VND", "section": "Payment" },
+        { "key": "cake_message", "label": "Message on the cake", "type": "text", "max": 60, "section": "Order" },
+        { "key": "note", "label": "Note from the customer", "type": "longtext", "max": 400, "private": true, "section": "Order" },
+        { "key": "phone", "label": "Phone", "type": "text", "max": 20, "private": true, "section": "Customer" },
+        { "key": "email", "label": "Email", "type": "text", "max": 120, "private": true, "section": "Customer" },
+        { "key": "address", "label": "Address", "type": "text", "max": 200, "private": true, "section": "Customer" },
+        { "key": "lines", "label": "Lines", "type": "longtext", "max": 4000, "hidden": true, "private": true },
+        { "key": "item_count", "label": "Items", "type": "number", "hidden": true },
+        { "key": "created_at", "label": "Placed", "type": "text", "max": 40, "hidden": true },
+        { "key": "updated_at", "label": "Last changed", "type": "text", "max": 40, "hidden": true }
+      ]
+    },
+    "shop": {
+      "label": "Ordering rules",
+      "fields": [
+        { "key": "delivery_zones", "label": "Areas we deliver to", "type": "text", "max": 300, "section": "Delivery", "hint": "Separate the areas with commas." },
+        { "key": "delivery_fee", "label": "Delivery charge", "type": "price", "currency": "VND", "section": "Delivery" },
+        { "key": "free_delivery_from", "label": "Free delivery from", "type": "price", "currency": "VND", "section": "Delivery" },
+        { "key": "min_order", "label": "Smallest order for delivery", "type": "price", "currency": "VND", "section": "Delivery" },
+        { "key": "cutoff_hour", "label": "Order before (hour, 0 to 23)", "type": "number", "section": "Timing", "hint": "Orders placed after this hour count as the next day." },
+        { "key": "delivery_slots", "label": "Delivery windows", "type": "text", "max": 200, "section": "Timing", "hint": "Separate the windows with commas." },
+        { "key": "pickup_slots", "label": "Pick-up windows", "type": "text", "max": 200, "section": "Timing", "hint": "Separate the windows with commas." },
+        { "key": "bank_name", "label": "Bank", "type": "text", "max": 60, "section": "Payment" },
+        { "key": "bank_account", "label": "Account number", "type": "text", "max": 30, "section": "Payment" },
+        { "key": "bank_holder", "label": "Account holder", "type": "text", "max": 80, "section": "Payment" },
+        { "key": "transfer_note", "label": "What to write in the transfer", "type": "text", "max": 120, "section": "Payment" },
+        { "key": "payment_rule", "label": "How an order is confirmed", "type": "longtext", "max": 400, "section": "Payment" },
+        { "key": "change_rule", "label": "Changes and cancellations", "type": "longtext", "max": 400, "section": "Payment" },
+        { "key": "updated_at", "label": "Last changed", "type": "text", "max": 40, "hidden": true }
       ]
     }
   }

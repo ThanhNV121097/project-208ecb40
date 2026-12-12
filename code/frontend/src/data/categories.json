@@ -1,51 +1,7 @@
 [
-  {
-    "id": "kitchen",
-    "name": "Kitchen",
-    "image": "",
-    "_source": "assumed",
-    "_sample": true
-  },
-  {
-    "id": "home",
-    "name": "Home",
-    "image": "",
-    "_source": "assumed",
-    "_sample": true
-  },
-  {
-    "id": "audio",
-    "name": "Audio",
-    "image": "",
-    "_source": "assumed",
-    "_sample": true
-  },
-  {
-    "id": "bags",
-    "name": "Bags",
-    "image": "",
-    "_source": "assumed",
-    "_sample": true
-  },
-  {
-    "id": "desk",
-    "name": "Desk",
-    "image": "",
-    "_source": "assumed",
-    "_sample": true
-  },
-  {
-    "id": "garden",
-    "name": "Garden",
-    "image": "",
-    "_source": "assumed",
-    "_sample": true
-  },
-  {
-    "id": "wellness",
-    "name": "Wellness",
-    "image": "",
-    "_source": "assumed",
-    "_sample": true
-  }
+  { "id": "birthday-cakes", "name": "Birthday cakes", "line": "Whole cakes for the table, in three sizes, written to order.", "image": "/images/m-birthday-cake.webp", "_source": "assumed", "_picture": "stand-in", "updated_at": "2026-12-01T08:00:00.000Z" },
+  { "id": "mousse-cakes", "name": "Mousse cakes", "line": "Light, cold and glossy, in 12 and 15 cm.", "image": "/images/m-raspberry-mousse.webp", "_source": "assumed", "_picture": "stand-in", "updated_at": "2026-12-01T08:00:00.000Z" },
+  { "id": "cheesecakes", "name": "Cheesecakes", "line": "Baked, burnt Basque and chilled, by the slice or whole.", "image": "/images/cheesecake-ny.webp", "_source": "assumed", "_picture": "stand-in", "updated_at": "2026-12-01T08:00:00.000Z" },
+  { "id": "bread-croissants", "name": "Bread & croissants", "line": "Loaves, baguettes and laminated pastry from the morning bake.", "image": "/images/s-bread-basket.webp", "_source": "assumed", "_picture": "stand-in", "updated_at": "2026-12-01T08:00:00.000Z" },
+  { "id": "cookies", "name": "Cookies", "line": "Boxes of six or twelve, baked the same morning they leave.", "image": "/images/s-cookies-tray.webp", "_source": "assumed", "_picture": "stand-in", "updated_at": "2026-12-01T08:00:00.000Z" }
 ]
