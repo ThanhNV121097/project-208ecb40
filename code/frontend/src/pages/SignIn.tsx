@@ -5,6 +5,7 @@ import { usePageMeta } from "../seo";
 import { signIn } from "../lib/session";
 import { MAX_LENGTH } from "../lib/forms";
 import AuthShell from "../components/AuthShell";
+import Icon from "../components/Icon";
 import { brown } from "../components/ProductCard";
 
 const input = "w-full appearance-none rounded-[var(--radius-sm)] border border-field bg-ground px-4 py-3 text-base text-ink aria-[invalid=true]:border-danger";
@@ -41,7 +42,7 @@ export default function SignIn() {
           <T k="pages.signin.password" className="text-ink-soft" />
           <input id="signin-password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" maxLength={72} className={input} />
         </label>
-        <button type="submit" data-testid="signin-submit" className={`mt-2 w-full py-3.5 text-base ${brown}`}><T k="pages.signin.submit" /></button>
+        <button type="submit" data-testid="signin-submit" className={`mt-2 inline-flex w-full items-center justify-center gap-2 py-3.5 text-base ${brown}`}><Icon name="login" size={18} /><T k="pages.signin.submit" /></button>
       </form>
       <p className="mt-6 text-center text-sm text-ink-soft">
         <T k="pages.signin.no_account" />{" "}
