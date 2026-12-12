@@ -68,7 +68,7 @@ export default function Shop() {
         <h1 className="text-[length:var(--size-h1)] leading-[1.1] text-ink">
           {one ? one.name : <T k="pages.shop.heading" />}
         </h1>
-        <p className="mx-auto mt-3 max-w-[30rem] text-sm leading-relaxed text-ink-soft">
+        <p className="mx-auto mt-5 max-w-[30rem] text-sm leading-relaxed text-ink-soft">
           {one?.line ?? <T k="pages.shop.line" />}
         </p>
         <p data-testid="shop-count" className="mt-4 text-sm text-ink-soft">
@@ -89,10 +89,10 @@ export default function Shop() {
       </nav>
 
       <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <label className="flex min-w-0 flex-1 items-center gap-3 rounded-[var(--radius-sm)] border border-field px-4 sm:max-w-md">
-          <Icon name="search" size={18} className="text-ink-soft" />
+        <label className="relative flex min-w-0 flex-1 items-center sm:max-w-md">
+          <Icon name="search" size={18} className="pointer-events-none absolute left-4 text-ink-soft" />
           <input value={text} onChange={(e) => setText(e.target.value)} placeholder={placeholder} aria-label={searchLabel} maxLength={MAX_LENGTH.name} data-testid="shop-search"
-            className="min-w-0 flex-1 appearance-none bg-transparent py-3 text-base text-ink outline-none placeholder:text-ink-soft" />
+            className="min-w-0 flex-1 appearance-none rounded-[var(--radius-sm)] border border-field bg-transparent py-3 pl-11 pr-4 text-base text-ink outline-none placeholder:text-ink-soft focus:border-ink" />
         </label>
         <div className="sm:w-60">
           <Select value={t.sort} onChange={(v) => t.set("sort", v)} options={sortOptions} aria-label={useLabel("pages.shop.sort")} />
