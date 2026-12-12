@@ -24,6 +24,9 @@ export default defineConfig({
   plugins: [react()],
   test: {
     environment: "jsdom",
+    // React's test helpers (act) exist only in its development build; a shell
+    // that exports NODE_ENV=production would load the production one.
+    env: { NODE_ENV: "test" },
     globals: true,
     setupFiles: ["./src/test/setup.ts"],
     include: ["src/**/*.{test,spec}.{ts,tsx}", "sitemap.test.ts", "build/**/*.test.ts"],
