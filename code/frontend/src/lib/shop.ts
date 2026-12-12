@@ -168,6 +168,7 @@ export interface NavItem {
 /** One photograph of the hero, with its own line and button. */
 export interface Slide {
   headline: string;
+  line?: string;
   cta: string;
   href: string;
   image?: string;
