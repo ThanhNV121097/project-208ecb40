@@ -1,8 +1,8 @@
 import { Link, useParams } from "react-router-dom";
-import { T } from "../editable";
+import { T, useContent } from "../editable";
 import { useCollection, useRecord } from "../data";
-import { usePageMeta } from "../seo";
-import { formatDate, formatDateTime, formatPrice } from "../lib/format";
+import { useRecordMeta } from "../seo";
+import { formatDate, formatPrice } from "../lib/format";
 import { hasBank } from "../lib/mock/orders";
 import { linesOf, type Order as Item, type Product } from "../lib/shop";
 import { useRules } from "../lib/useBag";
@@ -20,9 +20,10 @@ import StatusSteps from "../components/StatusSteps";
  * and where it is going, how it is paid, and who to ask.
  */
 export default function Order() {
-  usePageMeta("pages.order.title", "pages.order.description");
   const { id } = useParams();
   const { item } = useRecord<Item>("orders", id);
+  const title = useContent<string>("pages.order.title");
+  useRecordMeta(item ? { name: `${title} ${item.number}` } : null, "pages.order.description");
   const products = useCollection<Product>("products", { pageSize: 100 }).items;
   const rules = useRules();
   if (!item) {
@@ -117,7 +118,7 @@ export default function Order() {
               <Link to="/contact" className={`inline-flex items-center gap-2 ${white}`}><Icon name="chat" size={16} /><T k="pages.order.contact" /></Link>
               <Link to="/account" className="inline-flex items-center gap-2 px-2 py-2.5 text-sm text-ink-soft underline-offset-4 hover:underline"><T k="pages.order.all_orders" /></Link>
             </p>
-            {item.created_at && <p className="mt-4 text-xs text-ink-soft"><T k="pages.order.placed" /> <span className="tabular-nums">{formatDateTime(item.created_at)}</span></p>}
+            {item.created_at && <p className="mt-4 text-xs text-ink-soft"><T k="pages.order.placed" /> <span className="tabular-nums">{formatDate(item.created_at, "long")}</span></p>}
           </div>
         </aside>
       </div>
