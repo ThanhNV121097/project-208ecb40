@@ -41,7 +41,7 @@
         { "key": "product", "label": "Product", "type": "ref:products", "required": true },
         { "key": "rating", "label": "Stars (1 to 5)", "type": "number", "required": true },
         { "key": "date", "label": "Date", "type": "text", "max": 10, "hint": "Year-month-day, for example 2026-11-22" },
-        { "key": "text", "label": "What they said", "type": "longtext", "required": true, "max": 400 },
+        { "key": "text", "label": "What they said", "type": "longtext", "required": true, "max": 240 },
         { "key": "updated_at", "label": "Last changed", "type": "text", "max": 40, "hidden": true }
       ]
     },
