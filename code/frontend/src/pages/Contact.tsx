@@ -75,16 +75,6 @@ export default function Contact() {
         </div>
       </section>
 
-      {address && (
-        <section className="mt-20">
-          <div className="mx-auto mb-8 max-w-[34rem] text-center">
-            <T k="pages.contact.visit_title" as="h2" className="text-[length:var(--size-h2)] leading-[1.1] text-ink" />
-            <T k="pages.contact.visit_note" as="p" className="mt-3 text-sm text-ink-soft" />
-          </div>
-          <MapEmbed className="h-96" />
-        </section>
-      )}
-
       {faq.length > 0 && (
         <section className="mt-24">
           <div className="mx-auto mb-10 max-w-[34rem] text-center">
@@ -102,6 +92,16 @@ export default function Contact() {
               </details>
             ))}
           </div>
+        </section>
+      )}
+
+      {address && (
+        <section className="mt-24">
+          <div className="mx-auto mb-8 max-w-[34rem] text-center">
+            <T k="pages.contact.visit_title" as="h2" className="text-[length:var(--size-h2)] leading-[1.1] text-ink" />
+            <T k="pages.contact.visit_note" as="p" className="mt-4 text-sm text-ink-soft" />
+          </div>
+          <MapEmbed className="h-96" />
         </section>
       )}
     </div>
