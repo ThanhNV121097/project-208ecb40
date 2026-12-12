@@ -23,28 +23,28 @@ function DeliveryNumbers() {
     ["cutoff", formatTime(new Date(2000, 0, 1, rules.cutoff_hour))],
   ];
   return (
-    <section data-testid="delivery-numbers" className="mx-auto mt-16 max-w-[60rem] rounded bg-surface px-6 py-10 sm:px-10">
-      <T k="policies.delivery.rules.title" as="h2" className="mb-6 text-2xl text-ink" />
-      <dl className="grid gap-x-10 gap-y-4 text-sm sm:grid-cols-2">
+    <section data-testid="delivery-numbers" className="mx-auto mt-16 max-w-[60rem] rounded bg-surface px-6 py-12 sm:px-10">
+      <T k="policies.delivery.rules.title" as="h2" className="mb-8 text-2xl text-ink" />
+      <ul className="grid gap-x-10 gap-y-5 text-sm sm:grid-cols-2">
         {rows.map(([k, v]) => (
-          <div key={k} className="flex items-baseline justify-between gap-4 border-b border-line pb-3">
-            <dt className="text-ink-soft"><T k={`policies.delivery.rules.${k}`} /></dt>
-            <dd className="text-base font-semibold tabular-nums text-ink">{v}</dd>
-          </div>
+          <li key={k} className="flex items-baseline justify-between gap-4 border-b border-line pb-3">
+            <span className="text-ink-soft"><T k={`policies.delivery.rules.${k}`} /></span>
+            <span className="text-base font-semibold tabular-nums text-ink">{v}</span>
+          </li>
         ))}
-        <div className="sm:col-span-2">
-          <dt className="mb-2 text-ink-soft"><T k="policies.delivery.rules.zones" /></dt>
-          <dd className="flex flex-wrap gap-2">{commaList(rules.delivery_zones).map((z) => <span key={z} className="rounded-full bg-ground px-3 py-1 text-ink">{z}</span>)}</dd>
-        </div>
-        <div>
-          <dt className="mb-2 text-ink-soft"><T k="policies.delivery.rules.delivery_slots" /></dt>
-          <dd className="flex flex-wrap gap-2">{commaList(rules.delivery_slots).map((z) => <span key={z} className="rounded-full bg-ground px-3 py-1 tabular-nums text-ink">{z}</span>)}</dd>
-        </div>
-        <div>
-          <dt className="mb-2 text-ink-soft"><T k="policies.delivery.rules.pickup_slots" /></dt>
-          <dd className="flex flex-wrap gap-2">{commaList(rules.pickup_slots).map((z) => <span key={z} className="rounded-full bg-ground px-3 py-1 tabular-nums text-ink">{z}</span>)}</dd>
-        </div>
-      </dl>
+        <li className="sm:col-span-2">
+          <p className="mb-3 text-ink-soft"><T k="policies.delivery.rules.zones" /></p>
+          <p className="flex flex-wrap gap-2">{commaList(rules.delivery_zones).map((z) => <span key={z} className="rounded-full bg-ground px-3 py-1 text-ink">{z}</span>)}</p>
+        </li>
+        <li>
+          <p className="mb-3 text-ink-soft"><T k="policies.delivery.rules.delivery_slots" /></p>
+          <p className="flex flex-wrap gap-2">{commaList(rules.delivery_slots).map((z) => <span key={z} className="rounded-full bg-ground px-3 py-1 tabular-nums text-ink">{z}</span>)}</p>
+        </li>
+        <li>
+          <p className="mb-3 text-ink-soft"><T k="policies.delivery.rules.pickup_slots" /></p>
+          <p className="flex flex-wrap gap-2">{commaList(rules.pickup_slots).map((z) => <span key={z} className="rounded-full bg-ground px-3 py-1 tabular-nums text-ink">{z}</span>)}</p>
+        </li>
+      </ul>
     </section>
   );
 }
