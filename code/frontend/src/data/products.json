@@ -99,12 +99,12 @@
     "id": "new-york-cheesecake", "name": "New York Cheesecake", "category": "cheesecakes",
     "price": 95000, "size_1": "Slice · serves 1", "size_2": "Ø 15 cm · serves 6", "price_2": 480000, "size_3": "Ø 20 cm · serves 10", "price_3": 720000,
     "fact": "Baked, dense and creamy on a biscuit base.",
-    "description": "The classic: cream cheese baked slowly in a water bath on a buttery biscuit base, with a thin sour-cream top. Served plain, with strawberry sauce on the side.",
+    "description": "The classic: cream cheese baked slowly in a water bath on a buttery biscuit base, with a thin sour-cream top. Served plain, with a berry compote on the side.",
     "ingredients": "Cream cheese, sour cream, eggs, sugar, butter, digestive biscuits, vanilla",
     "allergens": "Gluten, egg, milk",
     "storage": "Keep chilled and eat within 4 days.",
     "lead_days": 1, "tag": "bestseller", "status": "live",
-    "image": "/images/products-new-york-cheesecake.webp",
+    "image": "/images/cheesecake-blueberry.webp",
     "_source": "assumed", "_picture": "stand-in", "updated_at": "2026-12-01T08:00:00.000Z"
   },
   {
@@ -116,7 +116,7 @@
     "allergens": "Gluten, egg, milk",
     "storage": "Keep chilled and eat within 4 days.",
     "lead_days": 1, "tag": "", "status": "live",
-    "image": "/images/products-new-york-cheesecake-2.webp", "image_back": "/images/products-blueberry-cheesecake.webp",
+    "image": "/images/products-blueberry-cheesecake.webp", "image_back": "/images/products-new-york-cheesecake-2.webp",
     "_source": "assumed", "_picture": "stand-in", "updated_at": "2026-12-01T08:00:00.000Z"
   },
   {
@@ -128,19 +128,19 @@
     "allergens": "Gluten, egg, milk",
     "storage": "Keep chilled and eat within 3 days. Rest 20 minutes at room temperature before serving.",
     "lead_days": 1, "tag": "bestseller", "status": "live",
-    "image": "/images/m-basque-cheesecake.webp",
+    "image": "/images/cheesecake-strawberry.webp", "image_back": "/images/m-basque-cheesecake.webp",
     "_source": "assumed", "_picture": "stand-in", "updated_at": "2026-12-01T08:00:00.000Z"
   },
   {
-    "id": "fig-strawberry-cheesecake", "name": "Fig & Strawberry Cheesecake", "category": "cheesecakes",
+    "id": "almond-crunch-cheesecake", "name": "Almond Crunch Cheesecake", "category": "cheesecakes",
     "price": 410000, "size_1": "Ø 12 cm · serves 3–4", "size_2": "Ø 15 cm · serves 6–8", "price_2": 560000,
-    "fact": "Baked cheesecake with figs, strawberries and almonds.",
-    "description": "A lighter baked cheesecake dusted with icing sugar and topped with sliced fig, fresh strawberry and toasted almond flakes. Available in the fig season only.",
-    "ingredients": "Cream cheese, eggs, sugar, butter, biscuits, figs, strawberries, almonds",
+    "fact": "Baked vanilla cheesecake under toasted almond flakes.",
+    "description": "A tall baked cheesecake on a crumbly almond base, finished with a thick layer of flaked almonds toasted in honey until they turn amber. Crunchy on top, creamy underneath.",
+    "ingredients": "Cream cheese, eggs, sugar, butter, almond meal, flaked almonds, honey, vanilla",
     "allergens": "Gluten, egg, milk, tree nuts (almond)",
     "storage": "Keep chilled and eat within 3 days.",
-    "lead_days": 1, "tag": "seasonal", "status": "live",
-    "image": "/images/m-cheesecake.webp",
+    "lead_days": 1, "tag": "new", "status": "live",
+    "image": "/images/cheesecake-baked.webp",
     "_source": "assumed", "_picture": "stand-in", "updated_at": "2026-12-01T08:00:00.000Z"
   },
   {
