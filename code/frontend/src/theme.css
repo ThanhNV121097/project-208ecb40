@@ -53,7 +53,7 @@
   /* The scale a landing page wants, which is not the scale a shop wants.
      Choose both for what this site has to fit; 76px / 52px is the ceiling,
      not the target. */
-  --size-h1: clamp(2.5rem, 3.9vw, 3.5rem);
+  --size-h1: clamp(2.75rem, 3.9vw, 3.5rem);
   --size-h2: clamp(1.75rem, 2.8vw, 2.5rem);
 
   --radius: 12px;
