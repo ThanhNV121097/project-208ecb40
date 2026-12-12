@@ -50,7 +50,7 @@
       "fields": [
         { "key": "name", "label": "Name", "type": "text", "required": true, "max": 60 },
         { "key": "role", "label": "Role", "type": "text", "max": 60 },
-        { "key": "line", "label": "A line about them", "type": "text", "max": 160 },
+        { "key": "line", "label": "A line about them", "type": "text", "max": 120 },
         { "key": "updated_at", "label": "Last changed", "type": "text", "max": 40, "hidden": true }
       ]
     },
