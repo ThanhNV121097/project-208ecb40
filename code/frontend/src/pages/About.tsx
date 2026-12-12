@@ -82,7 +82,7 @@ export default function About() {
               <li key={m.id} data-record={`team:${m.id}`} className="flex min-w-0 flex-col gap-2 rounded bg-surface p-6">
                 <span className="text-xs uppercase tracking-wider text-ink-soft">{m.role}</span>
                 <span className="break-words font-display text-2xl font-semibold tracking-tight text-ink">{m.name}</span>
-                <span className="text-sm leading-relaxed text-ink-soft">{m.line}</span>
+                <span className="line-clamp-4 break-words text-sm leading-relaxed text-ink-soft">{m.line}</span>
               </li>
             ))}
           </ul>
@@ -103,7 +103,7 @@ export default function About() {
             {newest.map((r) => (
               <li key={r.id} data-record={`reviews:${r.id}`} className="flex flex-col gap-4 rounded bg-ground p-6">
                 <Rating value={r.rating} size={16} />
-                <p className="text-[0.9375rem] leading-relaxed text-ink">{r.text}</p>
+                <p className="line-clamp-5 break-words text-[0.9375rem] leading-relaxed text-ink">{r.text}</p>
                 <p className="mt-auto flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-xs text-ink-soft">
                   <span className="font-medium text-ink">{r.name}</span>
                   <Link to={`/shop/${r.product}`} className="underline-offset-4 hover:underline">{products.find((p) => p.id === r.product)?.name}</Link>
