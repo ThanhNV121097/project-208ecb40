@@ -113,19 +113,22 @@
         "cta": "Order for tomorrow",
         "headline": "Baked to order, every morning",
         "href": "/shop",
-        "image": "/images/s-croissants-tray.webp"
+        "image": "/images/s-croissants-tray.webp",
+        "line": "Cakes, bread and cookies, baked the morning they reach you."
       },
       {
         "cta": "See birthday cakes",
         "headline": "A birthday cake, written by hand",
         "href": "/shop?category=birthday-cakes",
-        "image": "/images/products-chocolate-mousse-cake.webp"
+        "image": "/images/products-chocolate-mousse-cake.webp",
+        "line": "Three sizes, with your message on top."
       },
       {
         "cta": "Shop bread and croissants",
         "headline": "Bread shaped before sunrise",
         "href": "/shop?category=bread-croissants",
-        "image": "/images/s-baker-dough.webp"
+        "image": "/images/s-baker-dough.webp",
+        "line": "Loaves, baguettes and croissants from the first oven."
       }
     ]
   },
@@ -147,7 +150,7 @@
       {
         "cta": "How we bake",
         "href": "/about",
-        "image": "/images/s-flour.webp",
+        "image": "/images/promise-dough.webp",
         "title": "Every order is baked the morning it leaves."
       },
       {
@@ -325,6 +328,10 @@
       "signin": {
         "description": "Sign in to manage orders, products and the shop's rules.",
         "note": "This area is for the owner and the bakery's admins. Customers sign in on the shop.",
+        "panel_title": "Today's bake starts here",
+        "perk_1": "Confirm new orders and move them through baking and delivery.",
+        "perk_2": "Change products, sizes and prices.",
+        "perk_3": "Set delivery areas, time windows and payment rules.",
         "title": "Staff sign-in"
       },
       "step": {
@@ -447,7 +454,7 @@
     },
     "home": {
       "description": "Birthday cakes, mousse cakes, cheesecakes, bread, croissants and cookies, baked to order every morning in Ho Chi Minh City.",
-      "title": "Mẻ Bánh — bakery in District 3"
+      "title": "Bakery in District 3, Ho Chi Minh City"
     },
     "notfound": {
       "line": "The link may be old. The shop has everything we bake, with sizes and prices.",
