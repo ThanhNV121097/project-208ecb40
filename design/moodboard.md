@@ -129,6 +129,14 @@ windows) read from the same record the cart uses. From
 https://banhkemhannie.com/ship-banh-kem-tan-noi-ho-con-rua-quan-3/ — delivery by
 neighbourhood, how the cakes travel.
 
+## What changed after the crits
+
+- **Photographs.** The cheesecake shelf is four wide photographs, each the cake it is named for; the "Fig & Strawberry" cake became "Almond Crunch Cheesecake" because the only wide photograph stock had of a baked cheesecake was almond-topped. The first promise card and the second now hold tall photographs (dough under hands, a chocolate cake slice) so the tall card crops little. Stock did not have a tall photograph of a delivery bag or box; the third card keeps a wide one.
+- **Type over photographs.** Every heading or line laid on a picture now has a firmer scrim and a soft text-shadow in the photograph's own brown (`PageBand`, `AuthShell`, `PhotoCard`, the hero). The hero gained one supporting line so its heading is read against a body size.
+- **Search below 1024px** opens as a solid full-screen panel drawn into `<body>`, not a strip under the header.
+- **Contact** now ends on the map, after the questions, so the page keeps one spacing between its parts.
+- **Staff sign-in** is a photograph with what staff do here beside the form, not a card alone.
+
 ## COMMITMENTS
 
 - The first screen of `/` is one brown photograph filling it, with the header in cream across its top, a three-line serif heading at the left that rises word by word, a cream button under it, and a pair of round dark arrows at the bottom right (`Home.tsx` `Hero`, 1440 and 390).
