@@ -21,7 +21,8 @@ export default function PageBand({ image, title, line, children, className = "" 
     <section className={`relative mt-6 flex min-h-[15rem] flex-col items-center justify-end overflow-hidden rounded bg-[var(--photo-deep)] px-6 py-10 text-center text-[var(--on-photo)] lg:min-h-[19rem] ${className}`}>
       {image && <Picture src={image} alt="" loading="eager" width={1600} height={700} motion="parallax" className="absolute inset-0 h-full w-full object-cover" />}
       <span className="absolute inset-0 bg-[linear-gradient(0deg,var(--scrim),transparent_90%)]" />
-      <div className="relative flex w-full max-w-[40rem] flex-col items-center gap-3">
+      <span className="absolute inset-0 bg-[var(--photo-deep)] opacity-30" />
+      <div className="relative flex w-full max-w-[40rem] flex-col items-center gap-5 [text-shadow:0_1px_16px_var(--scrim)]">
         {title}
         {line && <p className="max-w-[34rem] text-[0.9375rem] leading-relaxed">{line}</p>}
         {children}
