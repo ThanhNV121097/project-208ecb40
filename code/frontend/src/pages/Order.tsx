@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router-dom";
-import { T, useContent } from "../editable";
+import { T } from "../editable";
 import { useCollection, useRecord } from "../data";
 import { useRecordMeta } from "../seo";
 import { formatDate, formatPrice } from "../lib/format";
@@ -22,8 +22,7 @@ import StatusSteps from "../components/StatusSteps";
 export default function Order() {
   const { id } = useParams();
   const { item } = useRecord<Item>("orders", id);
-  const title = useContent<string>("pages.order.title");
-  useRecordMeta(item ? { name: `${title} ${item.number}` } : null, "pages.order.description");
+  useRecordMeta(item ? { name: `${item.number} · ${item.name}` } : null, "pages.order.description");
   const products = useCollection<Product>("products", { pageSize: 100 }).items;
   const rules = useRules();
   if (!item) {
@@ -77,7 +76,7 @@ export default function Order() {
         <aside className="flex flex-col gap-6 rounded bg-surface p-6 text-sm text-ink">
           <div className="flex flex-col gap-3">
             <p className="flex items-start gap-3"><Icon name="date" size={18} className="mt-0.5 text-ink-soft" />
-              <span><T k="pages.order.baked_for" /> <span className="font-medium">{formatDate(item.date, "long")}</span>{item.slot && <span className="tabular-nums">, {item.slot}</span>}</span></p>
+              <span><T k="pages.order.baked_for" /> <span className="font-medium">{formatDate(item.date)}</span>{item.slot && <span className="tabular-nums">, {item.slot}</span>}</span></p>
             {pickup ? (
               <p className="flex items-start gap-3"><Icon name="store" size={18} className="mt-0.5 text-ink-soft" />
                 <span><T k="pages.order.collect" /><span className="mt-1 block text-ink-soft"><T k="pages.order.collect_note" /></span></span></p>
@@ -118,7 +117,7 @@ export default function Order() {
               <Link to="/contact" className={`inline-flex items-center gap-2 ${white}`}><Icon name="chat" size={16} /><T k="pages.order.contact" /></Link>
               <Link to="/account" className="inline-flex items-center gap-2 px-2 py-2.5 text-sm text-ink-soft underline-offset-4 hover:underline"><T k="pages.order.all_orders" /></Link>
             </p>
-            {item.created_at && <p className="mt-4 text-xs text-ink-soft"><T k="pages.order.placed" /> <span className="tabular-nums">{formatDate(item.created_at, "long")}</span></p>}
+            {item.created_at && <p className="mt-4 text-xs text-ink-soft"><T k="pages.order.placed" /> <span className="tabular-nums">{formatDate(item.created_at)}</span></p>}
           </div>
         </aside>
       </div>
