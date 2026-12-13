@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type * as React from "react";
 import { Picture } from "../picture";
 import { sizesFor, srcSetFor } from "../lib/sizes";
@@ -78,6 +79,11 @@ export default function ProductImage({ src, alt, aspect = "1/1", slot, caption, 
   const [width, height] = INTRINSIC[aspect];
   const kind = kindOf(src);
   const over = kindOf(hover);
+  // The second picture takes over from the first only once it has loaded. It
+  // is lazy, so a card pressed or hovered before it arrived faded the first
+  // picture out and left the bare tile — a white box above the name.
+  const [loaded, setLoaded] = useState<string | null>(null);
+  const ready = Boolean(hover) && loaded === hover;
   return (
     <div data-product-image="" data-product-photo={kind === "photo" || undefined} style={{
       aspectRatio: aspect.replace("/", " / "),
@@ -99,8 +105,9 @@ export default function ProductImage({ src, alt, aspect = "1/1", slot, caption, 
           className="absolute inset-0 h-full w-full" />
       )}
       {src && hover && hover !== src && over && (
-        <img data-product-hover="" src={hover} srcSet={srcSetFor(hover)} sizes={srcSetFor(hover) ? sizesFor(true, sizes) : undefined}
-          alt="" loading="lazy" decoding="async" className={DRAWN[over]} />
+        <img data-product-hover={ready ? "" : undefined} src={hover} srcSet={srcSetFor(hover)} sizes={srcSetFor(hover) ? sizesFor(true, sizes) : undefined}
+          ref={(el) => { if (el?.complete && el.naturalWidth > 0) setLoaded(hover); }} onLoad={() => setLoaded(hover)}
+          alt="" loading="lazy" decoding="async" className={ready ? DRAWN[over] : `${DRAWN[over]} opacity-0`} />
       )}
     </div>
   );
