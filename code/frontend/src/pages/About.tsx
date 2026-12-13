@@ -2,12 +2,12 @@ import { Link } from "react-router-dom";
 import { T } from "../editable";
 import { useCollection } from "../data";
 import { usePageMeta } from "../seo";
-import { formatDate } from "../lib/format";
 import { ratingOf, type Member, type Product, type Review } from "../lib/shop";
 import Icon from "../components/Icon";
 import PageBand from "../components/PageBand";
 import { brown } from "../components/ProductCard";
 import Rating from "../components/Rating";
+import ReviewCard from "../components/ReviewCard";
 import { Picture } from "../picture";
 
 /**
@@ -100,17 +100,7 @@ export default function About() {
             </p>
           </div>
           <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-            {newest.map((r) => (
-              <li key={r.id} data-record={`reviews:${r.id}`} className="flex flex-col gap-4 rounded bg-ground p-6">
-                <Rating value={r.rating} size={16} />
-                <p className="break-words text-[0.9375rem] leading-relaxed text-ink">{r.text}</p>
-                <p className="mt-auto flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-xs text-ink-soft">
-                  <span className="font-medium text-ink">{r.name}</span>
-                  <Link to={`/shop/${r.product}`} className="underline-offset-4 hover:underline">{products.find((p) => p.id === r.product)?.name}</Link>
-                  <span className="tabular-nums">{formatDate(r.date)}</span>
-                </p>
-              </li>
-            ))}
+            {newest.map((r) => <ReviewCard key={r.id} review={r} product={products.find((p) => p.id === r.product)?.name} />)}
           </ul>
         </section>
       )}
