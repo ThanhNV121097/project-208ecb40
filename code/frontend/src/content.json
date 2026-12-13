@@ -3,8 +3,10 @@
     "policies",
     "legal.name",
     "legal.registration",
-    "about",
+    "pages.about",
     "faq",
+    "hero.slides",
+    "home.promises",
     "pages.product.delivery_body",
     "pages.order.help_line",
     "pages.contact.bake_note",
@@ -665,7 +667,7 @@
         }
       ],
       "title": "Delivery and pick-up",
-      "updated": "Last updated 1 December 2026"
+      "updated": "2026-12-01"
     },
     "privacy": {
       "description": "What personal information the order form collects, and what we do with it.",
@@ -693,7 +695,7 @@
         }
       ],
       "title": "Privacy",
-      "updated": "Last updated 1 December 2026"
+      "updated": "2026-12-01"
     },
     "returns": {
       "description": "What happens if something is wrong with your order, and how changes and refunds work.",
@@ -721,7 +723,7 @@
         }
       ],
       "title": "Returns and refunds",
-      "updated": "Last updated 1 December 2026"
+      "updated": "2026-12-01"
     },
     "terms": {
       "description": "The terms for ordering cakes, bread, pastries and cookies from Mẻ Bánh.",
@@ -753,8 +755,9 @@
         }
       ],
       "title": "Terms of sale",
-      "updated": "Last updated 1 December 2026"
-    }
+      "updated": "2026-12-01"
+    },
+    "updated_label": "Last updated"
   },
   "site": {
     "description": "A small bakery in District 3, Ho Chi Minh City. Birthday cakes, mousse cakes, cheesecakes, bread, croissants and cookies, baked to order every morning.",
