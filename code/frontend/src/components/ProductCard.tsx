@@ -10,6 +10,10 @@ export const cream = "rounded-[var(--radius-sm)] bg-surface px-5 py-2.5 text-sm 
 export const white = "rounded-[var(--radius-sm)] border border-field bg-ground px-5 py-2.5 text-sm font-medium text-ink hover:opacity-90";
 export const brown = "rounded-[var(--radius-sm)] bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink hover:opacity-90";
 
+// The pair on a card sits in a column about 230px wide on a tablet, so its
+// labels never wrap and its padding is tighter than a page button's.
+const pair = "flex-1 whitespace-nowrap rounded-[var(--radius-sm)] px-3 py-2.5 text-sm font-medium hover:opacity-90";
+
 /**
  * A PRODUCT, AS THIS LOOK SHOWS ONE: the thing on a pale tile, then THE PRICE
  * ABOVE THE NAME — large, with the shelf it belongs to as a small chip at its
@@ -20,7 +24,7 @@ export const brown = "rounded-[var(--radius-sm)] bg-accent px-5 py-2.5 text-sm f
  * ("From"); the pair adds that smallest size, and the page of the product
  * is where the others are chosen.
  */
-export default function ProductCard({ product }: { product: Product }) {
+export default function ProductCard({ product, eager = false }: { product: Product; eager?: boolean }) {
   const navigate = useNavigate();
   const departments = useCollection<Department>("categories", { pageSize: 24 }).items;
   const collection = departments.find((d) => d.id === product.category)?.name;
@@ -29,8 +33,8 @@ export default function ProductCard({ product }: { product: Product }) {
   const line = { id: product.id, name: product.name, price: first?.price ?? product.price, image: product.image, variant: first?.label };
   return (
     <article data-record={`products:${product.id}`} className="flex h-full flex-col">
-      <Link to={`/shop/${product.id}`} data-testid={`card-${product.id}`} className="group block">
-        <ProductImage src={product.image} hover={product.image_back} alt={product.name} aspect="1/1" focus={product.image_focus} />
+      <Link to={`/shop/${product.id}`} data-testid={`card-${product.id}`} className="group block flex-1">
+        <ProductImage src={product.image} hover={product.image_back} alt={product.name} aspect="1/1" focus={product.image_focus} eager={eager} />
         <span className="mt-5 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
           <span className="flex items-baseline gap-1.5">
             {sizes.length > 1 && <T k="home.from" className="text-xs text-ink-soft" />}
@@ -39,13 +43,13 @@ export default function ProductCard({ product }: { product: Product }) {
           {collection && <span className="max-w-full rounded-full bg-surface px-2.5 py-0.5 text-[0.6875rem] text-ink-soft break-words">{collection}</span>}
         </span>
         <span className="mt-3 line-clamp-2 min-w-0 text-[0.9375rem] font-medium text-ink underline-offset-4 break-words group-hover:underline">{product.name}</span>
-        <span className="mt-1.5 line-clamp-2 block min-h-[2.5em] min-w-0 text-xs leading-relaxed text-ink-soft break-words">{product.fact ?? product.description}</span>
+        <span className="mt-1.5 line-clamp-2 min-h-[3.25em] min-w-0 text-xs leading-relaxed text-ink-soft break-words">{product.fact ?? product.description}</span>
       </Link>
-      <div className="mt-4 flex gap-3">
-        <button type="button" data-testid={`add-${product.id}`} onClick={() => addToCart(line)} className={`flex-1 ${cream}`}>
+      <div className="mt-4 flex gap-2">
+        <button type="button" data-testid={`add-${product.id}`} onClick={() => addToCart(line)} className={`bg-surface text-ink ${pair}`}>
           <T k="home.add" />
         </button>
-        <button type="button" data-testid={`buy-${product.id}`} onClick={() => { addToCart(line); navigate("/checkout"); }} className={`flex-1 ${brown}`}>
+        <button type="button" data-testid={`buy-${product.id}`} onClick={() => { addToCart(line); navigate("/checkout"); }} className={`bg-accent text-accent-ink ${pair}`}>
           <T k="home.buy" />
         </button>
       </div>
