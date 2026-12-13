@@ -12,14 +12,20 @@ import { useContent } from "../editable";
  * the first screen passes loading="eager"; lower down it waits, and the
  * walk's shots load it before they photograph the page.
  */
-export default function MapEmbed({ className = "h-80", loading = "lazy" }: { className?: string; loading?: "lazy" | "eager" }) {
+export default function MapEmbed({ className = "h-80", loading = "lazy", zoom = 17 }: {
+  className?: string;
+  loading?: "lazy" | "eager";
+  /** 17 is a street. An address that names only a district takes 14, so the
+   *  whole district is in view whatever point the search lands on. */
+  zoom?: number;
+}) {
   const address = useContent("contact.address");
   if (!address) return null;
   const q = encodeURIComponent(address.trim());
   return (
     <iframe
       title={address}
-      src={`https://www.google.com/maps?q=${q}&z=17&output=embed`}
+      src={`https://www.google.com/maps?q=${q}&z=${zoom}&output=embed`}
       loading={loading}
       referrerPolicy="no-referrer-when-downgrade"
       className={`w-full rounded border-0 ${className}`}
