@@ -120,15 +120,15 @@
     "_source": "assumed", "_picture": "stand-in", "updated_at": "2026-12-01T08:00:00.000Z"
   },
   {
-    "id": "burnt-basque-cheesecake", "name": "Burnt Basque Cheesecake", "category": "cheesecakes",
+    "id": "strawberry-cheesecake", "name": "Strawberry Cheesecake", "category": "cheesecakes",
     "price": 380000, "size_1": "Ø 12 cm · serves 3–4", "size_2": "Ø 15 cm · serves 6–8", "price_2": 520000,
-    "fact": "Caramelised top, soft centre, no biscuit base.",
-    "description": "Baked hot until the top is deeply caramelised and the middle still wobbles. No base, no topping, just cream cheese and cream. Best eaten at room temperature.",
-    "ingredients": "Cream cheese, fresh cream, eggs, sugar, a little flour",
+    "fact": "Smooth vanilla cream cheese on a biscuit base, with fresh strawberries.",
+    "description": "Baked low and slow, then chilled overnight: a smooth vanilla cream cheese filling on a buttery biscuit base, topped with fresh strawberries. Cool, light and not too sweet.",
+    "ingredients": "Cream cheese, fresh cream, eggs, strawberries, digestive biscuits, butter, sugar, vanilla",
     "allergens": "Gluten, egg, milk",
-    "storage": "Keep chilled and eat within 3 days. Rest 20 minutes at room temperature before serving.",
+    "storage": "Keep chilled and eat within 3 days. Take it out 10 minutes before serving.",
     "lead_days": 1, "tag": "bestseller", "status": "live",
-    "image": "/images/m-basque-cheesecake.webp",
+    "image": "/images/cheesecake-strawberry.webp", "image_focus": "0% 50%",
     "_source": "assumed", "_picture": "stand-in", "updated_at": "2026-12-01T08:00:00.000Z"
   },
   {
