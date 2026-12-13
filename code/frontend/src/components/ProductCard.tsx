@@ -30,7 +30,7 @@ export default function ProductCard({ product }: { product: Product }) {
   return (
     <article data-record={`products:${product.id}`} className="flex h-full flex-col">
       <Link to={`/shop/${product.id}`} data-testid={`card-${product.id}`} className="group block">
-        <ProductImage src={product.image} hover={product.image_back} alt={product.name} aspect="1/1" />
+        <ProductImage src={product.image} hover={product.image_back} alt={product.name} aspect="1/1" focus={product.image_focus} />
         <span className="mt-5 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
           <span className="flex items-baseline gap-1.5">
             {sizes.length > 1 && <T k="home.from" className="text-xs text-ink-soft" />}
