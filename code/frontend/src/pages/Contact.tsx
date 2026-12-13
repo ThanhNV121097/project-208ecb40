@@ -146,7 +146,19 @@ export default function Contact() {
             <T k="pages.contact.visit_title" as="h2" className="text-[length:var(--size-h2)] leading-[1.1] text-ink" />
             <T k="pages.contact.visit_note" as="p" className="mt-4 text-sm text-ink-soft" />
           </div>
-          <MapEmbed className="h-96" />
+          <div className="overflow-hidden rounded bg-surface">
+            <MapEmbed loading="eager" className="h-96" />
+            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 p-5">
+              <p className="flex min-w-0 items-center gap-3 text-ink">
+                <Icon name="address" size={20} className="text-accent" />
+                <T k="contact.address" className="min-w-0 break-words font-medium" />
+              </p>
+              <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address.trim())}`} target="_blank" rel="noreferrer"
+                data-testid="directions-button" className={`inline-flex items-center gap-2 ${brown}`}>
+                <Icon name="directions" size={16} /><T k="pages.contact.directions" />
+              </a>
+            </div>
+          </div>
         </section>
       )}
     </div>
