@@ -211,7 +211,7 @@ function ReviewList({ reviews }: { reviews: Review[] }) {
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
             <Rating value={r.rating} size={15} />
             <span className="font-medium text-ink">{r.name}</span>
-            <span className="tabular-nums text-ink-soft">{formatDate(r.date, "medium")}</span>
+            <span className="tabular-nums text-ink-soft">{formatDate(r.date)}</span>
           </p>
           <p className="mt-2 leading-relaxed text-ink">{r.text}</p>
         </li>
