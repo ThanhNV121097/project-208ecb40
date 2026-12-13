@@ -20,7 +20,7 @@
     "home.goods.line"
   ],
   "contact": {
-    "address": "District 3, Ho Chi Minh City, Vietnam",
+    "address": "District 3, Ho Chi Minh City",
     "dock": {
       "call": "Call the bakery",
       "zalo": "Message the bakery on Zalo"
@@ -40,6 +40,7 @@
     },
     "heading": "Talk to the bakery",
     "hours": "",
+    "map_query": "Quận 3, Thành phố Hồ Chí Minh, Việt Nam",
     "phone": "",
     "zalo": ""
   },
