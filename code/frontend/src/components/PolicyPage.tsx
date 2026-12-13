@@ -15,9 +15,11 @@ import PageBand from "./PageBand";
  *     "sections": [{ "heading": "Changed your mind?", "body": "…" }] } }
  *
  * `updated` is an ISO date, printed through formatDate after the words in
- * `policies.updated_label`, so a policy's date reads like every other date
- * on the site. It opens on a photograph with the title over it, then the sections two to
- * a row, each under its serif heading, with `children` (a panel of the shop's
+ * `policies.updated_label`, so a policy's date reads like every other date on
+ * the site.
+ *
+ * It opens on a photograph with the title over it, then the sections two to a
+ * row, each under its serif heading, with `children` (a panel of the shop's
  * live numbers, say) under them. Every heading and paragraph is editable in
  * the Studio.
  */
