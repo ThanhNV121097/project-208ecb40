@@ -166,13 +166,13 @@
       {
         "cta": "Choose a cake",
         "href": "/shop?category=birthday-cakes",
-        "image": "/images/promise-cake.webp",
+        "image": "/images/p-cupcake.webp",
         "title": "Cakes in three sizes, with your message on top."
       },
       {
         "cta": "Delivery and pick-up",
         "href": "/policies/delivery",
-        "image": "/images/m-lemon-cake.webp",
+        "image": "/images/p-croissant.webp",
         "title": "Delivered across the city, or ready to collect."
       }
     ],
