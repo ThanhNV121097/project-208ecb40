@@ -30,7 +30,7 @@ export default function AdminOrders() {
       searchPlaceholder={useContent("pages.admin.orders.search")}
       filters={[
         { key: "status", label: useContent("pages.admin.orders.status"), options: [["new", useContent("status.new")], ["confirmed", useContent("status.confirmed")], ["baking", useContent("status.baking")], ["out_for_delivery", useContent("status.out_for_delivery")], ["delivered", useContent("status.delivered")], ["cancelled", useContent("status.cancelled")]] },
-        { key: "payment", label: useContent("pages.admin.orders.payment"), options: [["bank_transfer", "Bank transfer"], ["cash_on_delivery", "Cash on delivery"]] },
+        { key: "payment", label: useContent("pages.admin.orders.payment"), options: [["bank_transfer", useContent("pages.admin.orders.pay_transfer")], ["cash_on_delivery", useContent("pages.admin.orders.pay_cod")]] },
       ]}
     />
   );
