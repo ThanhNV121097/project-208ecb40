@@ -62,7 +62,7 @@ export default function Account() {
                       <span className="text-xl font-semibold tabular-nums text-ink">{formatPrice(o.total)}</span>
                     </p>
                     <p className="text-sm text-ink-soft">{(o.items ?? []).join(" · ")}</p>
-                    <p className="flex items-center gap-2 text-sm text-ink"><Icon name="date" size={16} className="text-ink-soft" /><T k="pages.account.col_for" /> {formatDate(o.date, "medium")}</p>
+                    <p className="flex items-center gap-2 text-sm text-ink"><Icon name="date" size={16} className="text-ink-soft" /><T k="pages.account.col_for" /> {formatDate(o.date)}</p>
                     <StatusSteps status={o.status} fulfilment={o.fulfilment} />
                     <div className="mt-auto flex gap-3">
                       <Link to={`/order/${o.id}`} className={`flex-1 text-center ${brown}`}><T k="pages.account.view" /></Link>
@@ -91,7 +91,7 @@ export default function Account() {
                   {past.map((o) => (
                     <tr key={o.id} data-record={`orders:${o.id}`} className="border-b border-line">
                       <td className="py-4 pr-4 font-medium tabular-nums text-ink">{o.number}</td>
-                      <td className="hidden py-4 pr-4 tabular-nums text-ink-soft sm:table-cell">{formatDate(o.date, "medium")}</td>
+                      <td className="hidden py-4 pr-4 tabular-nums text-ink-soft sm:table-cell">{formatDate(o.date)}</td>
                       <td className="py-4 pr-4 text-right tabular-nums text-ink">{formatPrice(o.total)}</td>
                       <td className="py-4 pr-4"><T k={`status.${o.status}`} className="rounded-full bg-surface px-2.5 py-1 text-xs text-ink" /></td>
                       <td className="py-4 text-right">
