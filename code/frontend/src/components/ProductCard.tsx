@@ -36,10 +36,10 @@ export default function ProductCard({ product }: { product: Product }) {
             {sizes.length > 1 && <T k="home.from" className="text-xs text-ink-soft" />}
             <span className="text-xl font-semibold tabular-nums tracking-tight text-ink">{formatPrice(line.price)}</span>
           </span>
-          {collection && <span className="line-clamp-1 max-w-full rounded-full bg-surface px-2.5 py-0.5 text-[0.6875rem] text-ink-soft break-words">{collection}</span>}
+          {collection && <span className="max-w-full rounded-full bg-surface px-2.5 py-0.5 text-[0.6875rem] text-ink-soft break-words">{collection}</span>}
         </span>
-        <span className="mt-3 line-clamp-2 text-[0.9375rem] font-medium text-ink underline-offset-4 break-words group-hover:underline">{product.name}</span>
-        <span className="mt-1.5 line-clamp-2 block min-h-[2.5em] text-xs leading-relaxed text-ink-soft">{product.fact ?? product.description}</span>
+        <span className="mt-3 block min-w-0 text-[0.9375rem] font-medium text-ink underline-offset-4 break-words group-hover:underline">{product.name}</span>
+        <span className="mt-1.5 block min-h-[2.5em] min-w-0 text-xs leading-relaxed text-ink-soft break-words">{product.fact ?? product.description}</span>
       </Link>
       <div className="mt-4 flex gap-3">
         <button type="button" data-testid={`add-${product.id}`} onClick={() => addToCart(line)} className={`flex-1 ${cream}`}>
