@@ -6,6 +6,7 @@ import Icon from "./Icon";
 import LogoMark from "./LogoMark";
 import { LegalLine } from "./PolicyPage";
 import PhotoCredits from "./PhotoCredits";
+import SocialIcon from "./SocialIcon";
 import { digits } from "./ContactDock";
 
 const link = "text-ink-soft hover:text-ink";
@@ -35,9 +36,21 @@ export default function SiteFooter() {
           <T k="footer.line" as="p" className="mt-4 max-w-[38ch] leading-relaxed text-ink-soft" />
           <ul className="mt-5 flex flex-col gap-2.5">
             {address && <li className="flex items-start gap-2.5"><Icon name="address" size={18} className="mt-0.5 text-ink-soft" /><T k="contact.address" /></li>}
-            {hours && <li className="flex items-start gap-2.5"><Icon name="hours" size={18} className="mt-0.5 text-ink-soft" /><T k="contact.hours" /></li>}
-            {tel && <li><a href={`tel:${tel}`} className="flex items-center gap-2.5 hover:underline"><Icon name="phone" size={18} className="text-ink-soft" /><T k="contact.phone" /></a></li>}
-            {chat && <li><a href={`https://zalo.me/${chat}`} target="_blank" rel="noreferrer" className="flex items-center gap-2.5 hover:underline"><Icon name="chat" size={18} className="text-ink-soft" /><T k="footer.zalo" /></a></li>}
+            <li data-testid="footer-hours" className="flex items-start gap-2.5"><Icon name="hours" size={18} className="mt-0.5 text-ink-soft" />{hours ? <T k="contact.hours" /> : <T k="footer.hours_waiting" className="text-ink-soft" />}</li>
+            <li data-testid="footer-phone">
+              {tel ? (
+                <a href={`tel:${tel}`} className="flex items-center gap-2.5 hover:underline"><Icon name="phone" size={18} className="text-ink-soft" /><T k="contact.phone" /></a>
+              ) : (
+                <span className="flex items-center gap-2.5"><Icon name="phone" size={18} className="text-ink-soft" /><T k="footer.phone_waiting" className="text-ink-soft" /></span>
+              )}
+            </li>
+            <li data-testid="footer-zalo">
+              {chat ? (
+                <a href={`https://zalo.me/${chat}`} target="_blank" rel="noreferrer" className="flex items-center gap-2.5 hover:underline"><SocialIcon network="zalo" size={18} className="text-ink-soft" /><T k="footer.zalo" /></a>
+              ) : (
+                <span className="flex items-center gap-2.5"><SocialIcon network="zalo" size={18} className="text-ink-soft" /><T k="footer.zalo_waiting" className="text-ink-soft" /></span>
+              )}
+            </li>
           </ul>
         </div>
         {departments.length > 0 && (
