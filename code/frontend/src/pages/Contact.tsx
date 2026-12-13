@@ -1,3 +1,4 @@
+import { type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { T, useContent, useList } from "../editable";
 import { usePageMeta } from "../seo";
@@ -8,14 +9,44 @@ import MapEmbed from "../components/MapEmbed";
 import PageBand from "../components/PageBand";
 import { brown, white } from "../components/ProductCard";
 import SocialIcon from "../components/SocialIcon";
+import { useRules } from "../lib/useBag";
 
 /**
- * HOW TO REACH THE BAKERY, with the ways to do it beside the form: a call and
- * a Zalo chat where the owner has given the numbers, the email and the hours
- * where they exist, the district on a map, and the questions customers ask
- * before they write. A way the owner has not given is not drawn — the page
- * says instead that ordering online works at any hour and that every order
- * is confirmed by message.
+ * One way to reach the bakery. With its value it is a solid cream row and,
+ * where there is something to press, the button for it. Without one it is a
+ * dashed row that says the bakery's number or hours are on their way — never
+ * a dead button and never an invented value — and the row turns into the
+ * working one the moment the owner types the value in content.json.
+ */
+function Way({ icon, label, waiting = false, action, testid, children }: {
+  icon: ReactNode;
+  label: ReactNode;
+  waiting?: boolean;
+  action?: ReactNode;
+  testid: string;
+  children: ReactNode;
+}) {
+  return (
+    <li data-testid={testid} data-waiting={waiting || undefined}
+      className={`flex flex-wrap items-center justify-between gap-x-4 gap-y-3 rounded p-5 ${waiting ? "border border-dashed border-field" : "bg-surface"}`}>
+      <span className="flex min-w-0 items-center gap-3">
+        {icon}
+        <span className="min-w-0">
+          <span className="block text-xs uppercase tracking-wider text-ink-soft">{label}</span>
+          <span className={`block break-words ${waiting ? "text-sm text-ink-soft" : "font-medium text-ink"}`}>{children}</span>
+        </span>
+      </span>
+      {action}
+    </li>
+  );
+}
+
+/**
+ * HOW TO REACH THE BAKERY, with the ways to do it beside the form: a call, a
+ * Zalo chat and the opening hours are always drawn — as the working button or
+ * the hours once the owner has entered them, and as a row that says they are
+ * on their way until then — then the email where there is one, the district
+ * on a map, and the questions customers ask before they write.
  */
 export default function Contact() {
   usePageMeta("pages.contact.title", "pages.contact.description");
@@ -25,6 +56,7 @@ export default function Contact() {
   const address = useContent<string>("contact.address");
   const hours = useContent<string>("contact.hours");
   const faq = useList<{ q: string; a: string }>("faq.items");
+  const rules = useRules();
   const tel = digits(phone);
   const chat = digits(zalo);
   return (
@@ -39,26 +71,39 @@ export default function Contact() {
         <div className="flex flex-col gap-5">
           <T k="pages.contact.ways_title" as="h2" className="text-[length:var(--size-h2)] leading-[1.1] text-ink" />
           <ul className="flex flex-col gap-3">
-            {tel && (
-              <li className="flex items-center justify-between gap-4 rounded bg-surface p-5">
-                <span className="flex items-center gap-3"><Icon name="phone" size={20} className="text-accent" /><span><T k="pages.contact.phone" className="block text-xs uppercase tracking-wider text-ink-soft" /><span className="font-medium tabular-nums text-ink">{phone}</span></span></span>
-                <a href={`tel:${tel}`} className={`inline-flex items-center gap-2 ${brown}`}><Icon name="phone" size={16} /><T k="pages.contact.call_btn" /></a>
-              </li>
-            )}
-            {chat && (
-              <li className="flex items-center justify-between gap-4 rounded bg-surface p-5">
-                <span className="flex items-center gap-3"><SocialIcon network="zalo" size={20} className="text-accent" /><T k="pages.contact.zalo" className="font-medium text-ink" /></span>
-                <a href={`https://zalo.me/${chat}`} target="_blank" rel="noreferrer" className={`inline-flex items-center gap-2 ${white}`}><SocialIcon network="zalo" size={16} /><T k="pages.contact.zalo_btn" /></a>
-              </li>
-            )}
+            <Way testid="way-phone" waiting={!tel}
+              icon={<Icon name="phone" size={20} className="text-accent" />}
+              label={<T k="pages.contact.phone" />}
+              action={tel ? <a href={`tel:${tel}`} data-testid="call-button" className={`inline-flex items-center gap-2 ${brown}`}><Icon name="phone" size={16} /><T k="pages.contact.call_btn" /></a> : undefined}>
+              {tel ? <T k="contact.phone" className="tabular-nums" /> : <T k="pages.contact.phone_waiting" />}
+            </Way>
+            <Way testid="way-zalo" waiting={!chat}
+              icon={<SocialIcon network="zalo" size={20} className="text-accent" />}
+              label={<T k="pages.contact.zalo" />}
+              action={chat ? <a href={`https://zalo.me/${chat}`} target="_blank" rel="noreferrer" data-testid="zalo-button" className={`inline-flex items-center gap-2 ${white}`}><SocialIcon network="zalo" size={16} /><T k="pages.contact.zalo_btn" /></a> : undefined}>
+              {chat ? <T k="contact.zalo" className="tabular-nums" /> : <T k="pages.contact.zalo_waiting" />}
+            </Way>
+            <Way testid="way-hours" waiting={!hours}
+              icon={<Icon name="hours" size={20} className="text-accent" />}
+              label={<T k="pages.contact.hours" />}>
+              {hours ? <T k="contact.hours" /> : (
+                <>
+                  <T k="pages.contact.hours_waiting" />
+                  {rules.pickup_slots && (
+                    <span className="mt-1 block"><T k="pages.contact.pickup_hours" />: <span className="tabular-nums">{rules.pickup_slots}</span></span>
+                  )}
+                </>
+              )}
+            </Way>
             {email && (
-              <li className="flex items-center gap-3 rounded bg-surface p-5"><Icon name="mail" size={20} className="text-accent" /><span><T k="pages.contact.email" className="block text-xs uppercase tracking-wider text-ink-soft" /><a href={`mailto:${email}`} className="font-medium text-ink underline-offset-4 hover:underline">{email}</a></span></li>
+              <Way testid="way-email" icon={<Icon name="mail" size={20} className="text-accent" />} label={<T k="pages.contact.email" />}>
+                <a href={`mailto:${email}`} className="underline-offset-4 hover:underline">{email}</a>
+              </Way>
             )}
             {address && (
-              <li className="flex items-center gap-3 rounded bg-surface p-5"><Icon name="address" size={20} className="text-accent" /><span><T k="pages.contact.address" className="block text-xs uppercase tracking-wider text-ink-soft" /><span className="font-medium text-ink">{address}</span></span></li>
-            )}
-            {hours && (
-              <li className="flex items-center gap-3 rounded bg-surface p-5"><Icon name="hours" size={20} className="text-accent" /><span><T k="pages.contact.hours" className="block text-xs uppercase tracking-wider text-ink-soft" /><span className="font-medium text-ink">{hours}</span></span></li>
+              <Way testid="way-address" icon={<Icon name="address" size={20} className="text-accent" />} label={<T k="pages.contact.address" />}>
+                <T k="contact.address" />
+              </Way>
             )}
             <li className="flex items-start gap-3 rounded border border-line p-5 text-sm text-ink-soft">
               <Icon name="info" size={20} className="mt-0.5 text-accent" /><T k="pages.contact.bake_note" />
