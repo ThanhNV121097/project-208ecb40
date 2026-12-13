@@ -90,8 +90,8 @@ function Hero() {
       <SiteHeader over />
       {slide && (
         <div className="relative mx-auto w-full max-w-page px-[var(--gutter)] pt-[var(--header-h)]">
-          <SplitHeading key={i} k={`hero.slides.${i}.headline`} as="h1" className="max-w-[13ch] text-[length:var(--size-h1)] leading-[1.08] [text-shadow:0_2px_24px_var(--scrim)]" />
-          {slide.line && <T k={`hero.slides.${i}.line`} as="p" className="mt-5 max-w-[24rem] text-[0.9375rem] leading-relaxed [text-shadow:0_1px_14px_var(--scrim)]" />}
+          <SplitHeading key={i} k={`hero.slides.${i}.headline`} as="h1" className="max-w-[10.5em] text-balance text-[length:var(--size-h1)] leading-[1.08] [text-shadow:0_2px_24px_var(--scrim)]" />
+          {slide.line && <T k={`hero.slides.${i}.line`} as="p" className="mt-5 max-w-[24rem] rounded-[var(--radius-sm)] bg-[var(--pill-dark)]/80 px-4 py-3 text-[0.9375rem] leading-relaxed [text-shadow:0_1px_2px_var(--pill-dark)]" />}
           <Link to={slide.href} data-testid="hero-cta" data-magnetic="" className={`mt-7 inline-block ${cream}`}><T k={`hero.slides.${i}.cta`} /></Link>
         </div>
       )}
@@ -162,7 +162,7 @@ function Reviews() {
         {newest.items.map((r) => (
           <li key={r.id} data-record={`reviews:${r.id}`} className="flex flex-col gap-4 rounded bg-ground p-6">
             <Rating value={r.rating} size={16} />
-            <p className="line-clamp-5 break-words text-[0.9375rem] leading-relaxed text-ink">{r.text}</p>
+            <p className="break-words text-[0.9375rem] leading-relaxed text-ink">{r.text}</p>
             <p className="mt-auto flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-xs text-ink-soft">
               <span className="font-medium text-ink">{r.name}</span>
               <Link to={`/shop/${r.product}`} className="underline-offset-4 hover:underline">{products.find((p) => p.id === r.product)?.name}</Link>
