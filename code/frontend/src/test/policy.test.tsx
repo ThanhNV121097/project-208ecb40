@@ -4,7 +4,8 @@ import { render } from "@testing-library/react";
 const store: Record<string, unknown> = {
   "site.name": "Cỏ May",
   "policies.returns.title": "Returns and refunds",
-  "policies.returns.updated": "Last updated 1 December 2026",
+  "policies.updated_label": "Last updated",
+  "policies.returns.updated": "2026-12-01",
   "policies.returns.sections": [
     { heading: "Changed your mind?", body: "Send it back within 7 days." },
     { heading: "Damaged on arrival", body: "Photograph it and message us." },
@@ -21,6 +22,7 @@ vi.mock("../editable", async () => {
   const { createElement } = await import("react");
   const get = (k: string) => store[k];
   return {
+    content: () => store,
     useContent: get,
     useList: (k: string) => (Array.isArray(store[k]) ? store[k] : []),
     T: ({ k, as = "span", ...rest }: { k: string; as?: string }) =>
@@ -39,6 +41,9 @@ describe("<PolicyPage>", () => {
       "Damaged on arrival",
     ]);
     expect(container.querySelector('[data-edit="policies.returns.sections.1.body"]')).not.toBeNull();
+    // The date is the site's one format (dd/MM/yyyy for vi-VN), never the words of a month.
+    expect(container.querySelector("time")!.textContent).toBe("01/12/2026");
+    expect(container.querySelector('[data-edit="policies.updated_label"]')!.textContent).toBe("Last updated");
     expect(document.title).toBe("Returns and refunds — Cỏ May");
   });
 });

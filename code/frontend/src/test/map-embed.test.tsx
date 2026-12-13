@@ -20,6 +20,16 @@ describe("<MapEmbed>", () => {
     expect(new URL(src).searchParams.get("z")).toBe("17");
   });
 
+  it("looks up the query when one is given instead of the printed address", () => {
+    const src = render(<MapEmbed query="Quận 3, Hồ Chí Minh" />).container.querySelector("iframe")!.getAttribute("src")!;
+    expect(decodeURIComponent(new URL(src).searchParams.get("q")!)).toBe("Quận 3, Hồ Chí Minh");
+  });
+
+  it("zooms out when the address is only a district", () => {
+    const src = render(<MapEmbed zoom={14} />).container.querySelector("iframe")!.getAttribute("src")!;
+    expect(new URL(src).searchParams.get("z")).toBe("14");
+  });
+
   it("waits below the first screen and loads at once when asked", () => {
     const lazy = render(<MapEmbed />).container.querySelector("iframe")!;
     expect(lazy.getAttribute("loading")).toBe("lazy");

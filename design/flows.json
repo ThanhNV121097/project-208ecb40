@@ -2,99 +2,60 @@
   {
     "name": "From the hero to the shop",
     "steps": [
-      {
-        "action": "open",
-        "path": "/"
-      },
-      {
-        "action": "click",
-        "selector": "[data-testid='hero-cta']"
-      },
-      {
-        "action": "expect",
-        "selector": "[data-testid='shop-count']"
-      }
+      { "action": "open", "path": "/" },
+      { "action": "click", "selector": "[data-testid='hero-cta']" },
+      { "action": "expect", "selector": "[data-testid='shop-count']" }
     ]
   },
   {
-    "name": "Buy a thing now from its card",
+    "name": "Buy a cake now from its card",
     "steps": [
-      {
-        "action": "open",
-        "path": "/"
-      },
-      {
-        "action": "click",
-        "selector": "[data-testid='buy-stoneware-teapot']"
-      },
-      {
-        "action": "expect",
-        "selector": "[data-testid='place-order']"
-      }
+      { "action": "open", "path": "/" },
+      { "action": "click", "selector": "[data-testid='buy-red-velvet-cake']" },
+      { "action": "expect", "selector": "[data-testid='place-order']" }
     ]
   },
   {
-    "name": "Put a thing in the bag and check out",
+    "name": "Put a cake in the cart and check out",
     "steps": [
-      {
-        "action": "open",
-        "path": "/shop/stoneware-teapot"
-      },
-      {
-        "action": "click",
-        "selector": "[data-testid='product-add']"
-      },
-      {
-        "action": "open",
-        "path": "/bag"
-      },
-      {
-        "action": "expect",
-        "selector": "[data-testid='bag-line-stoneware-teapot']"
-      },
-      {
-        "action": "click",
-        "selector": "[data-testid='bag-checkout']"
-      },
-      {
-        "action": "expect",
-        "selector": "[data-testid='place-order']"
-      }
+      { "action": "open", "path": "/shop/red-velvet-cake" },
+      { "action": "click", "selector": "[data-testid='product-add']" },
+      { "action": "open", "path": "/bag" },
+      { "action": "expect", "selector": "[data-testid='bag-line-red-velvet-cake']" },
+      { "action": "click", "selector": "[data-testid='bag-checkout']" },
+      { "action": "expect", "selector": "[data-testid='place-order']" }
     ]
   },
   {
-    "name": "Open a collection from the mosaic",
+    "name": "Order croissants for pick-up",
     "steps": [
-      {
-        "action": "open",
-        "path": "/"
-      },
-      {
-        "action": "click",
-        "selector": "[data-testid='collection-audio']"
-      },
-      {
-        "action": "expect",
-        "selector": "[data-testid='card-over-ear']"
-      }
+      { "action": "open", "path": "/shop/butter-croissant" },
+      { "action": "click", "selector": "[data-testid='product-add']" },
+      { "action": "open", "path": "/checkout" },
+      { "action": "type", "selector": "#checkout-name", "value": "Lan Tran" },
+      { "action": "type", "selector": "#checkout-phone", "value": "0900000000" },
+      { "action": "click", "selector": "[data-testid='choose-pickup']" },
+      { "action": "click", "selector": "[data-testid='place-order']" },
+      { "action": "expect", "selector": "[data-testid='order-number']", "text": "MB-" }
     ]
   },
   {
-    "name": "Turn the hero to its next photograph",
+    "name": "Create a customer account",
     "steps": [
-      {
-        "action": "open",
-        "path": "/"
-      },
-      {
-        "action": "click",
-        "selector": "[data-testid='hero-next']"
-      },
-      {
-        "action": "expect",
-        "selector": "[data-testid='hero-cta']",
-        "text": "Shop the kitchen"
-      }
+      { "action": "open", "path": "/register" },
+      { "action": "type", "selector": "#register-name", "value": "Lan Tran" },
+      { "action": "type", "selector": "#register-email", "value": "lan.tran@example.com" },
+      { "action": "type", "selector": "#register-password", "value": "bakery2026" },
+      { "action": "click", "selector": "[data-testid='register-submit']" },
+      { "action": "expect", "selector": "[data-testid='account-name']", "text": "Lan Tran" }
+    ]
+  },
+  {
+    "name": "Open a category from the mosaic",
+    "steps": [
+      { "action": "open", "path": "/" },
+      { "action": "click", "selector": "[data-testid='collection-mousse-cakes']" },
+      { "action": "expect", "selector": "[data-testid='card-chocolate-mousse-cake']" }
     ]
   }
 ]

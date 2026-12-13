@@ -1,0 +1,20 @@
+[
+  {
+    "id": "main",
+    "delivery_zones": "District 1, District 3, District 4, District 5, District 10, Phu Nhuan, Binh Thanh",
+    "delivery_fee": 30000,
+    "free_delivery_from": 500000,
+    "min_order": 150000,
+    "cutoff_hour": 21,
+    "delivery_slots": "8:00 – 10:00, 10:00 – 12:00, 14:00 – 16:00, 16:00 – 18:00",
+    "pickup_slots": "8:00 – 12:00, 14:00 – 18:00",
+    "bank_name": "",
+    "bank_account": "",
+    "bank_holder": "",
+    "transfer_note": "The order number, for example MB-1042",
+    "payment_rule": "Bank transfer: we check our account each morning and confirm your order once the transfer shows. Cash on delivery: we confirm by message and you pay the rider.",
+    "change_rule": "You can change or cancel an order, free, until 21:00 the evening before it is baked. After that the cake is in the oven and we cannot refund it, writing on the cake included.",
+    "_source": "assumed",
+    "updated_at": "2026-12-01T08:00:00.000Z"
+  }
+]
