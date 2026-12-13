@@ -20,6 +20,7 @@
         { "key": "ingredients", "label": "Ingredients", "type": "text", "max": 240, "section": "About" },
         { "key": "allergens", "label": "Allergens", "type": "text", "max": 120, "section": "About" },
         { "key": "storage", "label": "Keeping it", "type": "text", "max": 200, "section": "About" },
+        { "key": "image_focus", "label": "Where the photograph is framed", "type": "text", "max": 20, "hidden": true, "section": "Pictures" },
         { "key": "image_back", "label": "A second picture", "type": "image", "section": "Pictures" },
         { "key": "image_detail", "label": "A detail", "type": "image", "section": "Pictures" },
         { "key": "updated_at", "label": "Last changed", "type": "text", "max": 40, "hidden": true }
