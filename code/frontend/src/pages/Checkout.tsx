@@ -202,7 +202,7 @@ function WhenStep({ v, set, errors, when, earliest, slot, slots, cakes }: StepPr
       </div>
       <p className="flex items-start gap-2 text-sm text-ink-soft">
         <Icon name="info" size={16} className="mt-0.5" />
-        <span><T k="pages.checkout.date_hint" /> <span className="font-medium text-ink">{formatDate(earliest, "long")}</span></span>
+        <span><T k="pages.checkout.date_hint" /> <span className="font-medium text-ink">{formatDate(earliest)}</span></span>
       </p>
       {cakes && (
         <Field k="cake_message" hint="pages.checkout.cake_message_hint">
