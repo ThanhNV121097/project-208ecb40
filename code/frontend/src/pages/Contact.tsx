@@ -78,7 +78,7 @@ export default function Contact() {
               {tel ? <T k="contact.phone" className="tabular-nums" /> : <T k="pages.contact.phone_waiting" />}
             </Way>
             <Way testid="way-zalo" waiting={!chat}
-              icon={<SocialIcon network="zalo" size={20} className="text-accent" />}
+              icon={<SocialIcon network="zalo" size={28} className="text-accent" />}
               label={<T k="pages.contact.zalo" />}
               action={chat ? <a href={`https://zalo.me/${chat}`} target="_blank" rel="noreferrer" data-testid="zalo-button" className={`inline-flex items-center gap-2 ${white}`}><SocialIcon network="zalo" size={16} /><T k="pages.contact.zalo_btn" /></a> : undefined}>
               {chat ? <T k="contact.zalo" className="tabular-nums" /> : <T k="pages.contact.zalo_waiting" />}
