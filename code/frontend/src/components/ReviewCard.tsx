@@ -20,7 +20,7 @@ export default function ReviewCard({ review, product }: { review: Review; produc
           <span className="line-clamp-1 min-w-0 break-words font-medium text-ink">{review.name}</span>
           <span className="shrink-0 tabular-nums">{formatDate(review.date)}</span>
         </p>
-        <Link to={`/shop/${review.product}`} className="line-clamp-1 min-h-[1.375em] break-words underline-offset-4 hover:underline">{product}</Link>
+        {product && <Link to={`/shop/${review.product}`} className="line-clamp-1 break-words underline-offset-4 hover:underline">{product}</Link>}
       </div>
     </li>
   );
