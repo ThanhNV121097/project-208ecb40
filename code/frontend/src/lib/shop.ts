@@ -24,6 +24,8 @@ export interface Product {
   tag?: string;
   status?: string;
   image?: string;
+  /** Where `image` is held in a frame of another shape: CSS object-position. */
+  image_focus?: string;
   image_back?: string;
   image_detail?: string;
 }
