@@ -8,6 +8,13 @@
     "pages.product.delivery_body",
     "pages.order.help_line",
     "pages.contact.bake_note",
+    "pages.contact.phone_waiting",
+    "pages.contact.zalo_waiting",
+    "pages.contact.hours_waiting",
+    "pages.contact.pickup_hours",
+    "footer.phone_waiting",
+    "footer.zalo_waiting",
+    "footer.hours_waiting",
     "home.goods.line"
   ],
   "contact": {
@@ -88,13 +95,16 @@
     "delivery": "Delivery and pick-up",
     "departments": "Shop",
     "help": "Help",
+    "hours_waiting": "Opening hours coming soon",
     "line": "Mẻ Bánh is a small bakery in District 3, Ho Chi Minh City. We bake cakes, bread, croissants and cookies to order every morning.",
+    "phone_waiting": "Phone number coming soon",
     "policies": "Policies",
     "privacy": "Privacy",
     "returns": "Returns and refunds",
     "terms": "Terms of sale",
     "visit": "Find us",
-    "zalo": "Message on Zalo"
+    "zalo": "Message on Zalo",
+    "zalo_waiting": "Zalo chat coming soon"
   },
   "header": {
     "account": "Sign in or open your account",
@@ -111,21 +121,21 @@
     "slides": [
       {
         "cta": "Order for tomorrow",
-        "headline": "Baked to order, every morning",
+        "headline": "Baked to order, every morning, in District 3",
         "href": "/shop",
         "image": "/images/s-croissants-tray.webp",
         "line": "Cakes, bread and cookies, baked the morning they reach you."
       },
       {
         "cta": "See birthday cakes",
-        "headline": "A birthday cake, written by hand",
+        "headline": "A birthday cake, written by hand, in three sizes",
         "href": "/shop?category=birthday-cakes",
         "image": "/images/products-chocolate-mousse-cake.webp",
-        "line": "Three sizes, with your message on top."
+        "line": "Fresh cream and fruit, with your message on top."
       },
       {
         "cta": "Shop bread and croissants",
-        "headline": "Bread shaped before sunrise",
+        "headline": "Bread shaped by hand, baked before sunrise",
         "href": "/shop?category=bread-croissants",
         "image": "/images/s-baker-dough.webp",
         "line": "Loaves, baguettes and croissants from the first oven."
@@ -282,6 +292,8 @@
         "col_next": "Next step",
         "mark_paid": "Money received",
         "paid": "Paid",
+        "pay_cod": "Cash on delivery",
+        "pay_transfer": "Bank transfer",
         "payment": "Payment",
         "search": "Search by order number or name",
         "status": "Status",
@@ -442,15 +454,19 @@
       "faq_title": "Questions we get asked",
       "form_title": "Send us a message",
       "hours": "Opening hours",
+      "hours_waiting": "The bakery's opening hours are coming soon. You can order online at any hour.",
       "lead": "Ask about an order, a custom cake or a delivery. We read every message and reply the same day.",
       "order_btn": "Order online",
       "phone": "Phone",
+      "phone_waiting": "The bakery's phone number is coming soon. Until then, send a message below.",
+      "pickup_hours": "Pick-up windows",
       "title": "Contact",
       "visit_note": "We are in District 3. We send the exact pick-up address when we confirm your order.",
       "visit_title": "Find the bakery",
       "ways_title": "Ways to reach us",
       "zalo": "Zalo",
-      "zalo_btn": "Message on Zalo"
+      "zalo_btn": "Message on Zalo",
+      "zalo_waiting": "The bakery's Zalo chat is coming soon. Until then, send a message below."
     },
     "home": {
       "description": "Birthday cakes, mousse cakes, cheesecakes, bread, croissants and cookies, baked to order every morning in Ho Chi Minh City.",
