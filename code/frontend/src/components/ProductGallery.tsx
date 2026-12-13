@@ -17,11 +17,13 @@ import ProductImage, { type Aspect } from "./ProductImage";
  * under it: the part never invents a second photograph the record does not
  * have.
  */
-export default function ProductGallery({ images, alt, aspect = "4/5", className = "" }: {
+export default function ProductGallery({ images, alt, aspect = "4/5", className = "", focus }: {
   images: readonly (string | null | undefined)[];
   alt: string;
   aspect?: Aspect;
   className?: string;
+  /** Where the first picture is framed (ProductImage's `focus`). */
+  focus?: string;
 }) {
   const shown = images.filter((s): s is string => Boolean(s));
   const [at, setAt] = useState(0);
@@ -30,7 +32,7 @@ export default function ProductGallery({ images, alt, aspect = "4/5", className 
     <div data-block="gallery" className={`flex flex-col gap-3 ${className}`}>
       {/* Looked INTO under the pointer, at twice its size (src/motion). */}
       <div data-lens="">
-        <ProductImage src={current} alt={alt} aspect={aspect} eager />
+        <ProductImage src={current} alt={alt} aspect={aspect} eager focus={at === 0 ? focus : undefined} />
       </div>
       {shown.length > 1 && (
         <div className="flex flex-wrap gap-2" role="group" aria-label="More pictures">
@@ -43,7 +45,7 @@ export default function ProductGallery({ images, alt, aspect = "4/5", className 
               aria-pressed={i === at}
               className={`w-16 overflow-hidden rounded-sm border sm:w-20 ${i === at ? "border-ink" : "border-line opacity-70 hover:opacity-100"}`}
             >
-              <ProductImage src={src} alt="" aspect="1/1" />
+              <ProductImage src={src} alt="" aspect="1/1" focus={i === 0 ? focus : undefined} />
             </button>
           ))}
         </div>
