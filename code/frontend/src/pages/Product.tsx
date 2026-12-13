@@ -73,7 +73,7 @@ function Buy({ item, reviews }: { item: Item; reviews: Review[] }) {
   const buy = () => { addToCart(line, qty); setAdded(true); };
   return (
     <section className="grid gap-10 lg:grid-cols-[7fr_5fr] lg:gap-14">
-      <ProductGallery images={picturesOf(item)} alt={item.name} aspect="1/1" />
+      <ProductGallery images={picturesOf(item)} alt={item.name} aspect="1/1" focus={item.image_focus} />
       <div data-record={`products:${item.id}`} className="flex min-w-0 flex-col gap-5">
         <h1 data-testid="product-name" className="text-[length:var(--size-h1)] leading-[1.1] text-ink">{item.name}</h1>
         <RatingLine reviews={reviews} />
