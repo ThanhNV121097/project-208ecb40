@@ -70,7 +70,7 @@ function Queue({ orders }: { orders: Order[] }) {
             <tr key={o.id} data-record={`orders:${o.id}`} className="border-b border-line">
               <td className="py-3 pr-4 font-medium tabular-nums">{o.number}</td>
               <td className="py-3 pr-4">{o.name}</td>
-              <td className="py-3 pr-4 tabular-nums">{formatDate(o.date, "medium")}{o.slot ? `, ${o.slot}` : ""}</td>
+              <td className="py-3 pr-4 tabular-nums">{formatDate(o.date)}{o.slot ? `, ${o.slot}` : ""}</td>
               <td className="py-3 pr-4 text-right tabular-nums">{formatPrice(o.total)}</td>
               <td className="py-3 pr-4"><Badge tone={o.status === "new" ? "warn" : "neutral"}>{statusName[o.status]}</Badge></td>
               <td className="py-3"><AdminNextStep order={o} /></td>
