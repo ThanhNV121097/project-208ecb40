@@ -32,7 +32,7 @@
     "allergens": "Gluten, egg, milk, may contain nuts",
     "storage": "Keep chilled and eat within 3 days. Serve at room temperature.",
     "lead_days": 2, "tag": "bestseller", "status": "live",
-    "image": "/images/promise-cake.webp", "image_back": "/images/products-chocolate-ganache-cake-2.webp",
+    "image": "/images/choc-cake-a.webp", "image_back": "/images/products-chocolate-ganache-cake-2.webp", "image_detail": "/images/promise-cake.webp",
     "_source": "assumed", "_picture": "stand-in", "updated_at": "2026-12-01T08:00:00.000Z"
   },
   {
