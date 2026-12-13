@@ -107,7 +107,7 @@ export default function About() {
                 <p className="mt-auto flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-xs text-ink-soft">
                   <span className="font-medium text-ink">{r.name}</span>
                   <Link to={`/shop/${r.product}`} className="underline-offset-4 hover:underline">{products.find((p) => p.id === r.product)?.name}</Link>
-                  <span className="tabular-nums">{formatDate(r.date, "medium")}</span>
+                  <span className="tabular-nums">{formatDate(r.date)}</span>
                 </p>
               </li>
             ))}
