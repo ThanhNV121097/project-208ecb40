@@ -32,7 +32,7 @@
     "allergens": "Gluten, egg, milk, may contain nuts",
     "storage": "Keep chilled and eat within 3 days. Serve at room temperature.",
     "lead_days": 2, "tag": "bestseller", "status": "live",
-    "image": "/images/products-chocolate-ganache-cake-2.webp",
+    "image": "/images/promise-cake.webp", "image_back": "/images/products-chocolate-ganache-cake-2.webp",
     "_source": "assumed", "_picture": "stand-in", "updated_at": "2026-12-01T08:00:00.000Z"
   },
   {
@@ -104,7 +104,7 @@
     "allergens": "Gluten, egg, milk",
     "storage": "Keep chilled and eat within 4 days.",
     "lead_days": 1, "tag": "bestseller", "status": "live",
-    "image": "/images/cheesecake-blueberry.webp",
+    "image": "/images/products-new-york-cheesecake-2.webp",
     "_source": "assumed", "_picture": "stand-in", "updated_at": "2026-12-01T08:00:00.000Z"
   },
   {
@@ -116,7 +116,7 @@
     "allergens": "Gluten, egg, milk",
     "storage": "Keep chilled and eat within 4 days.",
     "lead_days": 1, "tag": "", "status": "live",
-    "image": "/images/products-blueberry-cheesecake.webp", "image_back": "/images/products-new-york-cheesecake-2.webp",
+    "image": "/images/cheesecake-blueberry.webp", "image_back": "/images/products-blueberry-cheesecake.webp",
     "_source": "assumed", "_picture": "stand-in", "updated_at": "2026-12-01T08:00:00.000Z"
   },
   {
@@ -128,7 +128,7 @@
     "allergens": "Gluten, egg, milk",
     "storage": "Keep chilled and eat within 3 days. Rest 20 minutes at room temperature before serving.",
     "lead_days": 1, "tag": "bestseller", "status": "live",
-    "image": "/images/cheesecake-strawberry.webp", "image_back": "/images/m-basque-cheesecake.webp",
+    "image": "/images/m-basque-cheesecake.webp",
     "_source": "assumed", "_picture": "stand-in", "updated_at": "2026-12-01T08:00:00.000Z"
   },
   {
