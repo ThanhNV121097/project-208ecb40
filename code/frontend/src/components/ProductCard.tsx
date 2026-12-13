@@ -10,9 +10,10 @@ export const cream = "rounded-[var(--radius-sm)] bg-surface px-5 py-2.5 text-sm 
 export const white = "rounded-[var(--radius-sm)] border border-field bg-ground px-5 py-2.5 text-sm font-medium text-ink hover:opacity-90";
 export const brown = "rounded-[var(--radius-sm)] bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink hover:opacity-90";
 
-// The pair on a card sits in a column about 230px wide on a tablet, so its
-// labels never wrap and its padding is tighter than a page button's.
-const pair = "flex-1 whitespace-nowrap rounded-[var(--radius-sm)] px-3 py-2.5 text-sm font-medium hover:opacity-90";
+// The pair's labels never wrap. A card about 230px wide (a tablet's three
+// across) holds them side by side; a narrower one (two across a phone) stacks
+// them, which the card measures for itself with a container query.
+const pair = "whitespace-nowrap rounded-[var(--radius-sm)] px-3 py-2.5 text-sm font-medium hover:opacity-90 @[13rem]:flex-1";
 
 /**
  * A PRODUCT, AS THIS LOOK SHOWS ONE: the thing on a pale tile, then THE PRICE
@@ -32,7 +33,7 @@ export default function ProductCard({ product, eager = false }: { product: Produ
   const first = sizes[0];
   const line = { id: product.id, name: product.name, price: first?.price ?? product.price, image: product.image, variant: first?.label };
   return (
-    <article data-record={`products:${product.id}`} className="flex h-full flex-col">
+    <article data-record={`products:${product.id}`} className="@container flex h-full flex-col">
       <Link to={`/shop/${product.id}`} data-testid={`card-${product.id}`} className="group block flex-1">
         <ProductImage src={product.image} hover={product.image_back} alt={product.name} aspect="1/1" focus={product.image_focus} eager={eager} />
         <span className="mt-5 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
@@ -45,7 +46,7 @@ export default function ProductCard({ product, eager = false }: { product: Produ
         <span className="mt-3 line-clamp-2 min-w-0 text-[0.9375rem] font-medium text-ink underline-offset-4 break-words group-hover:underline">{product.name}</span>
         <span className="mt-1.5 line-clamp-2 min-h-[3.25em] min-w-0 text-xs leading-relaxed text-ink-soft break-words">{product.fact ?? product.description}</span>
       </Link>
-      <div className="mt-4 flex gap-2">
+      <div className="mt-4 flex flex-col gap-2 @[13rem]:flex-row">
         <button type="button" data-testid={`add-${product.id}`} onClick={() => addToCart(line)} className={`bg-surface text-ink ${pair}`}>
           <T k="home.add" />
         </button>
