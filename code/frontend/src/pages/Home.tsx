@@ -5,13 +5,13 @@ import { usePageMeta } from "../seo";
 import { useCollection } from "../data";
 import { Picture } from "../picture";
 import { SplitHeading } from "../motion";
-import { formatDate } from "../lib/format";
 import { ratingOf, type Department, type Product, type Promise as Promised, type Review, type Slide } from "../lib/shop";
 import Grid from "../components/Grid";
 import Icon from "../components/Icon";
 import PhotoCard from "../components/PhotoCard";
 import ProductCard, { cream } from "../components/ProductCard";
 import Rating from "../components/Rating";
+import ReviewCard from "../components/ReviewCard";
 import SectionHead from "../components/SectionHead";
 import SiteHeader from "../components/SiteHeader";
 
@@ -52,7 +52,7 @@ export default function Home() {
       {products.length > 0 && (
         <section className="pt-20">
           <SectionHead k="home.goods" />
-          <Grid max={3} phone={1}>{products.map((p) => <ProductCard key={p.id} product={p} />)}</Grid>
+          <Grid max={3} phone={1}>{products.map((p) => <ProductCard key={p.id} product={p} eager />)}</Grid>
           <p className="mt-12 text-center">
             <Link to="/shop" data-testid="goods-all" className={`inline-block border border-[var(--accent)] ${cream}`}><T k="home.goods.more" /></Link>
           </p>
@@ -159,17 +159,7 @@ function Reviews() {
         <span data-count="" className="font-semibold tabular-nums">{count}</span>
       </p>
       <ul className="grid gap-4 md:grid-cols-3 lg:gap-5">
-        {newest.items.map((r) => (
-          <li key={r.id} data-record={`reviews:${r.id}`} className="flex flex-col gap-4 rounded bg-ground p-6">
-            <Rating value={r.rating} size={16} />
-            <p className="break-words text-[0.9375rem] leading-relaxed text-ink">{r.text}</p>
-            <p className="mt-auto flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-xs text-ink-soft">
-              <span className="font-medium text-ink">{r.name}</span>
-              <Link to={`/shop/${r.product}`} className="underline-offset-4 hover:underline">{products.find((p) => p.id === r.product)?.name}</Link>
-              <span className="tabular-nums">{formatDate(r.date)}</span>
-            </p>
-          </li>
-        ))}
+        {newest.items.map((r) => <ReviewCard key={r.id} review={r} product={products.find((p) => p.id === r.product)?.name} />)}
       </ul>
       <p className="mt-10 text-center">
         <Link to="/about" className={`inline-block border border-[var(--accent)] ${cream}`}><T k="home.reviews.all" /></Link>
