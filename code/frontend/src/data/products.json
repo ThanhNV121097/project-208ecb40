@@ -104,7 +104,7 @@
     "allergens": "Gluten, egg, milk",
     "storage": "Keep chilled and eat within 4 days.",
     "lead_days": 1, "tag": "bestseller", "status": "live",
-    "image": "/images/products-new-york-cheesecake-2.webp",
+    "image": "/images/products-new-york-cheesecake-2.webp", "image_focus": "50% 35%",
     "_source": "assumed", "_picture": "stand-in", "updated_at": "2026-12-01T08:00:00.000Z"
   },
   {
