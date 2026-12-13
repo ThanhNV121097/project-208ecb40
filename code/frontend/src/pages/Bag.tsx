@@ -84,7 +84,7 @@ export default function Bag() {
             </div>
             <p className="mt-4 flex items-start gap-2 text-sm text-ink">
               <Icon name="date" size={16} className="mt-0.5 text-ink-soft" />
-              <span><T k="pages.bag.notice_title" />: <span className="font-medium">{formatDate(ready, "long")}</span></span>
+              <span><T k="pages.bag.notice_title" />: <span className="font-medium">{formatDate(ready)}</span></span>
             </p>
             <div className="mt-6 flex gap-3">
               <Link to="/shop" className={`flex-1 text-center ${white}`}><T k="pages.bag.continue" /></Link>
