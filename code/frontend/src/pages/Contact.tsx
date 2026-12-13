@@ -54,6 +54,7 @@ export default function Contact() {
   const zalo = useContent<string>("contact.zalo");
   const email = useContent<string>("contact.email");
   const address = useContent<string>("contact.address");
+  const where = useContent<string>("contact.map_query") || address;
   const hours = useContent<string>("contact.hours");
   const faq = useList<{ q: string; a: string }>("faq.items");
   const rules = useRules();
@@ -154,10 +155,10 @@ export default function Contact() {
                 <Icon name="address" size={32} className="text-accent" />
                 <T k="contact.address" className="min-w-0 break-words font-medium" />
               </div>
-              <MapEmbed loading="eager" zoom={14} className="relative h-96" />
+              <MapEmbed loading="eager" zoom={14} query={where} className="relative h-96" />
             </div>
             <div className="flex justify-end p-5">
-              <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address.trim())}`} target="_blank" rel="noreferrer"
+              <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(where.trim())}`} target="_blank" rel="noreferrer"
                 data-testid="directions-button" className={`inline-flex items-center gap-2 ${brown}`}>
                 <Icon name="directions" size={16} /><T k="pages.contact.directions" />
               </a>
