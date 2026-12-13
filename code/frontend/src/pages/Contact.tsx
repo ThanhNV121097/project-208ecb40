@@ -147,12 +147,16 @@ export default function Contact() {
             <T k="pages.contact.visit_note" as="p" className="mt-4 text-sm text-ink-soft" />
           </div>
           <div className="overflow-hidden rounded bg-surface">
-            <MapEmbed loading="eager" className="h-96" />
-            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 p-5">
-              <p className="flex min-w-0 items-center gap-3 text-ink">
-                <Icon name="address" size={20} className="text-accent" />
+            {/* The pin and the address sit under the map: they are what a visitor
+                sees while it loads, and where it cannot be drawn at all. */}
+            <div className="relative">
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center text-ink">
+                <Icon name="address" size={32} className="text-accent" />
                 <T k="contact.address" className="min-w-0 break-words font-medium" />
-              </p>
+              </div>
+              <MapEmbed loading="eager" className="relative h-96" />
+            </div>
+            <div className="flex justify-end p-5">
               <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address.trim())}`} target="_blank" rel="noreferrer"
                 data-testid="directions-button" className={`inline-flex items-center gap-2 ${brown}`}>
                 <Icon name="directions" size={16} /><T k="pages.contact.directions" />
