@@ -7,8 +7,8 @@
   },
   {
     "id": "mb-1044", "number": "MB-1044", "name": "Alex Morgan", "phone": "090 000 0001", "email": "guest@example.com", "address": "Nguyễn Đình Chiểu Street, District 3", "fulfilment": "delivery", "date": "2026-12-07", "slot": "8:00 – 10:00",
-    "lines": "[{\"id\":\"burnt-basque-cheesecake\",\"name\":\"Burnt Basque Cheesecake\",\"variant\":\"Ø 15 cm · serves 6–8\",\"price\":520000,\"qty\":1}]",
-    "items": ["1 × Burnt Basque Cheesecake · Ø 15 cm"], "item_count": 1, "subtotal": 520000, "delivery_fee": 0, "total": 520000,
+    "lines": "[{\"id\":\"strawberry-cheesecake\",\"name\":\"Strawberry Cheesecake\",\"variant\":\"Ø 15 cm · serves 6–8\",\"price\":520000,\"qty\":1}]",
+    "items": ["1 × Strawberry Cheesecake · Ø 15 cm"], "item_count": 1, "subtotal": 520000, "delivery_fee": 0, "total": 520000,
     "payment": "cash_on_delivery", "paid": true, "status": "delivered", "cake_message": "", "note": "", "_source": "assumed", "created_at": "2026-12-04T20:10:00.000Z", "updated_at": "2026-12-07T09:30:00.000Z"
   },
   {
