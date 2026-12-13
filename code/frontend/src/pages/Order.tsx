@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router-dom";
-import { T } from "../editable";
+import { T, useContent } from "../editable";
 import { useCollection, useRecord } from "../data";
 import { useRecordMeta } from "../seo";
 import { formatDate, formatPrice } from "../lib/format";
@@ -22,7 +22,9 @@ import StatusSteps from "../components/StatusSteps";
 export default function Order() {
   const { id } = useParams();
   const { item } = useRecord<Item>("orders", id);
-  useRecordMeta(item ? { name: `${item.number} · ${item.name}` } : null, "pages.order.description");
+  const key = item ? (item.status === "out_for_delivery" && item.fulfilment === "pickup" ? "ready" : item.status) : "new";
+  const headline = useContent<string>(`pages.order.status_${key}`);
+  useRecordMeta(item ? { name: `${headline} · ${item.number} · ${item.name}` } : null, "pages.order.description");
   const products = useCollection<Product>("products", { pageSize: 100 }).items;
   const rules = useRules();
   if (!item) {
@@ -35,7 +37,6 @@ export default function Order() {
   }
   const lines = linesOf(item);
   const pickup = item.fulfilment === "pickup";
-  const key = item.status === "out_for_delivery" && pickup ? "ready" : item.status;
   const bank = item.payment === "bank_transfer";
   return (
     <div className="pb-10">
