@@ -91,7 +91,7 @@ function Hero() {
       {slide && (
         <div className="relative mx-auto w-full max-w-page px-[var(--gutter)] pt-[var(--header-h)]">
           <SplitHeading key={i} k={`hero.slides.${i}.headline`} as="h1" className="max-w-[10.5em] text-balance text-[length:var(--size-h1)] leading-[1.08] [text-shadow:0_2px_24px_var(--scrim)]" />
-          {slide.line && <T k={`hero.slides.${i}.line`} as="p" className="mt-5 max-w-[24rem] rounded-[var(--radius-sm)] bg-[var(--pill-dark)]/80 px-4 py-3 text-[0.9375rem] leading-relaxed [text-shadow:0_1px_2px_var(--pill-dark)]" />}
+          {slide.line && <T k={`hero.slides.${i}.line`} as="p" className="mt-5 w-fit max-w-[24rem] rounded-[var(--radius-sm)] bg-[var(--pill-dark)]/80 px-4 py-3 text-[0.9375rem] leading-relaxed [text-shadow:0_1px_2px_var(--pill-dark)]" />}
           <Link to={slide.href} data-testid="hero-cta" data-magnetic="" className={`mt-7 inline-block ${cream}`}><T k={`hero.slides.${i}.cta`} /></Link>
         </div>
       )}
