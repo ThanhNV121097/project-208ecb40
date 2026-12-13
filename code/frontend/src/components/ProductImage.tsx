@@ -29,7 +29,7 @@ const CARD_SIZES = "(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw";
 
 const DRAWN: Record<Kind, string> = {
   cutout: "absolute inset-[8%] h-[84%] w-[84%] object-contain",
-  photo: "absolute inset-0 h-full w-full object-cover",
+  photo: "absolute inset-0 h-full w-full object-cover object-[position:var(--focus)]",
 };
 
 /**
@@ -55,7 +55,7 @@ const DRAWN: Record<Kind, string> = {
  * give `slot` (`/images/products/<id>.webp`) and the owner can drop the photo
  * on it in the Studio. `eager` only for a picture in view on load.
  */
-export default function ProductImage({ src, alt, aspect = "1/1", slot, caption, eager = false, className = "", hover, sizes = CARD_SIZES }: {
+export default function ProductImage({ src, alt, aspect = "1/1", slot, caption, eager = false, className = "", hover, sizes = CARD_SIZES, focus = "50% 50%" }: {
   src?: string | null;
   /** The thing's SECOND picture — its back, a detail, or the thing alone
    *  where the first shows it in use — in place of the first while the
@@ -68,6 +68,9 @@ export default function ProductImage({ src, alt, aspect = "1/1", slot, caption, 
   caption?: string;
   eager?: boolean;
   className?: string;
+  /** Where a photograph taller or wider than the frame is held, as CSS
+   *  object-position: "50% 100%" keeps the lower part of a tall one. */
+  focus?: string;
   /** How wide the frame is drawn (src/lib/sizes.ts); a card in a grid by
    *  default. A thing's own page gives "(min-width: 1024px) 50vw, 100vw". */
   sizes?: string;
@@ -79,6 +82,7 @@ export default function ProductImage({ src, alt, aspect = "1/1", slot, caption, 
     <div data-product-image="" data-product-photo={kind === "photo" || undefined} style={{
       aspectRatio: aspect.replace("/", " / "),
       background: "var(--product-ground)",
+      ["--focus" as string]: focus,
       // The tile is light in both modes, so a <Picture> block inside it is
       // drawn on the tile rather than on the site's surface. Without this a
       // product with no photograph yet was a dark hole in a lit grid.
