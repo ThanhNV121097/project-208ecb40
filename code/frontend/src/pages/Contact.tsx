@@ -154,7 +154,7 @@ export default function Contact() {
                 <Icon name="address" size={32} className="text-accent" />
                 <T k="contact.address" className="min-w-0 break-words font-medium" />
               </div>
-              <MapEmbed loading="eager" className="relative h-96" />
+              <MapEmbed loading="eager" zoom={14} className="relative h-96" />
             </div>
             <div className="flex justify-end p-5">
               <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address.trim())}`} target="_blank" rel="noreferrer"
