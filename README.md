@@ -67,6 +67,11 @@ Each story is built, reviewed, tested and merged on its own.
 | # | Story | Module | Priority | Status |
 |---|---|---|---|---|
 | 1 | The site as designed | site | P1 | planned |
+| 2 | Site data from the database | data | P1 | planned |
+| 3 | Customer and staff sign-in with real accounts | auth | P1 | planned |
+| 4 | Checkout and order confirmation with server-priced orders | orders | P1 | planned |
+| 5 | Admin order handling and status workflow | admin | P1 | planned |
+| 6 | Admin catalogue and content management rules | admin | P1 | planned |
 
 ## Built with
 
@@ -87,6 +92,7 @@ Each story is built, reviewed, tested and merged on its own.
 ## Documents
 
 - [`design/moodboard.md`](design/moodboard.md) — the design's direction and its commitments
+- [`design/design-system.md`](design/design-system.md) — tokens, type, spacing and every component's states
 - [`design/pages.json`](design/pages.json) — every page of the site
 - [`design/flows.json`](design/flows.json) — the main journeys, followed in a browser on every design change
 
